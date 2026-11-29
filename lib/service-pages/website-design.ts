@@ -12,7 +12,7 @@ export const websiteDesign: ServicePageConfig = {
     metaDescription:
       'Website design in Abuja from ₦250,000: fast, mobile-first business sites with WhatsApp buttons, service pages and SEO built in. Live in 7 to 10 days.',
     h1: 'Website design in Abuja',
-    updated: '2026-11-27',
+    updated: '2026-11-29',
     keyTakeaways: [
       'We design and build business websites with a page for every service, so Google can match each search to a page.',
       'Every site is server-rendered, which means Google and AI tools like ChatGPT can read the text without running JavaScript.',
@@ -96,6 +96,12 @@ export const websiteDesign: ServicePageConfig = {
     },
     proof: [
       {
+        name: 'Runway Refined by Alek, UK',
+        url: 'https://runwayrefinedbyalek.com',
+        detail:
+          'A website for a UK-based model coach serving clients worldwide, with coaching packages, online checkout, portfolio, resources and a journal. Alek’s public Google review: “Amazing work, very professional! I’m pleased with my website.” See our [portfolio](/portfolio) to compare real project examples before requesting a quote.',
+      },
+      {
         name: 'MR DGN Group, Asaba',
         url: 'https://www.mrdgngroup.com',
         detail:
@@ -128,11 +134,11 @@ export const websiteDesign: ServicePageConfig = {
     faqs: [
       {
         q: 'How soon will I see results?',
-        a: 'In our experience, once the site is built properly and submitted to Google Search Console, it takes about three weeks for Google to build up its picture of the site, and that’s often when the first calls come. Competitive searches take longer, and we don’t promise dates or positions.',
+        a: 'Your website can accept enquiries when it launches. Search visibility takes longer and depends on indexing, competition and the strength of your content and reputation. We check Search Console after launch and report what Google actually shows; we do not promise a date for the first enquiry or a ranking position.',
       },
       {
         q: 'How do you show me it’s working?',
-        a: 'Each month we show you clicks and visitors, and above all how many people called, messaged on WhatsApp or filled in a form after finding you on Google, ChatGPT or Bing.',
+        a: 'We separate search impressions and visits from contact actions. Tracking reports phone and WhatsApp clicks, booking opens and successful form submissions. A click does not prove a call or message happened. Your enquiry records tell us which contacts became qualified leads and clients.',
       },
       {
         q: 'How do I pay, and is there a contract?',
@@ -140,7 +146,7 @@ export const websiteDesign: ServicePageConfig = {
       },
       {
         q: 'How much does a business website cost in Abuja?',
-        a: 'Our Starter Website is ₦250,000 for 4 pages, domain, Google Business Profile setup and SEO foundations. The Business Website is ₦450,000 for up to 6 pages plus a landing page and launch ad management. E-commerce is quoted separately.',
+        a: 'Our Starter Website is ₦250,000 for 4 pages, domain, Google Business Profile setup and SEO foundations. The Business Website is ₦450,000 for up to 6 pages plus a landing page, custom design and enquiry tracking. Ad management and ad spend are separate. E-commerce is quoted separately.',
       },
       {
         q: 'How long does it take to build my website?',

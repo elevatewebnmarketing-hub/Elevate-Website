@@ -93,7 +93,7 @@ export const siteConfig = {
     },
     { href: 'https://www.instagram.com/elevate_web_and_marketing/', label: 'Instagram' },
     { href: 'https://x.com/elevate_web_', label: 'X' },
-    { href: 'https://www.youtube.com/@elevatewebmarketing-b6j', label: 'YouTube' },
+    { href: 'https://www.youtube.com/@elevatewebandmarketing', label: 'YouTube' },
     { href: 'https://www.tiktok.com/@elevate.web.marke', label: 'TikTok' },
     { href: `https://wa.me/${PHONE_E164}`, label: 'WhatsApp' },
   ],

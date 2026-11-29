@@ -12,17 +12,17 @@ export const googleAds: ServicePageConfig = {
     metaDescription:
       'Google Ads management in Abuja: setup, keywords, ad copy, call and WhatsApp tracking, and monthly changes for ₦100,000 a month. Your ad budget goes to Google.',
     h1: 'Google Ads management in Abuja',
-    updated: '2026-11-16',
+    updated: '2026-11-29',
     keyTakeaways: [
-      'Google Ads puts your business at the top of Google Search and Maps for the searches you choose, from the day the ads go live.',
+      'Google Ads can place your business in sponsored results for relevant searches. Placement depends on the auction, your budget, targeting and eligibility.',
       'We set up the account, campaigns, keywords, ads and tracking, then check and adjust them every month.',
       'Our fee in Nigeria is ₦100,000 a month. Your ad budget is separate and paid to Google directly, so you always see what was spent.',
-      'Every call, WhatsApp message and form from an ad is tracked, so you can see what an enquiry costs.',
+      'We measure phone and WhatsApp clicks separately from successful forms, then use your enquiry records to assess lead quality and cost.',
       'We don’t promise a number of leads. We promise the setup, the tracking and honest monthly reports.',
     ],
     intro: [
       'Local SEO takes weeks to months to build. Google Ads can put you in front of people searching “plumber in Gwarinpa” or “estate agent in Katampe” the day your ads are approved. You pay when someone clicks.',
-      'The risk with ads is paying for clicks that never become customers: the wrong searches, a weak page, or no tracking, so nobody knows what worked. Our job is to cut that waste. We pick the searches that bring buyers, block the ones that don’t, send people to a page built to convert, and track every call and WhatsApp message back to the ad.',
+      'The risk with ads is paying for clicks that never become customers: the wrong searches, a weak page, or no tracking. We research searches with buying intent, add negative keywords and check the landing page. Tracking distinguishes contact clicks from submitted forms; your enquiry records establish whether a conversation became a qualified lead.',
       'Ads work best alongside a good Google Business Profile and website. If your page isn’t ready, we’ll tell you before you spend a naira on clicks.',
     ],
     problems: [
@@ -90,7 +90,7 @@ export const googleAds: ServicePageConfig = {
       {
         name: 'Our own ad tracking',
         detail:
-          'This website runs Google Tag Manager, plus Meta Pixel and Conversions API events on its landing page buttons: the same kind of tracking we set up for clients so enquiries can be traced to the ad that brought them.',
+          'On 29 November 2026 we connected this website’s enquiry events to its existing GA4 tag through Google Tag Manager. A live preview verified the form-start event, its channel and page path. Successful forms have their own event; contact-page visits are no longer counted as enquiries. This demonstrates the measurement setup, not an advertising return or a promise of leads.',
       },
       {
         name: 'Pages built to convert',
@@ -106,7 +106,7 @@ export const googleAds: ServicePageConfig = {
     ],
     whyUs: [
       'The account is yours. If you leave, you keep the campaigns, data and history.',
-      'We track enquiries, not just clicks, and report in plain language.',
+      'Reports distinguish contact clicks, submitted forms and qualified leads confirmed in your enquiry records.',
       'We build websites too, so we can fix the page your ads send people to.',
       'Month to month. No lock-in contract.',
     ],

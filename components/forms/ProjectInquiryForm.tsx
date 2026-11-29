@@ -196,7 +196,7 @@ export default function ProjectInquiryForm({ variant = 'contact' }: { variant?: 
     }
   }
 
-  const whatsapp = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent('Hi Elevate, I just sent an enquiry on your website.')}`;
+  const whatsapp = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(sentName ? 'Hi Elevate, I just sent an enquiry on your website.' : 'Hi Elevate, I would like to discuss a project and get a quote.')}`;
   const card = 'rounded-card-lg bg-white dark:bg-slate-800 border border-gray-200 dark:border-white/10 shadow-soft-lg';
 
   if (sentName) {
