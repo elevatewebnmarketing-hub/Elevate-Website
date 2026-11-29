@@ -12,7 +12,7 @@ export const localSeo: ServicePageConfig = {
     metaDescription:
       'Local SEO in Abuja: Google Business Profile setup, service pages, listings and reviews so customers find you on Google Maps and ChatGPT. WhatsApp us.',
     h1: 'Local SEO and Google Business Profile in Abuja',
-    updated: '2026-11-27',
+    updated: '2026-11-29',
     keyTakeaways: [
       'Local SEO helps nearby customers find your services on Google Search and Maps. Positions depend on relevance, distance, competition and prominence.',
       'The work: your Google Business Profile, Bing, Apple and Facebook profiles and your website all saying the same thing, a website page for every service, and a steady flow of honest reviews.',
@@ -160,7 +160,7 @@ export const localSeo: ServicePageConfig = {
       },
       {
         q: 'How do you show me it’s working?',
-        a: 'Each month we show you clicks and visitors, and above all how many people called, messaged on WhatsApp or filled in a form after finding you on Google, ChatGPT or Bing.',
+        a: 'We report Search Console impressions and clicks alongside Analytics visits, phone and WhatsApp clicks, booking opens and successful forms. Contact clicks are intent signals, not confirmed conversations. We compare them with your actual enquiry records to identify qualified leads and paying clients.',
       },
       {
         q: 'How do I pay, and is there a contract?',
