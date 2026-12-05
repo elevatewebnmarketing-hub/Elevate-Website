@@ -163,7 +163,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: 'What happens after my website launches?',
-        a: 'Every website we build includes its first month of the Website Care Plan: hosting, monitoring, updates and small changes are covered from launch day. After that it carries on month to month. If you don’t want to keep it, tell us before the first month ends: we move the hosting to your own account and you keep everything.',
+        a: 'Every website we build includes its first month of the Website Care Plan: hosting, monitoring, updates and small changes are covered from launch day. Before it ends we ask whether you want to keep it, month to month. It only continues if you say yes; if not, we move the hosting to your own account and you keep everything.',
         link: { label: 'See the care plan', href: '/services/website-maintenance' },
       },
       {

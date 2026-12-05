@@ -122,8 +122,8 @@ export default async function HandoverPage({ params }: { params: Promise<{ token
         ) : (
           <p>
             Your first month of the <strong>Website Care Plan</strong> is included{firstMonthEnds ? <>, until <strong>{firstMonthEnds}</strong></> : ''}: hosting,
-            uptime monitoring, updates, backups and small changes on WhatsApp. A week before it ends we’ll remind you. It then carries on month to month at
-            the price on your invoice; if you’d rather not keep it, tell us before the month ends and we’ll move the hosting to your own account.
+            uptime monitoring, updates, backups and small changes on WhatsApp. A week before it ends we’ll ask whether you want to keep it, month to month. It
+            only continues if you say yes; if not, we’ll move the hosting to your own account and you keep everything.
           </p>
         )}
 

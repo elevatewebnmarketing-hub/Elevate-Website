@@ -202,7 +202,7 @@ export default function AdminInvoiceEditPage() {
     const planLine =
       BUILD_PACKAGE_KEYS.includes(pkg.packageKey) && plan
         ? {
-            description: `${INCLUDED_PLAN_NAME}: first month included (then ${formatMoney(plan.amount, inv.currency)}/month, stop any time)`,
+            description: `${INCLUDED_PLAN_NAME}: first month included (then ${formatMoney(plan.amount, inv.currency)}/month if you choose to keep it)`,
             quantity: 1,
             unitPrice: 0,
           }

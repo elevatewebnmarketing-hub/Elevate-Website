@@ -455,8 +455,8 @@ export default function Pricing({ isStandalone = false }: PricingProps) {
               </SubHeading>
               <p className="text-text/70 dark:text-gray-400 text-sm max-w-2xl">
                 Every website we build comes with its first month of the Website Care Plan, so
-                hosting, updates and small changes are covered from launch day. After that it runs
-                month to month and you can stop it any time. Local SEO and ads management are
+                hosting, updates and small changes are covered from launch day. After that you
+                choose whether to keep it, month to month. Local SEO and ads management are
                 add-ons. Ads fees are for our work only: you pay your ad budget to Google or Meta
                 directly, so you always see what was spent.
               </p>

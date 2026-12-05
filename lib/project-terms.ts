@@ -25,7 +25,7 @@ export const PROJECT_TERMS: { title: string; body: string[] }[] = [
     title: 'Your first month of care',
     body: [
       'Every website we build includes its first month of the Website Care Plan, starting on launch day: hosting, monitoring, updates, backups and small changes. You do not pay extra for that month.',
-      'A week before it ends, we remind you. After that the care plan carries on month to month at the price on your invoice or our pricing page, paid in advance. If you would rather not keep it, tell us before the month ends: nothing more is charged, and we move the hosting to your own account so the site stays online.',
+      'A week before it ends, we ask whether you want to keep it. It only continues if you say yes: then it runs month to month at the price on our pricing page, paid in advance. If you do not want it, nothing more is charged, and we move the hosting to your own account so the site stays online.',
     ],
   },
   {

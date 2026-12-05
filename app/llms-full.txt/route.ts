@@ -32,7 +32,7 @@ The site explains Elevate Web & Marketing's services, package pricing, portfolio
 
 ## Pricing Summary
 
-Every website package includes its first month of the Website Care Plan (NGN 30,000/month after that, month to month).
+Every website package includes its first month of the Website Care Plan (optional after that: NGN 30,000/month, month to month).
 
 Starter Website Package
 - Price: NGN 250,000
