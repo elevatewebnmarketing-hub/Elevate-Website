@@ -20,7 +20,7 @@ export const locationPages: Record<string, ServicePageConfig> = {
         'Web design and local SEO in Asaba and Okpanam from the team behind MR DGN Construction’s site, found by buyers on ChatGPT. From ₦250,000.',
       h1: 'Web design and SEO in Asaba',
       showMap: true,
-      updated: '2026-11-20',
+      updated: '2026-12-05',
       keyTakeaways: [
         'Our office address is in Asaba, by Okpanam City Gate, and most of our client work so far is for Asaba businesses.',
         'ChatGPT listed MR DGN Construction, our client, first when asked where to buy cement blocks in Asaba with delivery (our test, 6 November 2026).',
@@ -66,7 +66,7 @@ export const locationPages: Record<string, ServicePageConfig> = {
       ],
       pricing: {
         summary: 'The same fixed naira prices as everywhere in Nigeria.',
-        points: ['Starter Website: ₦250,000', 'Business Website: ₦450,000', 'Local SEO: ₦70,000 setup, then ₦30,000 per month'],
+        points: ['Starter Website: ₦250,000', 'Business Website: ₦450,000', 'Local SEO: ₦70,000 setup, then ₦30,000 per month', 'Or the [website + 2 months of Local SEO offer](/google-business-profile-website-offer): the Starter Website with the first 2 months of the Local SEO Plan included, ₦250,000'],
       },
       proof: [
         {

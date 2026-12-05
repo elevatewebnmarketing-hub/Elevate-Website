@@ -397,6 +397,26 @@ export default function Pricing({ isStandalone = false }: PricingProps) {
               </motion.div>
             ))}
           </div>
+          {locationCode === 'NG' && (
+            <div className="mt-8 rounded-card-lg border border-accent/30 bg-accent/5 p-6 lg:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+              <div>
+                <SubHeading className="font-heading font-bold text-xl text-primary dark:text-white mb-1">
+                  Website + 2 months of Local SEO for ₦250,000
+                </SubHeading>
+                <p className="text-sm text-text/80 dark:text-gray-300 max-w-3xl">
+                  The Starter Website at its normal price, plus the first 2 months of the Local SEO Plan after launch:
+                  profile posts and photos, help answering reviews and a monthly report.
+                </p>
+              </div>
+              <Link
+                href="/google-business-profile-website-offer"
+                className="inline-flex items-center gap-2 text-accent font-heading font-semibold hover:underline whitespace-nowrap"
+              >
+                See the offer
+                <ArrowRight size={20} />
+              </Link>
+            </div>
+          )}
           {customBuild && (
             <div className="mt-8 rounded-card-lg border border-gray-200 dark:border-white/10 bg-background dark:bg-slate-800 p-6 lg:p-8 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_auto] gap-6 lg:gap-10 items-center">
               <div>
