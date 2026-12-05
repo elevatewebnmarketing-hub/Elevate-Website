@@ -22,6 +22,15 @@ export default async function HandoverPage({ params }: { params: Promise<{ token
   const site = p.liveUrl || '[your website]';
   const date = h.launchDate ? new Date(`${h.launchDate}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
   const owner = p.clientEmail || 'your email';
+  // Every build includes the first month of the Website Care Plan, so this section always shows.
+  // h.carePlan (admin field) overrides the default line, e.g. when the client has already chosen a plan.
+  const firstMonthEnds = h.launchDate
+    ? (() => {
+        const d = new Date(`${h.launchDate}T12:00:00`);
+        d.setMonth(d.getMonth() + 1);
+        return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+      })()
+    : '';
 
   return (
     <div className="admin-panel min-h-screen bg-gray-100 print:bg-white py-6 sm:py-10 print:py-0 px-3 sm:px-4 print:px-0">
@@ -63,7 +72,7 @@ export default async function HandoverPage({ params }: { params: Promise<{ token
               <li><strong>Change text or photos:</strong> open the page or section, edit, then press Publish. The change appears within a minute.</li>
               <li><strong>See your leads:</strong> newest at the top. Reply quickly; speed wins jobs.</li>
             </ol>
-            <p className="mt-2">Stuck or worried about breaking something? Message us and we’ll do it for you{h.carePlan ? ' (included in your care plan)' : ''}.</p>
+            <p className="mt-2">Stuck or worried about breaking something? Message us and we’ll do it for you (included in your care plan).</p>
           </>
         )}
 
@@ -105,10 +114,20 @@ export default async function HandoverPage({ params }: { params: Promise<{ token
         <ul className="list-disc pl-5 space-y-1">
           <li><strong>Day 7:</strong> we check that Google is indexing your pages and your enquiries are arriving.</li>
           <li><strong>Day 30:</strong> a short report: pages indexed, searches you appeared for, enquiries received.</li>
-          {h.carePlan && <li><strong>Care plan:</strong> {h.carePlan}.</li>}
         </ul>
 
-        <h2 className={h2}>{h.adminUrl ? '6' : '5'}. A small favour</h2>
+        <h2 className={h2}>{h.adminUrl ? '6' : '5'}. Your care plan</h2>
+        {h.carePlan ? (
+          <p><strong>{h.carePlan}.</strong> Hosting, uptime monitoring, updates, backups and small changes on WhatsApp are covered.</p>
+        ) : (
+          <p>
+            Your first month of the <strong>Website Care Plan</strong> is included{firstMonthEnds ? <>, until <strong>{firstMonthEnds}</strong></> : ''}: hosting,
+            uptime monitoring, updates, backups and small changes on WhatsApp. A week before it ends we’ll remind you. It then carries on month to month at
+            the price on your invoice; if you’d rather not keep it, tell us before the month ends and we’ll move the hosting to your own account.
+          </p>
+        )}
+
+        <h2 className={h2}>{h.adminUrl ? '7' : '6'}. A small favour</h2>
         <p>
           If you’re happy with your website, an <strong>honest</strong> Google review helps us a lot: {siteConfig.googleProfileUrl}. And if you know
           another business owner who needs this, we’d be grateful for an introduction.

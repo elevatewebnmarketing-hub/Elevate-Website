@@ -9,6 +9,8 @@ import { openCalendly } from '@/lib/calendly';
 import { useLocationPricing } from '@/hooks/useLocationPricing';
 import {
   formatPrice,
+  INCLUDED_PLAN_KEY,
+  INCLUDED_PLAN_NAME,
   type PackageKey,
   type PricingPackage,
 } from '@/lib/pricing-config';
@@ -104,6 +106,7 @@ const PACKAGE_META: PackageMeta[] = [
     key: 'google_growth',
     name: 'Website Care Plan',
     description: 'Monthly upkeep so your website stays online, secure and accurate after launch.',
+    priceNote: 'First month included with every website we build.',
     features: [
       'Hosting, domain renewal reminders and uptime monitoring',
       'Updates, security fixes and backups',
@@ -273,6 +276,18 @@ export default function Pricing({ isStandalone = false }: PricingProps) {
     return pkg ? formatPrice(pkg) : 'Custom';
   }
 
+  /** "First month of the Website Care Plan included, then ₦30,000/mo" on every build card. */
+  function renderIncludedPlan(): React.ReactNode {
+    const plan = priceMap.get(INCLUDED_PLAN_KEY);
+    const then = isLoading ? <PriceSkeleton /> : plan ? formatPrice(plan) : null;
+    return (
+      <>
+        First month of the {INCLUDED_PLAN_NAME} included
+        {then && <>, then {then}</>}
+      </>
+    );
+  }
+
   function renderFromPrice(key: PackageKey): React.ReactNode {
     if (isLoading) return <PriceSkeleton />;
     const pkg = priceMap.get(key);
@@ -363,6 +378,13 @@ export default function Pricing({ isStandalone = false }: PricingProps) {
                   >
                     {renderPrice(pkg.key)}
                   </p>
+                  <p
+                    className={`text-sm font-medium mt-1 ${
+                      pkg.highlighted ? 'text-white/90' : 'text-primary/80 dark:text-gray-200'
+                    }`}
+                  >
+                    {renderIncludedPlan()}
+                  </p>
                 </div>
                 <p
                   className={`text-sm mb-6 ${
@@ -432,8 +454,11 @@ export default function Pricing({ isStandalone = false }: PricingProps) {
                 Monthly Services
               </SubHeading>
               <p className="text-text/70 dark:text-gray-400 text-sm max-w-2xl">
-                Upkeep, local SEO and ads management. Ads fees are for our work only: you pay
-                your ad budget to Google or Meta directly, so you always see what was spent.
+                Every website we build comes with its first month of the Website Care Plan, so
+                hosting, updates and small changes are covered from launch day. After that it runs
+                month to month and you can stop it any time. Local SEO and ads management are
+                add-ons. Ads fees are for our work only: you pay your ad budget to Google or Meta
+                directly, so you always see what was spent.
               </p>
             </div>
           </div>

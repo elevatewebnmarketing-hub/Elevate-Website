@@ -32,6 +32,8 @@ The site explains Elevate Web & Marketing's services, package pricing, portfolio
 
 ## Pricing Summary
 
+Every website package includes its first month of the Website Care Plan (NGN 30,000/month after that, month to month).
+
 Starter Website Package
 - Price: NGN 250,000
 - Includes:
@@ -68,7 +70,7 @@ E-commerce Growth Suite
 UK and US clients (fixed prices, delivered remotely)
 - Starter Website: GBP ${n(gb.starter.amount)} / USD ${n(us.starter.amount)}
 - Business Website: GBP ${n(gb.business.amount)} / USD ${n(us.business.amount)}
-- Website Care Plan: GBP ${gb.google_growth.amount} / USD ${us.google_growth.amount} per month; Local SEO: GBP ${gb.local_seo_setup.amount} / USD ${us.local_seo_setup.amount} setup, then GBP ${gb.meta_growth.amount} / USD ${us.meta_growth.amount} per month
+- Website Care Plan: GBP ${gb.google_growth.amount} / USD ${us.google_growth.amount} per month (first month included with every website build); Local SEO: GBP ${gb.local_seo_setup.amount} / USD ${us.local_seo_setup.amount} setup, then GBP ${gb.meta_growth.amount} / USD ${us.meta_growth.amount} per month
 - Google Ads management: GBP ${gb.google_ads.amount} / USD ${us.google_ads.amount} per month; Facebook & Instagram Ads management: GBP ${gb.meta_ads.amount} / USD ${us.meta_ads.amount} per month (ad spend is paid to Google or Meta separately)
 - Full digital marketing suite (website, all profiles, Google and Facebook ads, ad creative, upkeep and Search Console reporting): quoted after a call
 

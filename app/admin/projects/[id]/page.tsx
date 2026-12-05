@@ -390,7 +390,7 @@ export default function AdminProjectPage() {
                 </div>
                 <div>
                   <label className={label} htmlFor="h-care">Care plan</label>
-                  <input id="h-care" className={input} value={p.handover.carePlan ?? ''} onChange={(e) => set('handover', { ...p.handover, carePlan: e.target.value })} placeholder="e.g. Website Care Plan, ₦30,000/month" />
+                  <input id="h-care" className={input} value={p.handover.carePlan ?? ''} onChange={(e) => set('handover', { ...p.handover, carePlan: e.target.value })} placeholder="Leave blank for the default: first month of the Website Care Plan included" />
                 </div>
               </div>
               {clientUrl && (
