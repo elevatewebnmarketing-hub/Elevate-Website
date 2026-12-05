@@ -162,6 +162,11 @@ export const faqGroups: FaqGroup[] = [
         a: 'No. We don’t lock clients into contracts. Care plans run month to month; a longer agreement only makes sense when the project itself runs for months.',
       },
       {
+        q: 'What happens after my website launches?',
+        a: 'Every website we build includes its first month of the Website Care Plan: hosting, monitoring, updates and small changes are covered from launch day. Before it ends we ask whether you want to keep it, month to month. It only continues if you say yes; if not, we move the hosting to your own account and you keep everything.',
+        link: { label: 'See the care plan', href: '/services/website-maintenance' },
+      },
+      {
         q: 'Do I own my website?',
         a: 'Yes. You own the website, the domain and the content.',
       },

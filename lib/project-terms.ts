@@ -3,8 +3,8 @@
  * Bump TERMS_VERSION whenever the wording changes, so acceptances record which version a client agreed to.
  * Facts come from business/CONTEXT.md and the site FAQ (timelines, ownership, no ranking promises).
  */
-export const TERMS_VERSION = '2026-11-17';
-export const TERMS_UPDATED_LABEL = '17 November 2026';
+export const TERMS_VERSION = '2026-12-05';
+export const TERMS_UPDATED_LABEL = '5 December 2026';
 export const PROJECT_TERMS_URL = 'https://www.elevatewebandmarketing.com/terms#project-terms';
 
 export const PROJECT_TERMS: { title: string; body: string[] }[] = [
@@ -19,6 +19,13 @@ export const PROJECT_TERMS: { title: string; body: string[] }[] = [
     body: [
       'Websites are paid 50% upfront to start and 50% before the website goes live, unless your invoice says otherwise. Monthly plans are paid in advance each month.',
       'Please pay with the methods on your invoice and use the invoice number as the reference. If a payment is late, we pause work until it arrives.',
+    ],
+  },
+  {
+    title: 'Your first month of care',
+    body: [
+      'Every website we build includes its first month of the Website Care Plan, starting on launch day: hosting, monitoring, updates, backups and small changes. You do not pay extra for that month.',
+      'A week before it ends, we ask whether you want to keep it. It only continues if you say yes: then it runs month to month at the price on our pricing page, paid in advance. If you do not want it, nothing more is charged, and we move the hosting to your own account so the site stays online.',
     ],
   },
   {

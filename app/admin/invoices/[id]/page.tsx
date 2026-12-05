@@ -15,7 +15,7 @@ import {
   type Invoice,
   type InvoiceItem,
 } from '@/lib/invoices';
-import type { PricingPackage, PackageKey } from '@/lib/pricing-config';
+import { BUILD_PACKAGE_KEYS, INCLUDED_PLAN_KEY, INCLUDED_PLAN_NAME, type PricingPackage, type PackageKey } from '@/lib/pricing-config';
 import { methodFitsCurrency, type InvoicePayment, type PaymentMethod } from '@/lib/payments';
 
 const PACKAGE_NAMES: Record<PackageKey, string> = {
@@ -196,17 +196,29 @@ export default function AdminInvoiceEditPage() {
 
   function addPackage(pkg: PricingPackage) {
     const item = { description: PACKAGE_NAMES[pkg.packageKey], quantity: 1, unitPrice: pkg.amount };
-    setInv((p) => ({
-      ...p,
-      items: p.items.length === 1 && !p.items[0].description && !p.items[0].unitPrice ? [item] : [...p.items, item],
-    }));
+    // Every website build comes with its first month of the care plan: add it as a zero-priced line
+    // so the client sees the plan on the quote and what it costs from month two.
+    const plan = packages.find((x) => x.packageKey === INCLUDED_PLAN_KEY);
+    const planLine =
+      BUILD_PACKAGE_KEYS.includes(pkg.packageKey) && plan
+        ? {
+            description: `${INCLUDED_PLAN_NAME}: first month included (then ${formatMoney(plan.amount, inv.currency)}/month if you choose to keep it)`,
+            quantity: 1,
+            unitPrice: 0,
+          }
+        : null;
+    setInv((p) => {
+      const base = p.items.length === 1 && !p.items[0].description && !p.items[0].unitPrice ? [] : p.items;
+      const hasPlan = base.some((it) => it.description.startsWith(`${INCLUDED_PLAN_NAME}: first month included`));
+      return { ...p, items: [...base, item, ...(planLine && !hasPlan ? [planLine] : [])] };
+    });
   }
 
   function makeDeposit() {
     if (!confirm('Turn every line into a 50% deposit?')) return;
     setInv((p) => ({
       ...p,
-      items: p.items.map((it) => ({
+      items: p.items.map((it) => (!it.unitPrice ? it : {
         ...it,
         description: it.description.startsWith('50% deposit') ? it.description : `50% deposit: ${it.description}`,
         unitPrice: Math.round((it.unitPrice / 2) * 100) / 100,
