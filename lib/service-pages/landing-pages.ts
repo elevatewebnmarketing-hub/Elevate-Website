@@ -12,7 +12,7 @@ export const landingPages: ServicePageConfig = {
     metaDescription:
       'Landing page design in Abuja: one offer, one page, built to turn visitors from your ads, posts or outreach into WhatsApp enquiries. Tracking included.',
     h1: 'Landing page design in Abuja',
-    updated: '2026-11-09',
+    updated: '2026-12-05',
     keyTakeaways: [
       'A landing page is one page with one offer and one action: call, WhatsApp or fill in a form.',
       'We build them for promotions, launches and ads, with click and enquiry tracking.',
@@ -81,9 +81,9 @@ export const landingPages: ServicePageConfig = {
     },
     proof: [
       {
-        name: 'Website and Google Business Profile offer page',
+        name: 'Website + 2 months of Local SEO offer page',
         url: 'https://www.elevatewebandmarketing.com/google-business-profile-website-offer',
-        detail: 'Our own landing page for the website and profile offer, built with the same structure we use for clients.',
+        detail: 'Our own single-offer landing page, with a video, one price and one WhatsApp next step, built with the same structure we use for clients.',
       },
       {
         name: 'MR DGN Construction: bulk cement block offer',

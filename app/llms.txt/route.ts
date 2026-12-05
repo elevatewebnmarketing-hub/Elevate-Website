@@ -49,6 +49,11 @@ const content = `# Elevate Web & Marketing
   - Mobile optimization
   - Contact form, click-to-call, and WhatsApp CTA
 
+- [Website + 2 Months of Local SEO](${SITE_URL}/google-business-profile-website-offer) - NGN 250,000
+  - Everything in the Starter Website
+  - First 2 months of the Local SEO Plan after launch (normally NGN 30,000 a month)
+  - No automatic monthly charge afterwards
+
 - Business Website Package - NGN 450,000
   - Multi-page website
   - 1 year of domain registration

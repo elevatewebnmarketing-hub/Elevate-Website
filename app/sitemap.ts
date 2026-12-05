@@ -15,13 +15,13 @@ const SITE_URL = 'https://www.elevatewebandmarketing.com';
  * date here (or the page's own `updated` field for services, locations and guides).
  */
 const UPDATED = {
-  home: '2026-11-23',
+  home: '2026-12-05',
   about: '2026-11-23',
   services: '2026-11-23',
   portfolio: '2026-11-27',
   blog: '2026-11-27',
   process: '2026-11-16',
-  pricing: '2026-11-20',
+  pricing: '2026-12-05',
   contact: '2026-11-23',
   faq: '2026-11-16',
   getQuote: '2026-11-16',
@@ -49,6 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/how-to-get-more-customers`, lastModified: new Date('2026-10-17'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/services/web-app-development`, lastModified: d('2026-11-23') },
     { url: `${SITE_URL}/invoice-generator`, lastModified: d('2026-11-23') },
+    { url: `${SITE_URL}/google-business-profile-website-offer`, lastModified: d('2026-12-05'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/ai-visibility-check`, lastModified: new Date('2026-10-18'), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE_URL}/uk`, lastModified: new Date('2026-10-18'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/us`, lastModified: new Date('2026-10-18'), changeFrequency: 'monthly', priority: 0.8 },

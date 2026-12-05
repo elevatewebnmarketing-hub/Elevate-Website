@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import FaqJsonLd from '@/components/seo/FaqJsonLd';
 import { siteConfig } from '@/lib/site-config';
+import { STATIC_PRICING_FALLBACK } from '@/lib/pricing-config';
 import LandingPageVideo from '@/app/google-business-profile-website-offer/LandingPageVideo';
 import LandingPageViewTracker from '@/app/google-business-profile-website-offer/LandingPageViewTracker';
 import TrackedActionLink from '@/app/google-business-profile-website-offer/TrackedActionLink';
@@ -21,129 +23,138 @@ import {
 
 const SITE_URL = 'https://www.elevatewebandmarketing.com';
 
+// The offer: the Starter Website at its normal price, with the first months of the Local SEO Plan included.
+// Prices come from the same config as /pricing, so this page can't drift from it.
+// Approved by the owner 2026-12-05 (see seo/decisions.md).
+const NG = STATIC_PRICING_FALLBACK.NG;
+const ngn = (n: number) => `₦${n.toLocaleString('en-NG')}`;
+const INCLUDED_MONTHS = 2;
+const OFFER_PRICE = ngn(NG.starter.amount);
+const MONTHLY = ngn(NG.meta_growth.amount);
+const NORMAL_TOTAL = ngn(NG.starter.amount + NG.meta_growth.amount * INCLUDED_MONTHS);
+const OFFER_NAME = `Website + ${INCLUDED_MONTHS} Months of Local SEO`;
+
 const faqs = [
   {
-    q: 'What is included in the NGN 250,000 offer?',
-    a: 'This landing page offer is for a business website plus Google Business Profile optimization. The goal is to help your business look more credible online, show up more clearly on Google, and convert more visitors into leads.',
+    q: `What is included in the ${OFFER_PRICE} offer?`,
+    a: `Everything in our Starter Website (a 4-page website, a year of domain registration, Google Business Profile setup or cleanup, core on-page SEO, mobile optimisation, and a contact form, click-to-call and WhatsApp button), plus the first ${INCLUDED_MONTHS} months of our Local SEO Plan after launch: Google Business Profile posts and photos, help answering reviews, your business listings kept in step with your website, and a plain-language report each month.`,
+  },
+  {
+    q: 'How is this different from the Starter Website on the pricing page?',
+    a: `The price is the same. The Starter Website ends at launch. This offer keeps working on your Google Business Profile for ${INCLUDED_MONTHS} months after launch, which would normally cost ${MONTHLY} a month. That is ${NORMAL_TOTAL} of work at our normal prices.`,
+  },
+  {
+    q: `What happens after the ${INCLUDED_MONTHS} months?`,
+    a: `Nothing is charged automatically. Near the end of month ${INCLUDED_MONTHS} we send you your report and ask whether you want to continue the Local SEO Plan at ${MONTHLY} a month. If you stop, you keep the website, the domain for the rest of the year, the profile and everything we set up.`,
   },
   {
     q: 'Why do I need both a website and a Google Business Profile?',
-    a: 'Your Google Business Profile helps people discover your business on Google Search and Maps, while your website gives them the details and confidence they need to take action. One helps you get found, the other helps you convert that attention into enquiries.',
+    a: 'Your Google Business Profile helps people find your business on Google Search and Maps. Your website gives them the details and confidence they need to contact you. One helps you get found, the other turns that attention into enquiries.',
   },
   {
-    q: 'Can this help me get more leads for my business?',
-    a: 'Yes. A stronger online presence can increase the number of people who find your business, understand what you offer, and contact you. Results still depend on your market, offer, follow-up speed, and how complete your business information is.',
+    q: 'Why keep working on the profile after launch?',
+    a: 'A profile that is set up once and then left alone goes quiet: no new photos, no posts, reviews left unanswered. The monthly work keeps it current and shows you, each month, what is happening on it.',
   },
   {
     q: 'Do I need to already have a Google Business Profile?',
-    a: 'No. If you already have one, it can be optimized. If you do not, the process can start with setting it up properly, as long as your business is eligible for a Google Business Profile.',
+    a: 'No. If you already have one, we clean it up. If you do not, we set it up properly, as long as your business is eligible for a Google Business Profile.',
   },
   {
     q: 'Is Google Business Profile right for every kind of business?',
-    a: 'It is best for businesses that serve customers in person or within a service area. If your business is online-only with no in-person or service-area presence, we can advise you on the right visibility strategy before proceeding.',
-  },
-  {
-    q: 'What does Google Business Profile optimization usually cover?',
-    a: 'Optimization typically focuses on complete business information, the right categories, service details, business hours, photos, website links, review strategy, and profile accuracy so customers can more easily understand and trust your business.',
-  },
-  {
-    q: 'How long does the process usually take?',
-    a: 'The timeline depends on the content you already have, whether a profile needs to be claimed or verified, and how quickly approvals or assets are available. We will confirm the timeline with you before work begins.',
-  },
-  {
-    q: 'Will I need to provide anything?',
-    a: 'Usually yes. Most businesses will need to provide basic business details, contact information, brand assets, service descriptions, and access to any existing Google Business Profile or website accounts.',
+    a: 'It is for businesses that serve customers in person, at a shop or office or at the customer’s location. If your business is online-only, we will tell you before you pay and suggest the right approach instead.',
   },
   {
     q: 'Will you help us verify the Google Business Profile if needed?',
-    a: 'Yes. If verification is required, we will guide you through the steps and tell you what is needed. Google requires verified profiles for some profile features and for performance data inside Business Profile.',
+    a: 'Yes. If verification is required, we guide you through the steps and tell you what is needed. Google requires a verified profile for some features and for the performance data we report on.',
   },
   {
-    q: 'Can reviews really affect whether people choose my business?',
-    a: 'Yes. Reviews influence trust, and Google also points business owners toward review management as part of stronger profile performance. We help you present your business well and create a clearer review follow-up strategy.',
+    q: 'How do you handle reviews?',
+    a: 'We show you how to ask every customer for an honest review and help you answer the reviews you get, including the bad ones. We never tell customers what to write or offer anything in return for a review; both break Google’s rules.',
   },
   {
-    q: 'Do photos and videos on Google Business Profile matter?',
-    a: 'Yes. Visual content helps customers understand what your business offers and makes the profile feel more complete and trustworthy. That is one reason profile optimization should not stop at just the text fields.',
+    q: 'How long does it take?',
+    a: `The website usually launches in 7 to 10 business days once we have your content and photos. The ${INCLUDED_MONTHS} months of Local SEO start from launch day.`,
   },
   {
-    q: 'What if my business serves customers at their location instead of at a shop?',
-    a: 'That can still work. Service-area businesses can be eligible for Google Business Profile, as long as the business meets Google’s eligibility rules for in-person service and accurate service-area representation.',
+    q: 'Will I need to provide anything?',
+    a: 'Yes: your business details, contact information, logo if you have one, a short description of each service, photos of your work, and access to any existing Google Business Profile or website accounts.',
   },
   {
     q: 'Can you guarantee that my business will rank number one on Google?',
-    a: 'No one can guarantee that. Google says local results are influenced by factors like relevance, distance, and prominence. What we can do is help your business present complete, accurate, and stronger information so you are in a much better position.',
+    a: 'No one can honestly guarantee that. Google says local results depend on relevance, distance and prominence. What we promise is the work: a complete, accurate website and profile, kept active, with a monthly report so you can see what is changing.',
   },
   {
-    q: 'Will the website include a way for people to contact me quickly?',
-    a: 'Yes. The goal is to make it easy for a visitor to understand what you do and then take the next step, whether that is calling, messaging on WhatsApp, or submitting an enquiry.',
+    q: `Are hosting or other third-party costs part of the ${OFFER_PRICE}?`,
+    a: 'One year of domain registration is included. If anything else from a third party is needed, such as a paid tool you ask for, we tell you the cost before you commit.',
   },
   {
-    q: 'Are domain, hosting, or other third-party costs part of the NGN 250,000?',
-    a: 'The NGN 250,000 covers the offer described on this page. If any third-party items such as domain registration, hosting, or paid tools are needed, we will explain them clearly before you commit.',
-  },
-  {
-    q: 'How do I get started if I am ready to buy?',
-    a: 'Use the WhatsApp button on this page and send us a message. We will confirm your business details, answer any final questions, and guide you through the next step to begin.',
+    q: 'How do I get started?',
+    a: 'Tap the WhatsApp button on this page and send us a message. We confirm your business details, answer any final questions and send you an invoice to begin.',
   },
 ];
 
 export const metadata: Metadata = {
-  title: 'Website + Google Business Profile Offer | Elevate Web & Marketing',
-  description:
-    'A dedicated landing page for businesses that want a lead-focused website and Google Business Profile optimization for NGN 250,000.',
+  title: `${OFFER_NAME} for ${OFFER_PRICE} | Elevate Web & Marketing`,
+  description: `A business website with Google Business Profile setup, plus ${INCLUDED_MONTHS} months of Local SEO after launch, for ${OFFER_PRICE}. Message us on WhatsApp to start.`,
   alternates: { canonical: '/google-business-profile-website-offer' },
   openGraph: {
     type: 'website',
     url: `${SITE_URL}/google-business-profile-website-offer`,
     siteName: siteConfig.companyName,
-    title: 'Website + Google Business Profile Offer | Elevate Web & Marketing',
-    description:
-      'Learn why your business needs a website and Google Business Profile optimization, watch the campaign video, and message us to purchase the NGN 250,000 offer.',
+    title: `${OFFER_NAME} for ${OFFER_PRICE} | Elevate Web & Marketing`,
+    description: `Website, Google Business Profile setup and ${INCLUDED_MONTHS} months of Local SEO for ${OFFER_PRICE}. Watch the video and message us on WhatsApp.`,
     images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Elevate Web & Marketing' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Website + Google Business Profile Offer | Elevate Web & Marketing',
-    description:
-      'Watch the video, understand the offer, and message Elevate Web & Marketing on WhatsApp to purchase.',
+    title: `${OFFER_NAME} for ${OFFER_PRICE} | Elevate Web & Marketing`,
+    description: `Website, Google Business Profile setup and ${INCLUDED_MONTHS} months of Local SEO for ${OFFER_PRICE}.`,
     images: ['/twitter-image'],
   },
 };
 
 export default function GoogleBusinessProfileWebsiteOfferPage() {
   const whatsappUrl = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
-    'Hi Elevate Web & Marketing, I am interested in the website + Google Business Profile offer for NGN 250,000.'
+    `Hi Elevate Web & Marketing, I am interested in the website + ${INCLUDED_MONTHS} months of Local SEO offer for ${OFFER_PRICE}.`
   )}`;
 
   const offerItems = [
-    'A business website designed to help visitors trust you and take action.',
-    'Google Business Profile optimization to improve how your business appears on Google.',
-    'A clearer online presence that supports enquiries, calls, and qualified leads.',
+    'A 4-page business website with a contact form, click-to-call and a WhatsApp button.',
+    'Google Business Profile set up or cleaned up and linked to your website.',
+    `${INCLUDED_MONTHS} months of Local SEO after launch: profile posts, photos, review replies and a monthly report.`,
   ];
 
   const whyItMatters = [
     {
       title: 'People search before they buy',
-      body: 'When prospects hear about your business, many of them check Google before they message or call. If your presence looks weak or incomplete, you can lose trust before the conversation even starts.',
+      body: 'When someone hears about your business, they often check Google before they message or call. If your presence looks weak or incomplete, you can lose them before the conversation starts.',
       icon: SearchCheck,
     },
     {
       title: 'Your profile helps you get found locally',
-      body: 'A strong Google Business Profile helps your business show up with the details people need such as your service area, contact information, reviews, and website link.',
+      body: 'A complete Google Business Profile shows your service area, contact details, reviews and website link to people searching on Google and Maps.',
       icon: MapPinned,
     },
     {
-      title: 'Your website helps you convert attention',
-      body: 'Your website gives prospects the full story: what you do, who you help, why they should trust you, and the next step they should take.',
+      title: 'Your website turns attention into enquiries',
+      body: 'Your website gives people the full story: what you do, who you help, why they can trust you, and how to contact you.',
       icon: Globe,
     },
   ];
 
-  const proofPoints = [
-    'Stronger first impression for people who search your business name.',
-    'A cleaner path from Google to your website to your WhatsApp or enquiry.',
-    'More clarity around your offer, services, and business credibility.',
+  const timeline = [
+    {
+      title: 'Week 1 to 2: build and launch',
+      body: 'We build your website, set up or clean up your Google Business Profile, link the two and check that Google can read every page.',
+    },
+    {
+      title: 'Month 1: keep the profile active',
+      body: 'New photos and posts on your profile, help answering reviews, your listings kept in step with your website, and your first monthly report.',
+    },
+    {
+      title: `Month ${INCLUDED_MONTHS}: same work, second report`,
+      body: `The same monthly work, and a report that compares month ${INCLUDED_MONTHS} with month 1. Then you decide whether to continue at ${MONTHLY} a month.`,
+    },
   ];
 
   return (
@@ -163,16 +174,16 @@ export default function GoogleBusinessProfileWebsiteOfferPage() {
           <div className="relative mx-auto grid max-w-7xl 2xl:max-w-[88rem] gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:px-8 lg:py-20">
             <div className="max-w-3xl">
               <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-4 py-2 text-sm font-semibold text-accent">
-                Website + Google Business Profile Offer
+                {OFFER_NAME}
               </div>
               <h1 className="font-heading text-4xl font-bold leading-tight text-primary dark:text-white sm:text-5xl lg:text-6xl">
-                If customers cannot find your business online, this is how we help them find you now.
+                A website, your Google profile set up, and {INCLUDED_MONTHS} months of work after launch.
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text/80 dark:text-gray-300 sm:text-xl">
-                Play now to understand what we will do for your business. We build a business
-                website and optimize your Google Business Profile so people can find you, trust
-                you, and message you more easily. The full offer is
-                <span className="font-bold text-primary dark:text-white"> NGN 250,000</span>.
+                Most website packages stop on launch day. This one keeps going: we build your
+                website, set up your Google Business Profile, then keep the profile active for{' '}
+                {INCLUDED_MONTHS} months and report to you each month. All for
+                <span className="font-bold text-primary dark:text-white"> {OFFER_PRICE}</span>.
               </p>
 
               <div className="mt-8 flex flex-col gap-4 sm:flex-row">
@@ -193,7 +204,7 @@ export default function GoogleBusinessProfileWebsiteOfferPage() {
                   className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl border-2 border-primary/15 bg-white px-7 py-4 font-heading text-base font-semibold text-primary transition-colors hover:border-accent hover:text-accent dark:border-white/15 dark:bg-slate-800 dark:text-white"
                 >
                   <MessageCircleMore size={20} />
-                  Message Us Directly on WhatsApp
+                  Message Us on WhatsApp
                 </TrackedWhatsAppLink>
               </div>
 
@@ -214,28 +225,28 @@ export default function GoogleBusinessProfileWebsiteOfferPage() {
               <div className="rounded-[28px] border border-primary/10 bg-primary p-1 shadow-2xl shadow-primary/15 dark:border-white/10">
                 <div className="rounded-[24px] bg-[linear-gradient(180deg,#0b1f3a,#132a49)] p-7 text-white">
                   <p className="text-sm font-semibold uppercase tracking-[0.22em] text-white/65">
-                    Investment
+                    One payment
                   </p>
                   <p className="mt-4 font-heading text-5xl font-bold leading-none sm:text-6xl">
-                    NGN 250,000
+                    {OFFER_PRICE}
                   </p>
                   <p className="mt-4 max-w-sm text-sm leading-6 text-white/80">
-                    One focused offer for businesses that want a stronger online presence and a
-                    clearer path to leads.
+                    {NORMAL_TOTAL} of work at our normal prices: the {OFFER_PRICE} Starter Website plus{' '}
+                    {INCLUDED_MONTHS} months of the {MONTHLY}-a-month Local SEO Plan.
                   </p>
 
                   <div className="mt-7 space-y-3 rounded-2xl bg-white/8 p-5">
                     <div className="flex items-start gap-3">
                       <Star className="mt-0.5 h-5 w-5 text-[#f8d268]" />
                       <p className="text-sm text-white/90">
-                        Clear pricing on the page so visitors know exactly what the offer is.
+                        No automatic monthly charge. After {INCLUDED_MONTHS} months you choose
+                        whether to continue at {MONTHLY} a month.
                       </p>
                     </div>
                     <div className="flex items-start gap-3">
                       <ArrowRight className="mt-0.5 h-5 w-5 text-accent" />
                       <p className="text-sm text-white/90">
-                        Play this video, understand what we will do for your business, then message
-                        us on WhatsApp when you are ready to move forward.
+                        You own the website, the domain and the profile, whether you continue or not.
                       </p>
                     </div>
                   </div>
@@ -248,7 +259,7 @@ export default function GoogleBusinessProfileWebsiteOfferPage() {
                     className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#25D366] px-6 py-4 font-heading text-base font-semibold text-white transition-transform hover:scale-[1.01]"
                   >
                     <MessageCircleMore size={20} />
-                    Buy via WhatsApp
+                    Start on WhatsApp
                   </TrackedWhatsAppLink>
                 </div>
               </div>
@@ -263,12 +274,11 @@ export default function GoogleBusinessProfileWebsiteOfferPage() {
                 Watch the explanation
               </p>
               <h2 className="font-heading text-3xl font-bold text-primary dark:text-white sm:text-4xl">
-                Play this video to see how customers can find your business online now.
+                How customers find your business online
               </h2>
               <p className="mt-4 text-base leading-7 text-text/80 dark:text-gray-300 sm:text-lg">
-                This video explains what a better website and a properly optimized Google Business
-                Profile can do for your business, why visibility matters, and how this helps turn
-                search interest into real enquiries.
+                This video explains what a website and a properly set-up Google Business Profile do
+                for your business, and why both matter when people search.
               </p>
             </div>
 
@@ -276,8 +286,9 @@ export default function GoogleBusinessProfileWebsiteOfferPage() {
 
             <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-accent/20 bg-accent/10 p-5 sm:flex-row sm:items-center sm:justify-between">
               <p className="max-w-2xl text-sm leading-6 text-primary dark:text-white">
-                Finished watching? Message us directly on WhatsApp now if you are ready to purchase
-                the <span className="font-bold">NGN 250,000</span> offer.
+                Finished watching? Message us on WhatsApp to start the{' '}
+                <span className="font-bold">{OFFER_PRICE}</span> website + {INCLUDED_MONTHS} months
+                of Local SEO offer.
               </p>
               <TrackedWhatsAppLink
                 href={whatsappUrl}
@@ -327,39 +338,43 @@ export default function GoogleBusinessProfileWebsiteOfferPage() {
           <div className="mx-auto grid max-w-7xl 2xl:max-w-[88rem] gap-8 px-4 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:px-8">
             <div className="rounded-[28px] border border-primary/10 bg-primary p-8 text-white">
               <p className="text-sm font-semibold uppercase tracking-[0.22em] text-white/65">
-                What you are paying for
+                What happens when
               </p>
               <h2 className="mt-4 font-heading text-3xl font-bold sm:text-4xl">
-                NGN 250,000 for a better digital first impression
+                Launch, then {INCLUDED_MONTHS} months of work on your profile
               </h2>
               <p className="mt-4 text-base leading-7 text-white/82">
-                This offer is designed for businesses that want to stop looking invisible or
-                incomplete online and start presenting themselves in a way that wins more trust.
+                A profile that is set up once and left alone goes quiet. The months after launch
+                are when photos, posts and review replies keep it current.
               </p>
             </div>
 
             <div className="rounded-[28px] border border-gray-200/70 bg-white p-8 dark:border-white/10 dark:bg-slate-800">
-              <h3 className="font-heading text-2xl font-semibold text-primary dark:text-white">
-                What the offer is meant to help you achieve
-              </h3>
-              <ul className="mt-6 space-y-4">
-                {proofPoints.map((point) => (
-                  <li key={point} className="flex items-start gap-3">
-                    <BadgeCheck className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
-                    <span className="text-sm leading-7 text-text/80 dark:text-gray-300">{point}</span>
+              <ol className="space-y-6">
+                {timeline.map((step) => (
+                  <li key={step.title} className="flex items-start gap-3">
+                    <BadgeCheck className="mt-1 h-5 w-5 shrink-0 text-accent" />
+                    <div>
+                      <h3 className="font-heading text-lg font-semibold text-primary dark:text-white">
+                        {step.title}
+                      </h3>
+                      <p className="mt-1 text-sm leading-7 text-text/80 dark:text-gray-300">{step.body}</p>
+                    </div>
                   </li>
                 ))}
-              </ul>
+              </ol>
 
-              <div className="mt-7 rounded-2xl border border-dashed border-accent/35 bg-accent/5 p-5">
-                <p className="text-sm font-semibold text-primary dark:text-white">
-                  Ready to move forward?
-                </p>
-                <p className="mt-2 text-sm leading-6 text-text/80 dark:text-gray-300">
-                  Click the WhatsApp button and tell us you want the website + Google Business
-                  Profile offer. We will take it from there.
-                </p>
-              </div>
+              <p className="mt-7 rounded-2xl border border-dashed border-accent/35 bg-accent/5 p-5 text-sm leading-6 text-text/80 dark:text-gray-300">
+                Already have a website? See our{' '}
+                <Link href="/services/local-seo" className="font-semibold text-accent hover:underline">
+                  Local SEO service
+                </Link>{' '}
+                or all{' '}
+                <Link href="/pricing" className="font-semibold text-accent hover:underline">
+                  prices
+                </Link>
+                .
+              </p>
             </div>
           </div>
         </section>
@@ -371,13 +386,8 @@ export default function GoogleBusinessProfileWebsiteOfferPage() {
                 Frequently asked questions
               </p>
               <h2 className="font-heading text-3xl font-bold text-primary dark:text-white sm:text-4xl">
-                Common questions before buying
+                Common questions before you start
               </h2>
-              <p className="mt-4 text-base leading-7 text-text/80 dark:text-gray-300">
-                These questions reflect the things businesses commonly ask before investing in a
-                website and Google Business Profile optimization, including the extra questions that
-                usually come up around eligibility, verification, reviews, and ranking.
-              </p>
             </div>
 
             <div className="space-y-4">
@@ -400,16 +410,15 @@ export default function GoogleBusinessProfileWebsiteOfferPage() {
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
             <div className="rounded-[32px] bg-[linear-gradient(135deg,#0b1f3a,#18385f)] p-8 text-white shadow-2xl shadow-primary/20 sm:p-10">
               <p className="text-sm font-semibold uppercase tracking-[0.22em] text-white/65">
-                Clear next step
+                Next step
               </p>
               <h2 className="mt-4 font-heading text-3xl font-bold sm:text-4xl">
-                Play this video. If you are ready, message us on WhatsApp and get started.
+                Message us on WhatsApp and we will take it from there.
               </h2>
               <p className="mt-4 max-w-3xl text-base leading-7 text-white/80">
-                This page is here to remind you why you clicked, what the offer is, and what to do
-                next. The offer is <span className="font-bold text-white">NGN 250,000</span> for a
-                business website plus Google Business Profile optimization so customers can find and
-                trust your business more easily online.
+                <span className="font-bold text-white">{OFFER_PRICE}</span> for a business website,
+                Google Business Profile setup, and {INCLUDED_MONTHS} months of Local SEO after
+                launch. Tell us your business name and what you do, and we will confirm the details.
               </p>
 
               <div className="mt-8 flex flex-col gap-4 sm:flex-row">

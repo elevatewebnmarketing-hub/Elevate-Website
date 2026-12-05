@@ -13,11 +13,12 @@ const PRICING_POINTER = {
     'Starter Website: four pages, a year of domain, Google Business Profile setup and core SEO',
     'Business Website: more pages, landing-page support and lead tracking',
     'Local SEO Plan: Google, Bing, Apple and Facebook profiles set up and kept in step, review help and a monthly report',
+    'New website and local SEO together: the [website + 2 months of Local SEO offer](/google-business-profile-website-offer)',
     'Google Ads and Facebook & Instagram Ads management, priced per platform; your ad spend is separate',
   ],
 };
 
-const UPDATED = '2026-11-09';
+const UPDATED = '2026-12-05';
 
 export const abujaLocationPages: Record<string, ServicePageConfig> = {
   abuja: {
@@ -32,7 +33,7 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
       metaDescription:
         'Web design and local SEO in Abuja from the team behind Mansa Luxe Realty’s site. Pages Google and ChatGPT can read, and reports on who called you.',
       h1: 'Web design and SEO in Abuja',
-      updated: '2026-11-20',
+      updated: '2026-12-05',
       keyTakeaways: [
         'We build websites and do local SEO for Abuja businesses. Our founder lives and works in Abuja; we don’t have an Abuja office yet, so we come to you. Our office is in Asaba.',
         'The first meeting is a free discovery visit at your business, anywhere in Abuja, usually within 24 hours of booking.',
@@ -409,7 +410,7 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
       metaDescription:
         'Our office is by Okpanam City Gate. We built MR DGN Construction’s site, which ChatGPT lists first for cement blocks in Asaba. Websites and SEO for Okpanam.',
       h1: 'Web design and SEO in Okpanam, Asaba',
-      updated: '2026-11-20',
+      updated: '2026-12-05',
       keyTakeaways: [
         'Our office address is MR DGN’s office: Jossie Excel School, after Okpanam City Gate by the Express, Asaba.',
         'We built the website for MR DGN Construction, a building-materials supplier in Okpanam. ChatGPT listed it first when asked where to buy cement blocks in Asaba with delivery (our test, 6 November 2026).',

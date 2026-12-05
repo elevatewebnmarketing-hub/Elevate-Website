@@ -64,6 +64,7 @@ export const siteConfig = {
     { href: '/services', label: 'Services' },
     { href: '/portfolio', label: 'Portfolio' },
     { href: '/pricing', label: 'Pricing' },
+    { href: '/google-business-profile-website-offer', label: 'Website + 2 Months of Local SEO' },
     { href: '/process', label: 'Process' },
     { href: '/blog', label: 'Blog' },
     { href: '/faq', label: 'FAQ' },
