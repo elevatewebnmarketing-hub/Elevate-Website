@@ -99,6 +99,7 @@ Research behind these: `seo/research-2026-11-09.md` (Search Console export and D
 | 2026-11-16 | "Custom & Enterprise" pricing card renamed **Software & Web Apps** (custom quote) | Ufuoma lists software design and applications as a service |
 | 2026-11-16 | GBP address: **Asaba (MR DGN office) stays shown** on the profile | Ufuoma's choice after being told Google only allows a shown address where staff are present during the listed hours. Risk recorded: suspension if Google checks. Revisit if Ufuoma gets a staffed Abuja address |
 | 2026-11-16 | Open: Canada and Australia Website Care Plan prices (CAD 349, AUD 399) look out of line with the US ($59) and UK (£49) | Spotted while adding new prices; not changed, Ufuoma to confirm |
+| 2026-12-05 | **Canada and Australia prices corrected** (closes the open item above): Starter CAD 1,025 / AUD 1,140, Business CAD 1,920 / AUD 2,130, Website Care Plan CAD 79 / AUD 89 a month (were CAD 1,695 / 3,295 / 349 and AUD 1,895 / 3,595 / 399). E-commerce, Growth Suite, Local SEO and ads unchanged | Ufuoma approved. Same ratio as the 16 Nov ads and local SEO prices: US price x1.37 for CAD, x1.52 for AUD, rounded |
 
 ## 2026-11-16: `/locations/nigeria` rewritten from Ufuoma's copy
 
