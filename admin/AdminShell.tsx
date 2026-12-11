@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Logo from '@/components/ui/Logo';
-import { LayoutDashboard, FileText, MessageSquare, Briefcase, DollarSign, Menu, X, Receipt, ClipboardList, ShieldAlert, Wallet, Inbox, FolderKanban, ChevronDown } from 'lucide-react';
+import { LayoutDashboard, FileText, MessageSquare, Briefcase, DollarSign, Menu, X, Receipt, ClipboardList, ShieldAlert, Wallet, Inbox, FolderKanban, ChevronDown, Send } from 'lucide-react';
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -29,6 +29,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const navLinks = [
     { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
     { href: '/admin/leads', label: 'Leads', icon: Inbox },
+    { href: '/admin/outreach', label: 'Outreach', icon: Send },
     { href: '/admin/projects', label: 'Projects', icon: FolderKanban, match: (p: string) => p.startsWith('/admin/projects') },
     { href: '/admin/invoices', label: 'Invoices', icon: Receipt, match: (p: string) => p.startsWith('/admin/invoices') },
     { href: '/admin/intakes', label: 'Onboarding', icon: ClipboardList, match: (p: string) => p.startsWith('/admin/intakes') },

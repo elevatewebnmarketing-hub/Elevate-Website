@@ -41,6 +41,10 @@ SUPABASE_SERVICE_ROLE_KEY=eyJhbGci...
 
 Run `supabase/admin-upgrade-2026-11.sql`, then `supabase/payments-2026-11.sql`, then `supabase/payments-notes-2026-11.sql`, then `supabase/acceptance-2026-11.sql`, then `supabase/client-workflow-2026-11.sql`, then `supabase/lead-capture-2026-11.sql`, once each in the SQL Editor (login lockout log, onboarding answers, invoices, payment methods, client invoice links, payment log, visibility-check leads). Full steps, including two-step login: `docs/ADMIN-SECURITY-INVOICES-ONBOARDING.md`.
 
+## 5b. Outreach CRM (December 2026)
+
+Run `supabase/outreach-2026-12.sql` once. See `docs/OUTREACH-CRM.md`.
+
 ## 6. Seed initial data (one time)
 
 If you have existing data in `data/blog.json`, `data/testimonials.json`, `data/portfolio.json`:
