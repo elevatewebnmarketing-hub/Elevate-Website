@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Send, Search, Plus, Upload, Download, Globe, Mail, MessageCircle, Phone, Copy, Trash2, ExternalLink, Check, Clock } from 'lucide-react';
+import { Send, Search, Plus, Upload, Download, Globe, Mail, MessageCircle, Phone, Copy, Trash2, ExternalLink, Check, Clock, List, LayoutGrid } from 'lucide-react';
 import { Breadcrumbs } from '@/admin/Breadcrumbs';
 import { CardSkeleton } from '@/admin/Skeleton';
 import {
@@ -54,6 +54,7 @@ export default function AdminOutreachPage() {
   const [query, setQuery] = useState('');
   const [openId, setOpenId] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
+  const [view, setView] = useState<'list' | 'board'>('list');
   const fileRef = useRef<HTMLInputElement>(null);
 
   const load = useCallback(() => {
@@ -104,6 +105,36 @@ export default function AdminOutreachPage() {
     setItems((list) => list.map((p) => (p.id === id ? { ...p, ...patch } : p)));
   }
 
+  // Board: same country and search filters as the list, every stage shown.
+  const boardItems = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return items.filter((p) => {
+      if (country !== 'all' && p.country !== country) return false;
+      if (!q) return true;
+      return [p.name, p.niche, p.city, p.area, p.email, p.website, p.instagram, p.phone, p.whatsapp].some((v) => v.toLowerCase().includes(q));
+    });
+  }, [items, country, query]);
+
+  async function moveTo(id: string, status: ProspectStatus) {
+    const before = items.find((p) => p.id === id);
+    if (!before || before.status === status) return;
+    setError('');
+    patchLocal(id, { status });
+    try {
+      await api(`/api/outreach/${id}`, { method: 'PATCH', body: JSON.stringify({ status }) });
+    } catch (e) {
+      patchLocal(id, { status: before.status });
+      setError((e as Error).message);
+    }
+  }
+
+  function openInList(id: string) {
+    setFilter('all');
+    setView('list');
+    setOpenId(id);
+    setTimeout(() => document.getElementById(`prospect-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+  }
+
   return (
     <div>
       <Breadcrumbs items={[{ label: 'Dashboard', href: '/admin' }, { label: 'Outreach' }]} />
@@ -145,8 +176,11 @@ export default function AdminOutreachPage() {
           <button
             key={s.value}
             type="button"
-            onClick={() => setFilter(s.value)}
-            aria-pressed={filter === s.value}
+            onClick={() => {
+              setFilter(s.value);
+              setView('list');
+            }}
+            aria-pressed={view === 'list' && filter === s.value}
             className={`rounded-xl border p-3 text-left transition ${filter === s.value ? 'border-accent bg-accent/5' : 'border-gray-200 bg-white hover:border-accent'}`}
           >
             <span className="block font-heading font-bold text-2xl text-primary">{counts[s.value] ?? 0}</span>
@@ -156,7 +190,14 @@ export default function AdminOutreachPage() {
       </div>
 
       <div className="flex flex-wrap items-center gap-2 mb-6 text-sm">
-        {(['open', 'due', 'all'] as const).map((f) => (
+        <div className="flex rounded-full border border-gray-200 bg-white p-0.5" role="group" aria-label="View">
+          {(['list', 'board'] as const).map((v) => (
+            <button key={v} type="button" onClick={() => setView(v)} aria-pressed={view === v} className={`flex items-center gap-1 px-3 py-1 rounded-full ${view === v ? 'bg-accent/10 text-primary font-medium' : ''}`}>
+              {v === 'list' ? <List size={14} aria-hidden /> : <LayoutGrid size={14} aria-hidden />} {v === 'list' ? 'List' : 'Pipeline'}
+            </button>
+          ))}
+        </div>
+        {view === 'list' && (['open', 'due', 'all'] as const).map((f) => (
           <button key={f} type="button" onClick={() => setFilter(f)} aria-pressed={filter === f} className={`px-3 py-1.5 rounded-full border ${filter === f ? 'border-accent bg-accent/10 text-primary font-medium' : 'border-gray-200 bg-white'}`}>
             {f === 'open' ? 'Still open' : f === 'due' ? `Follow up due (${due})` : `All (${items.length})`}
           </button>
@@ -179,6 +220,8 @@ export default function AdminOutreachPage() {
 
       {loading ? (
         <CardSkeleton />
+      ) : view === 'board' ? (
+        <Board items={boardItems} onMove={moveTo} onOpen={openInList} />
       ) : shown.length === 0 ? (
         <div className="p-10 text-center bg-white rounded-card shadow-soft border border-gray-100">
           <Send className="mx-auto mb-3 text-text/40" size={32} aria-hidden />
@@ -187,7 +230,7 @@ export default function AdminOutreachPage() {
       ) : (
         <ul className="space-y-3">
           {shown.map((p) => (
-            <li key={p.id} className="bg-white rounded-card shadow-soft border border-gray-100">
+            <li key={p.id} id={`prospect-${p.id}`} className="bg-white rounded-card shadow-soft border border-gray-100 scroll-mt-4">
               <button type="button" onClick={() => setOpenId(openId === p.id ? null : p.id)} aria-expanded={openId === p.id} className="w-full flex flex-wrap items-center justify-between gap-3 p-5 text-left">
                 <span className="min-w-0">
                   <span className="font-heading font-semibold text-primary">{p.name}</span>
@@ -222,6 +265,89 @@ export default function AdminOutreachPage() {
           ))}
         </ul>
       )}
+    </div>
+  );
+}
+
+function Board({ items, onMove, onOpen }: { items: Prospect[]; onMove: (id: string, s: ProspectStatus) => void; onOpen: (id: string) => void }) {
+  const [over, setOver] = useState<ProspectStatus | null>(null);
+  const byStatus = useMemo(() => {
+    const m = new Map<ProspectStatus, Prospect[]>();
+    for (const s of PROSPECT_STATUSES) m.set(s.value, []);
+    for (const p of items) m.get(p.status)?.push(p);
+    // Follow-ups that are due first, then the most recently touched.
+    for (const list of m.values())
+      list.sort((a, b) => (a.nextFollowUp ?? '9999').localeCompare(b.nextFollowUp ?? '9999') || (b.lastTouchAt ?? '').localeCompare(a.lastTouchAt ?? ''));
+    return m;
+  }, [items]);
+
+  return (
+    <div className="overflow-x-auto pb-2" aria-label="Pipeline board">
+      <div className="flex gap-3 min-w-max">
+        {PROSPECT_STATUSES.map((s) => {
+          const list = byStatus.get(s.value) ?? [];
+          return (
+            <section
+              key={s.value}
+              onDragOver={(e) => {
+                e.preventDefault();
+                setOver(s.value);
+              }}
+              onDragLeave={() => setOver((o) => (o === s.value ? null : o))}
+              onDrop={(e) => {
+                e.preventDefault();
+                setOver(null);
+                const id = e.dataTransfer.getData('text/plain');
+                if (id) onMove(id, s.value);
+              }}
+              className={`w-64 shrink-0 rounded-card border p-2 ${over === s.value ? 'border-accent bg-accent/5' : 'border-gray-200 bg-gray-50'}`}
+            >
+              <h2 className="flex items-center justify-between px-1 pb-2 text-sm font-semibold text-primary">
+                <span>{s.label}</span>
+                <span className="text-xs font-normal text-text/60">{list.length}</span>
+              </h2>
+              <ul className="space-y-2 max-h-[70vh] overflow-y-auto">
+                {list.map((p) => (
+                  <li
+                    key={p.id}
+                    draggable
+                    onDragStart={(e) => {
+                      e.dataTransfer.setData('text/plain', p.id);
+                      e.dataTransfer.effectAllowed = 'move';
+                    }}
+                    className="bg-white rounded-xl border border-gray-100 shadow-soft p-3 text-sm cursor-grab active:cursor-grabbing"
+                  >
+                    <button type="button" onClick={() => onOpen(p.id)} className="block w-full text-left">
+                      <span className="block font-medium text-primary line-clamp-1">{p.name}</span>
+                      <span className="block text-xs text-text/60 line-clamp-1">{[p.niche, p.country].filter(Boolean).join(' · ')}</span>
+                      {p.lastTouchAt && <span className="block text-xs text-text/50">Last {fmt(p.lastTouchAt)}</span>}
+                    </button>
+                    <div className="mt-2 flex items-center justify-between gap-2">
+                      {p.nextFollowUp && !CLOSED.includes(p.status) ? (
+                        <span className={`flex items-center gap-1 text-xs px-2 py-0.5 rounded-full ${p.nextFollowUp <= today() ? 'bg-red-50 text-red-700' : 'bg-gray-100 text-gray-600'}`}>
+                          <Clock size={11} aria-hidden /> {p.nextFollowUp}
+                        </span>
+                      ) : (
+                        <span />
+                      )}
+                      <select
+                        value={p.status}
+                        onChange={(e) => onMove(p.id, e.target.value as ProspectStatus)}
+                        aria-label={`Move ${p.name} to`}
+                        className="text-xs border border-gray-200 rounded-md px-1 py-0.5 bg-white"
+                      >
+                        {PROSPECT_STATUSES.map((o) => (
+                          <option key={o.value} value={o.value}>{o.label}</option>
+                        ))}
+                      </select>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
     </div>
   );
 }
