@@ -1,5 +1,27 @@
 [
   {
+    "id": "14",
+    "name": "Charihelp",
+    "industry": "Community & Social Impact",
+    "description": "A community platform where people can offer free items, services and cash support or ask for help nearby.",
+    "image": "/images/portfolio/screens/charihelp.webp",
+    "url": "https://www.charihelp.org",
+    "featured": true,
+    "service": "website-development",
+    "problem": "Someone with a spare appliance or a skill to share needs a way to find people nearby who could use it. People looking for help need a way to ask for what they need.",
+    "solution": "We built a searchable directory with filters for items, services and cash support. People can browse local offers, post a request or list something to give away.",
+    "screenshots": [],
+    "technologies": [
+      "Next.js",
+      "React",
+      "Supabase",
+      "Leaflet"
+    ],
+    "result": "Visitors can find offers by location and category, respond to requests and offer help from the same site.",
+    "ownerName": null,
+    "ownerJob": null
+  },
+  {
     "id": "1",
     "name": "MR DGN Group",
     "industry": "Business & Consulting",
