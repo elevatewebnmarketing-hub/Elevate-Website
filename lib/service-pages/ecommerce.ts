@@ -13,16 +13,17 @@ export const ecommerce: ServicePageConfig = {
     metaDescription:
       'E-commerce websites with product pages, cart, checkout, payments and order alerts, built so Google can index every product. Fixed prices, 3 to 5 weeks.',
     h1: 'E-commerce website design',
-    updated: '2026-11-09',
+    updated: '2026-12-19',
     keyTakeaways: [
-      'An online shop with a product catalogue, cart, checkout, payment and order notifications.',
-      'Every product gets its own page that Google can read and index, with a product sitemap.',
-      'Typical delivery is 3 to 5 weeks, with two rounds of revisions before launch.',
-      'The Growth Suite adds GA4 e-commerce tracking, Tag Manager and Search Console setup.',
+      'The ₦600,000 store includes product pages, a cart, payment setup and order alerts.',
+      'The ₦1,000,000 Growth Suite adds ecommerce tracking, Tag Manager and a reporting dashboard.',
+      'Allow 3 to 5 weeks for a standard store, including two rounds of revisions.',
+      'For a quote, send your product count, delivery areas and preferred payment method.',
     ],
     intro: [
-      'If you sell products on Instagram and WhatsApp, every order costs you a conversation: price, stock, delivery, account number, proof of payment. An online shop lets customers do that themselves, at any hour, and lets Google show your products to people searching for them.',
-      'We build shops in custom code, on Shopify or on the platform you prefer, and connect Paystack, Flutterwave, Stripe (for businesses in countries Stripe supports), bank transfer with manual checks, or crypto through NOWPayments. Every product gets a page Google can read. Our guide to [launching an online store in Nigeria](/guides/launch-online-store-nigeria) walks through each step.',
+      'An online store starts at ₦600,000 in Nigeria. Customers can check prices, add products to a cart and pay through Paystack or Flutterwave without waiting for a WhatsApp reply.',
+      'Choose the ₦1,000,000 Growth Suite if you also need to track which campaigns lead to sales. [Compare the packages](/pricing) or [plan your store launch](/guides/launch-online-store-nigeria).',
+      'We build custom stores and Shopify sites. For a live example, explore the [BSG fragrance shop](https://experiencebsg.com).',
     ],
     problems: [
       'You sell products through Instagram or WhatsApp and spend hours answering the same questions.',
