@@ -30,20 +30,18 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
     detail: {
       metaTitle: 'Web Design & SEO in Abuja',
       metaDescription:
-        'Web design and local SEO in Abuja from the team behind Mansa Luxe Realty’s site. Pages Google and ChatGPT can read, and reports on who called you.',
-      h1: 'Web design and SEO in Abuja',
-      updated: '2026-11-20',
+        'Meet your website designer at your Abuja business. Compare four-page websites from ₦250,000, lead tracking and local SEO for an existing site.',
+      h1: 'Website design and local SEO in Abuja',
+      updated: '2026-12-19',
       keyTakeaways: [
-        'We build websites and do local SEO for Abuja businesses. Our founder lives and works in Abuja; we don’t have an Abuja office yet, so we come to you. Our office is in Asaba.',
-        'The first meeting is a free discovery visit at your business, anywhere in Abuja, usually within 24 hours of booking.',
-        'Our Abuja proof is Mansa Luxe Realty: its Google impressions grew from 46 in May 2026 to 843 in October 2026, and it appeared in Google’s AI Overviews 363 times in those six months.',
-        'In early November 2026 two business owners contacted us about getting found on Google. One told us ChatGPT had suggested us.',
-        'Around 70 people a month search “web design in Abuja”. Page 1 is mostly small agencies with one Abuja page, so a well-built site can compete.',
-        'We report progress by the people who call or message you from Google and AI search, not only by clicks.',
+        'Our founder, Ufuoma Onakpoyan, works in Abuja and visits your business by appointment. Our office is in Asaba.',
+        'Your first discovery visit is free. We usually meet within 24 hours of booking, subject to availability.',
+        'Starter websites cost ₦250,000 and usually take 7 to 10 business days. Business websites cost ₦450,000 and usually take 2 to 4 weeks.',
       ],
       intro: [
-        'Most of the businesses that ask us for help in Abuja have the same problem: people search for exactly what they sell, and someone else shows up. We fix that with a website that has a page for each thing you sell, a Google Business Profile that matches it, and text that ChatGPT and Google’s AI answers can read and quote.',
-        'Our founder lives and works in Abuja, and Abuja is the main area we serve. We visit businesses across the city, from Maitama, Wuse, Jabi and Garki to Gwarinpa, Lokogoma, Kubwa and Lugbe; the first visit is free. Our office is MR DGN’s office in Asaba. If you mainly want ChatGPT to recommend you, start with [our ChatGPT guide](/guides/how-to-get-recommended-by-chatgpt).',
+        'Looking for a website designer in Abuja? At our first meeting, show us how a customer currently asks for a quote, books a visit or places an order. We use that example to decide what your website needs.',
+        'For a simple introduction to your business with WhatsApp contact, compare our [website design packages](/pricing). If you run ads and need a separate landing page with form tracking, consider the Business Website.',
+        'Already have a website? Our [local SEO service in Abuja](/services/local-seo) covers Google Business Profile setup and ongoing management for a ₦70,000 setup fee and ₦30,000 per month.',
       ],
       problems: [
         'You run a business in Abuja, such as a clinic, a law firm, an estate agency, a school or a contractor, and customers can’t find you when they search.',
@@ -53,24 +51,24 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
       ],
       included: [
         {
-          title: 'A page for each service you sell',
+          title: 'Pages organised around your services',
           detail:
-            'Each page names the service and Abuja in the title and heading, answers the questions buyers ask, and shows your work. Google matches searches to pages, so one “Services” page can only rank for one thing.',
+            'We group related services together. When a service has its own process, examples and pricing, we give it a dedicated page so a customer can make a decision there.',
         },
         {
           title: 'Google Business Profile set up or cleaned up',
           detail:
-            'Categories, services, hours, photos and a description that match your website. If you serve customers at their location, we set you up as a service-area business with your address hidden, which is what Google’s rules ask for.',
+            'Categories, services, hours, photos and a description that match your website. If you visit customers and never receive them at your premises, we set you up as a service-area business with your address hidden, which is what Google’s rules ask for.',
         },
         {
           title: 'Pages Google and AI tools can read',
           detail:
-            'Server-rendered pages, so the text is in the HTML and not only produced by JavaScript, plus a sitemap submitted to Google Search Console and Bing Webmaster Tools. AI crawlers mostly don’t run JavaScript, so this decides whether ChatGPT can see you at all.',
+            'Server-rendered pages, so the text is in the HTML and not only produced by JavaScript, plus a sitemap submitted to Google Search Console and Bing Webmaster Tools.',
         },
         {
           title: 'Listings Abuja buyers check',
           detail:
-            'The same name, address and phone number on Google, Bing, Apple Maps, Facebook and Nigerian directories such as VConnect and Finelib. When they disagree, Google trusts all of them less.',
+            'The same name, address and phone number on Google, Bing, Apple Maps, Facebook and Nigerian directories such as VConnect and Finelib. We check for old contact details that could send customers to the wrong place.',
         },
         {
           title: 'A way to ask for honest reviews',
@@ -80,7 +78,7 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
         {
           title: 'Reports on calls and messages',
           detail:
-            'Each month we show how many people found you on Google and AI search, and how many called, messaged or filled in a form. That’s the number that tells you whether it’s working.',
+            'We separate recorded calls and submitted forms from clicks on phone and WhatsApp buttons. We report the source when it is available.',
         },
       ],
       process: [
@@ -111,7 +109,7 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
           name: 'Mansa Luxe Realty, Abuja and Asaba',
           url: 'https://mansaluxerealty.mrdgngroup.com',
           detail:
-            'A real estate agency selling homes in Katampe Extension, Guzape, Gwarinpa Extension and Idu, and land in Asaba. We rebuilt the site so every listing and area has its own readable page. In our own tests in November 2026, ChatGPT named Mansa Luxe first or second when asked about property in Katampe Extension.',
+            'For our own property business, we built separate pages for homes in Abuja and land in Asaba. A buyer can inspect listing details and enquire about a specific home.',
         },
         {
           name: 'FP Conglomerate, Abuja',
@@ -132,17 +130,17 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
             'A building materials and construction company that works on projects in Asaba and Abuja. Separate pages for cement, blocks, pavers and delivery, each written around what buyers ask.',
         },
         {
-          name: 'Two enquiries through ChatGPT, November 2026',
+          name: 'Two enquiries about Google visibility, November 2026',
           detail:
             'Two business owners messaged us within a few days of each other asking how to get found on Google and get more clients. One told us ChatGPT had suggested us. We didn’t ask what she typed, so we can’t tell you the exact question.',
         },
       ],
       evidenceIds: ['real-estate-abuja-asaba'],
-      localHeading: 'What Abuja searches look like right now',
+      localHeading: 'What to bring to your Abuja website consultation',
       localContext: [
-        'We checked Google from an Abuja location on 9 November 2026. For “web design in Abuja” the map pack shows three agencies with 53 to 74 reviews each, and the first page below it is mostly small agencies with a single Abuja page, plus directories such as Sortlist. Nobody on that page is out of reach.',
-        'For “SEO company in Abuja” the first page is split between “best SEO companies in Abuja” lists and small agencies. Those lists matter beyond Google: ChatGPT reads them when it decides who to recommend, so part of our work is getting you named on them honestly.',
-        'Search volumes in Abuja are small. Google Ads data puts “web design in Abuja” at about 70 searches a month and “digital marketing agency in Abuja” at about 110. That’s why we build pages for the specific things you sell. A searcher who types “dental implants in Wuse” is closer to booking than one who types “dentist”.',
+        'Bring your current website or Instagram page, a sample customer question and the price or quote details you normally send in reply. You can leave out customer names and phone numbers.',
+        'For an estate agent, we can walk through a listing on a phone and check whether the buyer can find the asking price, area and inspection contact. For a retailer, we can check how a buyer selects a product and confirms delivery before paying.',
+        'If you already have a Google Business Profile, share the public Maps link. We can compare the phone number, business hours and service area with your website during the visit.',
       ],
       whyUs: [
         'We show you the Search Console numbers from our own client work, with the chart above.',
@@ -160,11 +158,11 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
         },
         {
           q: 'How long does SEO take to work in Abuja?',
-          a: 'In our experience, once the website is built properly and submitted to Google Search Console, it takes about three weeks for Google to start showing it, and the first calls often come in around then. Competitive searches take longer. We won’t promise a position or a date.',
+          a: 'Google needs time to recrawl pages. We check indexing first, then compare visibility, clicks and actual enquiries over successive months. Competitive searches can take longer and no position is guaranteed.',
         },
         {
           q: 'Can you get my Abuja business recommended by ChatGPT?',
-          a: 'We can make sure ChatGPT can read your website and finds the same facts about you elsewhere, which is what it relies on. Nobody can force a recommendation. Mansa Luxe Realty is one client ChatGPT now names for Katampe Extension property.',
+          a: 'We can check whether public pages are accessible and business details agree across sources. Recommendations vary by question and session. We cannot promise inclusion.',
         },
         {
           q: 'How much does a website cost in Abuja?',
@@ -172,7 +170,7 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
         },
         {
           q: 'Do I need an office in Abuja to show on Google Maps?',
-          a: 'No. If you visit customers or work from home, Google lets you list as a service-area business with your address hidden. If customers come to you, the address on your profile has to be a place where you meet them during your opening hours.',
+          a: 'You can qualify if you visit customers in person and hide your address when you do not receive visitors. Online-only businesses are ineligible. To display an address, check Google’s requirements for permanent signage, staffing and customer access.',
         },
         {
           q: 'Do you only work with real estate businesses?',
@@ -180,7 +178,7 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
         },
         {
           q: 'How will I know it’s working?',
-          a: 'Each month we show you how often you appeared on Google, how many people visited, and most importantly how many called, messaged on WhatsApp or sent a form after finding you on Google, ChatGPT or Bing.',
+          a: 'We compare search impressions and visits with submitted forms and confirmed enquiries. We label WhatsApp clicks separately because someone can open a chat without sending a message.',
         },
       ],
       nearby: [
@@ -492,22 +490,22 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
     title: 'Web Design & SEO in Lagos',
     subtitle: 'Remote web design and local SEO for Lagos businesses',
     description:
-      'Web design and local SEO for Lagos businesses, delivered remotely: we pick the specific searches you can win instead of chasing “SEO company in Lagos”.',
+      'Remote website design and local SEO for Lagos businesses, including online stores, service websites and donation platforms.',
     detail: {
       metaTitle: 'Web Design & SEO in Lagos',
       metaDescription:
-        'Web design and local SEO for Lagos businesses, delivered remotely. We target the specific searches you can win in your part of Lagos. Fixed prices.',
-      h1: 'Web design and SEO for Lagos businesses',
-      updated: UPDATED,
+        'Hire Elevate remotely for web design in Lagos. Compare ₦250,000 business sites and ₦600,000 online stores, and see our Lagos donation platform project.',
+      h1: 'Website design for Lagos businesses',
+      updated: '2026-12-19',
       keyTakeaways: [
-        'We work with Lagos businesses remotely, over WhatsApp and video calls. We don’t have a Lagos office.',
-        'Lagos is Nigeria’s busiest search market: about 1,600 searches a month for “SEO company in Lagos” and 480 for “web design in Lagos”.',
-        'That also makes the broad searches crowded, so we aim your pages at the service and area you actually serve.',
-        'Our Lagos client so far is SOCASEMP Initiative, a Lagos non-profit we built a donation platform for. Our search results proof is from Abuja and Asaba clients.',
+        'Our team works remotely with Lagos clients through WhatsApp and video calls. We have no Lagos office.',
+        'A four-page website costs ₦250,000. A store with product pages and checkout costs ₦600,000.',
+        'We built a donation platform for SOCASEMP Initiative in Lagos. It is a development example. We have no Lagos SEO results to report for that project.',
       ],
       intro: [
-        'Lagos has more people searching for local services than anywhere else in Nigeria, and more businesses competing for each search. A clinic in Lekki or a caterer in Ikeja is up against hundreds of others for the broad searches.',
-        'We work with Lagos clients remotely. In Lagos we built the donation platform for SOCASEMP Initiative, a non-profit. Our search results so far are with an Abuja real estate agency and an Asaba building-materials supplier, and the method is the same in Lagos.',
+        'What should a visitor be able to do on your website? For SOCASEMP Initiative, supporters needed to donate and manage their accounts. The organisation needed an admin area to manage the programme. Those two journeys shaped the build.',
+        'If you take orders on Instagram, compare a [website with WhatsApp contact](/services/website-design) with an [online store](/services/ecommerce). A shop that confirms stock manually may only need an enquiry button. A store that accepts payments needs checkout, delivery options and order notifications.',
+        'If you need [local SEO](/services/local-seo) for an existing site, send the link and your actual service area. We can review both remotely before you decide whether to rebuild.',
       ],
       problems: [
         'You run a service business in Lagos and depend on Instagram or referrals for new customers.',
@@ -552,10 +550,10 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
           detail: 'Listed first by ChatGPT for cement blocks in Asaba with delivery (our test, 6 November 2026).',
         },
       ],
-      localHeading: 'What Lagos searches look like',
+      localHeading: 'How we review a Lagos project remotely',
       localContext: [
-        'On 9 November 2026, page 1 for “SEO company in Lagos” held agency sites, directories such as Clutch and The Manifest, and the map pack had three agencies. That’s a hard page for a new site.',
-        'Searches that name a service and a part of Lagos, such as “physiotherapy clinic in Yaba”, have fewer competitors and people closer to buying. That’s where we start.',
+        'Choose one common transaction for the video walkthrough. For example, ask a buyer to select an item, check the delivery fee to Lekki or Ikeja and confirm the order. If your team quotes delivery separately, show when the buyer will receive the fee.',
+        'Use the preview link on your own phone before approval. Check the WhatsApp destination, the payment confirmation and what your staff receive after a successful order.',
       ],
       whyUs: [
         'Honest about what we have done in Lagos so far: one non-profit platform, no SEO case study yet.',
@@ -568,11 +566,11 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
         },
         {
           q: 'Can you rank my business for “web design in Lagos” or “SEO company in Lagos”?',
-          a: 'Those are among the most crowded searches in Nigeria, so we don’t start there. We aim for searches that name your exact service and area, which are easier to win and bring people closer to buying.',
+          a: 'No agency can guarantee a position. We compare your existing pages with the services customers actually search for and track changes in Search Console.',
         },
         {
           q: 'How much does a website cost for a Lagos business?',
-          a: 'The same fixed packages as everywhere in Nigeria, listed on the pricing page.',
+          a: 'Starter costs ₦250,000, Business costs ₦450,000 and an online shop costs ₦600,000. Ask for a written breakdown of ongoing costs before you approve the build.',
         },
       ],
       nearby: [
