@@ -10,28 +10,30 @@ export const localSeo: ServicePageConfig = {
   detail: {
     metaTitle: 'Local SEO Services in Abuja',
     metaDescription:
-      'Local SEO in Abuja: Google Business Profile setup, service pages, listings and reviews so customers find you on Google Maps and ChatGPT. WhatsApp us.',
+      'Get a Google Business Profile review in Abuja. Local SEO setup costs ₦70,000, then ₦30,000 monthly for profile updates, review support and reporting.',
     h1: 'Local SEO and Google Business Profile in Abuja',
-    updated: '2026-11-29',
+    updated: '2026-12-19',
     keyTakeaways: [
       'Local SEO helps nearby customers find your services on Google Search and Maps. Positions depend on relevance, distance, competition and prominence.',
-      'The work: your Google Business Profile, Bing, Apple and Facebook profiles and your website all saying the same thing, a website page for every service, and a steady flow of honest reviews.',
+      'The work: your Google Business Profile, Bing, Apple and Facebook profiles and your website all saying the same thing, clear descriptions of your services, and a steady flow of honest reviews.',
       'Price: ₦70,000 setup, then ₦30,000 a month to keep everything active and in step.',
       'We start with a visibility baseline and report changes over time. Submitting a site to Search Console does not guarantee indexing, rankings or calls.',
-      'Proof: a real estate client’s Google impressions grew from 46 a month to 843 a month in six months (chart below).',
-      'We report on calls and messages, not just clicks.',
+      'Our own property site recorded 40 Google web search clicks from May to October 2026. The chart below covers organic search, not Maps rankings.',
+      'We distinguish call and message button clicks from enquiries you confirm.',
     ],
     evidenceIds: ['real-estate-abuja-asaba'],
     intro: [
-      'When someone in Abuja types “estate agent near me” or asks ChatGPT for “a good caterer in Wuse”, a short list of businesses appears. Local SEO is the work that gets your business onto that list and keeps it there. For the ChatGPT side, see [how to get your business recommended by ChatGPT](/guides/how-to-get-recommended-by-chatgpt); to set up the profile yourself, follow our [Google Business Profile setup guide](/guides/google-business-profile-setup-nigeria). Not sure where you stand? Run the free [AI visibility check](/ai-visibility-check). Outside Abuja, our [SEO services in Nigeria](/locations/nigeria) work the same way.',
+      'If customers can find your business by name but miss it when they search nearby, send us your Google Maps link, your website and one service you want to be found for. We compare what a customer sees with what you actually offer.',
+      'For a clinic in Wuse, for example, we check whether the profile leads to the right entrance, whether the listed hours match appointment times and whether patients can book the service they searched for.',
+      'You can start with our [Google Business Profile setup guide](/guides/google-business-profile-setup-nigeria). For a wider website review, see our [SEO services in Nigeria](/locations/nigeria).',,
       'Google describes three main local ranking factors: relevance, distance and prominence. We improve how clearly your profile and website describe your services, align your listings and help you ask for genuine reviews. We cannot change your physical distance from the searcher. See [Google’s local ranking guidance](https://support.google.com/business/answer/7091).',
-      'We don’t buy links, invent reviews or stuff keywords into your business name. Those shortcuts get profiles suspended, and an appeal can take a month or more.',
+      'Google Business Profile is free. Our fee covers the work of setting up and managing your listings. An online-only business without in-person customer contact is ineligible for a profile.',
     ],
     problems: [
       'You have a Google Business Profile, but competitors with fewer years in business show above you on the map.',
       'People search for the exact thing you sell, such as “interior designer in Abuja”, and you don’t appear in the top results.',
       'Your website has one “Services” page, so Google can’t match you to each thing you offer.',
-      'ChatGPT, Gemini or Perplexity recommend other businesses when people ask about your trade, because your site gives them nothing they can read.',
+      'Your business information differs between your website, Maps and other public listings.',
       'Your address, phone number or business name differ between Google, Facebook and directories, which weakens trust signals.',
       'You get good feedback on WhatsApp, but only a handful of reviews on Google.',
     ],
@@ -64,7 +66,7 @@ export const localSeo: ServicePageConfig = {
       {
         title: 'Bing, Apple and Facebook profiles',
         detail:
-          'Bing Places (which feeds Bing and ChatGPT search), Apple Business Connect (Apple Maps and Siri) and your Facebook page set up with the same name, services, hours and description as your Google profile. Facebook pages often rank on Google for business names, so yours should look current.',
+          'Bing Places, Apple Business Connect (Apple Maps and Siri) and your Facebook page set up with the same name, services, hours and description as your Google profile. Facebook pages often rank on Google for business names, so yours should look current.',
       },
       {
         title: 'Review training: getting and answering reviews',
@@ -141,11 +143,11 @@ export const localSeo: ServicePageConfig = {
     headings: { local: 'SEO company in Abuja: where we work and what the map takes' },
     localContext: [
       'Our office is MR DGN’s office in Asaba, and our founder works from Abuja, which is the main area we serve. We don’t claim a street address in Abuja: for Abuja clients the work happens on WhatsApp, video calls and visits by appointment, and your Google profile uses your own Abuja address or service area, which is what Google uses to place you on the map.',
-      'What the Abuja map pack takes: when we checked on 9 November 2026, the top three map results for “web design in Abuja” had 74, 57 and 53 Google reviews, and for “SEO company in Abuja” 113, 48 and 38. A new profile won’t match that in a month. A complete profile, a page for every service and a steady flow of honest reviews is how you close the gap.',
+      'A search from Wuse can show different results from the same search in Gwarinpa. We record the location and search phrase when comparing results, then review profile actions and enquiries separately.',
       'Abuja is one of the most competitive cities in Nigeria online. In many trades the top map results already have dozens of reviews and real websites, so getting your profile basics right only gets you into the race. Genuine reviews, real local proof and a page for every service decide who climbs.',
       'Google’s map results depend heavily on distance: an Abuja customer is shown businesses near them, so a profile serving Gwarinpa competes mostly for searches around Gwarinpa. We set your service areas to where you really work, and use the district names customers actually type, such as Wuse, Garki, Jabi, Gwarinpa or Lugbe, only where they’re true for you.',
       'Most of your customers search on a phone using paid mobile data. We keep pages light, put WhatsApp and call buttons on the first screen, and test on a mid-range Android phone.',
-      'Google verifies Nigerian profiles mostly by video. We help you record a verification video that shows your signage, workspace and proof of operation, and we add landmarks to your address so customers and Google’s map pin agree.',
+      'Google determines which verification methods are available. If video is requested, we help you prepare evidence of the location, business operations and your authority to manage the profile.',
     ],
     whyUs: [
       'We build and fix the website and the Google profile together, so the pages and the profile use the same wording.',
