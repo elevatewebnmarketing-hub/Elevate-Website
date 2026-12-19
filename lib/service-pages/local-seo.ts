@@ -25,7 +25,7 @@ export const localSeo: ServicePageConfig = {
     intro: [
       'If customers can find your business by name but miss it when they search nearby, send us your Google Maps link, your website and one service you want to be found for. We compare what a customer sees with what you actually offer.',
       'For a clinic in Wuse, for example, we check whether the profile leads to the right entrance, whether the listed hours match appointment times and whether patients can book the service they searched for.',
-      'You can start with our [Google Business Profile setup guide](/guides/google-business-profile-setup-nigeria). For a wider website review, see our [SEO services in Nigeria](/locations/nigeria).',,
+      'You can start with our [Google Business Profile setup guide](/guides/google-business-profile-setup-nigeria). For a wider website review, see our [SEO services in Nigeria](/locations/nigeria).',
       'Google describes three main local ranking factors: relevance, distance and prominence. We improve how clearly your profile and website describe your services, align your listings and help you ask for genuine reviews. We cannot change your physical distance from the searcher. See [Google’s local ranking guidance](https://support.google.com/business/answer/7091).',
       'Google Business Profile is free. Our fee covers the work of setting up and managing your listings. An online-only business without in-person customer contact is ineligible for a profile.',
     ],
