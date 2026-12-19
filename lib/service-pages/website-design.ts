@@ -10,18 +10,19 @@ export const websiteDesign: ServicePageConfig = {
   detail: {
     metaTitle: 'Website Design in Abuja',
     metaDescription:
-      'Website design in Abuja from ₦250,000: fast, mobile-first business sites with WhatsApp buttons, service pages and SEO built in. Live in 7 to 10 days.',
+      'Website design in Abuja from ₦250,000: fast, mobile-first business sites with WhatsApp buttons, service pages and SEO built in. Starter sites take 7 to 10 business days.',
     h1: 'Website design in Abuja',
-    updated: '2026-11-29',
+    updated: '2026-12-19',
     keyTakeaways: [
-      'We design and build business websites with a page for every service, so Google can match each search to a page.',
-      'Every site is server-rendered, which means Google and AI tools like ChatGPT can read the text without running JavaScript.',
-      'Starter sites usually launch in 7 to 10 business days; Business sites take 2 to 4 weeks.',
-      'Each build includes Google Business Profile setup and a sitemap submitted to Google Search Console on launch day.',
+      'Starter costs ₦250,000 for four pages and usually takes 7 to 10 business days.',
+      'Business costs ₦450,000 for up to six core pages plus one landing page. Allow 2 to 4 weeks.',
+      'Both include one year of domain registration and Google Business Profile setup for eligible businesses.',
+      'Need customers to pay online? Compare our [online store packages](/services/ecommerce).',
     ],
     intro: [
-      'We design and build websites for businesses in Abuja and across Nigeria that want the site to do a job: bring in calls, WhatsApp messages and quote requests. Outside Abuja, see [SEO and web design in Nigeria](/locations/nigeria); for the Google Maps side, see our [local SEO services in Abuja](/services/local-seo).',
-      'Design and development are one service here. The same team plans the pages, writes the structure, designs the layout and builds it in Next.js, a modern framework that sends complete pages to Google and AI tools rather than an empty shell that only fills in after JavaScript runs.',
+      'A four-page Starter website costs ₦250,000 in Nigeria. Choose it if customers need to see your work, understand your services and request a quote by phone or WhatsApp.',
+      'Choose Business at ₦450,000 if you need separate service pages, a campaign landing page and tracking for enquiries. [Compare both packages](/pricing).',
+      'We work with businesses in Abuja and [across Nigeria](/locations/nigeria). Already have a website? See our [local SEO service](/services/local-seo) for help with Google Maps.',
     ],
     problems: [
       'You don’t have a website yet, and customers ask for “your website” before they trust you.',
@@ -91,7 +92,7 @@ export const websiteDesign: ServicePageConfig = {
       points: [
         'Starter Website: ₦250,000. 4 pages, contact form, click-to-call and WhatsApp, core SEO, Google Business Profile setup, 1 year domain, one revision round.',
         'Business Website: ₦450,000. Up to 6 pages plus a landing page, custom design, Google Business Profile registration, GA4 and lead tracking, Google Business Profile services matched to your pages, two revision rounds.',
-        'E-commerce and custom builds are quoted after a short scope call.',
+        'Online stores start at ₦600,000. We quote custom work after a scope call.',
       ],
     },
     proof: [
