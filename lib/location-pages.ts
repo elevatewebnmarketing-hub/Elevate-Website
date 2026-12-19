@@ -143,49 +143,47 @@ export const locationPages: Record<string, ServicePageConfig> = {
       'SEO and web design for businesses anywhere in Nigeria: websites Google and ChatGPT can read, a Google Business Profile to match, and fixed naira prices from ₦250,000.',
     detail: {
       metaTitle: 'SEO Company & Web Design in Nigeria',
-      // Title and description from the ChatSEO article (sized to Google's ~580px title limit).
-      titleAbsolute: 'SEO Company in Nigeria | Web Design & Local SEO - Elevate',
+      titleAbsolute: 'SEO Company in Nigeria | Local SEO & Web Design | Elevate',
       metaDescription:
-        'SEO company in Nigeria: SEO services, web design from ₦250,000, local SEO and Google Business Profile setup. Fixed prices and a reply within 48 hours.',
-      h1: 'SEO company and web design for businesses in Nigeria',
-      updated: '2026-11-20',
+        'Compare local SEO at ₦70,000 setup and ₦30,000 monthly with website design from ₦250,000. See what each includes and how we measure results in Nigeria.',
+      h1: 'SEO services for businesses in Nigeria',
+      updated: '2026-12-19',
       intro: [
-        'Elevate is an SEO company in Nigeria and a web design company in Nigeria, working remotely for businesses in every state. Search for “SEO company Nigeria” and you mostly get directories and one “Coming Soon” page: not one of them says what you get or what it costs. We do. A website Google and ChatGPT can read, a Google Business Profile to match it, and fixed naira prices from ₦250,000, with a reply within 48 hours.',
-        'Next step: message us on WhatsApp or [request a quote](/get-quote), and we’ll tell you what to fix first.',
+        'Elevate Web & Marketing is an SEO company in Nigeria. We help businesses find out why customers searching for their services miss them on Google. We work remotely across Nigeria and offer in-person visits in Abuja.',
+        'Already have a website? Send us the link, your city and the service you want customers to find. We’ll check your site and Google Business Profile before recommending changes. You can [request a quote](/get-quote) with your current website address.',
       ],
       keyTakeaways: [
-        'One team does SEO and web design for businesses anywhere in Nigeria, remotely.',
-        'You get a server-rendered website, a page per service with your city in the title, and a Google Business Profile that matches it.',
-        'Fixed naira prices, the same in every state: websites from ₦250,000, Local SEO ₦70,000 setup then ₦30,000 a month.',
-        'Proof: a real estate client’s Google impressions grew from 46 a month to 843 a month in six months (chart below).',
+        'Local SEO costs ₦70,000 to set up and ₦30,000 a month for ongoing management.',
+        'A new four-page website costs ₦250,000 and includes Google Business Profile setup or cleanup for eligible businesses.',
+        'If your website already gets clicks, check what happens between the landing page and the first enquiry before paying for a rebuild.',
       ],
       headings: {
-        included: 'What you get: SEO and web design for Nigerian businesses',
+        included: 'Which SEO work does your business need?',
         process: 'How it works and what it costs',
         pricing: '',
-        proof: 'Proof: 50+ websites and a client from 46 to 843 Google impressions',
+        proof: 'Examples of our work in Nigeria',
         whyUs: 'Why Nigerian businesses pick Elevate',
       },
       intros: {
         included: [
-          'One team does both halves, because they only work together. Our SEO services in Nigeria and our web design in Nigeria are a single job: the site gives search engines something to read, and the profile gives them a business to trust. Treat us as your SEO company in Nigeria and your web team at the same time.',
+          'Search for your business name, then search for the service you sell without using your name. If the results differ, the next step depends on where customers lose you.',
         ],
         process: ['Three steps, and the price is settled before we start.'],
         proof: [
-          'We have built more than 50 websites since 2023. Named clients include MR DGN Group and MR DGN Construction in Asaba, MansaLuxe Realty in Asaba and Abuja, and SOCASEMP, the Lagos non-profit whose donation platform we built.',
-          'The clearest result is search, not design. One real estate client went from 46 Google impressions a month in May 2026 to 843 in October 2026, with 363 AI Overview appearances over the same six months. And when we asked ChatGPT where to buy cement blocks in Asaba with delivery (6 November 2026), it named our client MR DGN Construction first.',
+          'Our own property business, Mansa Luxe Realty, recorded 46 Google web search impressions in May 2026 and 843 in October. Across those six months Search Console recorded 40 clicks. Impressions count appearances in search results. Neither figure tells us how many buyers booked an inspection.',
+          'See the [Mansa Luxe Realty case study](/case-studies/mansa-luxe-realty) for the monthly figures and the work behind the site.',
         ],
         faqs: ['Short, direct answers to the questions Nigerian owners ask most about SEO in Nigeria.'],
       },
       outros: {
         included: [
-          'It fits you if you paid for a website that brings no enquiries, if you don’t appear when someone searches what you sell in your city, or if you’re outside Lagos and Abuja, where the competition is still thin. The build side lives on our [website design](/services/website-design) page.',
+          'Compare our [local SEO service](/services/local-seo) for an existing site with [website design](/services/website-design) for a new business.',
         ],
         pricing: [
           'No hourly billing and no surprise line items. For what each package includes, read [what a website costs in Nigeria in 2026](/blog/website-cost-in-nigeria-2026), or run our [free AI visibility check](/ai-visibility-check) to see what to fix first.',
         ],
         proof: [
-          'Why it moved: Google’s local results rest on relevance, distance and prominence. You cannot move closer to every customer, so the work goes into the other two. We rebuilt the site so crawlers could read every page, gave each area and listing its own page, added buyer guides, and matched the Google Business Profile to the site. If you are judging the best SEO company in Nigeria on what it has actually moved, compare it against those numbers. If your own site has the same problem, our [website redesign](/services/website-redesign) service starts with exactly that fix.',
+          'When comparing SEO companies, ask for the date range, the starting figures and the page that changed. Then ask which calls or enquiries were actually tracked.',
         ],
         whyUs: [
           'Our office is in Asaba and our founder lives and works in Abuja, where we offer free discovery visits ([website design and SEO in Abuja and Asaba](/)). We work across Nigeria, including [Abuja](/locations/abuja), [Asaba](/locations/asaba), Okpanam and [Lagos](/locations/lagos), and we take on businesses in any other state, Port Harcourt included. Most of it happens remotely. If you want the profile side explained first, read our guide to [Google Business Profile setup in Nigeria](/guides/google-business-profile-setup-nigeria).',
@@ -194,37 +192,25 @@ export const locationPages: Record<string, ServicePageConfig> = {
       problems: [],
       included: [
         {
-          title: 'Server-rendered website',
-          detail: 'Every word of text reaches Google, Bing and AI crawlers, instead of an empty page that needs JavaScript to appear.',
+          title: 'Your business appears by name only',
+          detail: 'We compare the search terms in Google Search Console with the pages customers see. For a building supplier, a page about block sizes, delivery areas and quotes can answer questions a company history cannot.',
         },
         {
-          title: 'A page per service, your city in the title',
-          detail: 'Each offer gets its own page, matched word-for-word to your Google Business Profile.',
+          title: 'Your website appears but your Maps listing is missing',
+          detail: 'We check profile eligibility, ownership, category, service area and contact details. If Google asks for verification, we help you prepare for the method it offers.',
         },
         {
-          title: 'Google Business Profile setup or cleanup',
-          detail: 'Including video verification, the usual method for Nigerian profiles.',
-        },
-        {
-          title: 'Listings that agree with each other',
-          detail: 'VConnect, BusinessList.com.ng, Finelib and ConnectNigeria, plus Bing Places, Apple Business and Foursquare.',
-        },
-        {
-          title: 'Local SEO, month after month',
-          detail: 'Profiles kept in step, review help and a monthly map report: our [local SEO](/services/local-seo) plan, ₦70,000 setup then ₦30,000 a month. In Abuja, see [local SEO in Abuja](/services/local-seo).',
-        },
-        {
-          title: 'Google and Facebook ads when you need calls now',
-          detail: '[Google Ads](/services/google-ads) and [Facebook & Instagram ads](/services/facebook-instagram-ads) managed for ₦100,000 a month per platform, plus your ad spend.',
+          title: 'Customers visit but rarely contact you',
+          detail: 'We follow the mobile journey from the search result to the quote form or WhatsApp button. A click can show intent. Only a received message or submitted form confirms an enquiry.',
         },
       ],
       compare: {
-        heading: '',
-        head: ['What Google and AI search need', 'What you get'],
+        heading: 'Compare your options',
+        head: ['What you need', 'Where to start'],
         rows: [
-          ['Text a crawler can read without JavaScript', 'Server-rendered pages, every word in the HTML'],
-          ['One page per service and city', 'A service page per offer, your city in the title'],
-          ['Details that match your profile', 'Same name, phone and address on site, Google and directories'],
+          ['Improve an existing local presence', 'Local SEO setup and monthly management'],
+          ['Launch a simple business site', 'Starter Website with four pages and basic on-page SEO'],
+          ['Measure enquiries from a campaign', 'Business Website with a landing page and lead form tracking'],
         ],
       },
       process: [
@@ -290,11 +276,11 @@ export const locationPages: Record<string, ServicePageConfig> = {
       faqs: [
         {
           q: 'Can you build a website for my business if I’m not in Asaba or Abuja?',
-          a: 'Yes. We work remotely with businesses anywhere in Nigeria. Your Google Business Profile and website will use your own city and address, which is what Google uses for local results.',
+          a: 'Yes. We work remotely with businesses anywhere in Nigeria. We use your real service area and only show an address on Google if the location qualifies for customer visits.',
         },
         {
           q: 'How do I pay for a website from another state?',
-          a: 'By bank transfer to our official business account, in two parts: a deposit before work starts and the balance at launch. Deposits are non-refundable once work has started, as set out in our service agreement. The same terms apply whether you hire us as an SEO agency in Nigeria, a web design company in Nigeria, or both.',
+          a: 'By bank transfer to our official business account, in two parts: a deposit before work starts and the balance at launch. Deposits are non-refundable once work has started, as set out in our service agreement.',
         },
         {
           q: 'Do you build websites for businesses in Lagos and Port Harcourt?',
@@ -302,7 +288,7 @@ export const locationPages: Record<string, ServicePageConfig> = {
         },
         {
           q: 'What makes a website “SEO-ready”?',
-          a: 'Search engines and AI tools can read every page without JavaScript, each service has its own page with your city in the title, your business details match your Google profile, and the site loads quickly on a phone. It is the same checklist whether you hire an SEO consultant in Nigeria or a full SEO company in Nigeria.',
+          a: 'We check that public pages load on mobile, have descriptive titles, link to relevant services and can be crawled. We then check indexing in Search Console. Google decides which pages to index and rank.',
         },
       ],
       evidenceIds: ['real-estate-abuja-asaba'],
