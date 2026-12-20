@@ -58,6 +58,7 @@ export default function ServiceDetailPage({
   detail,
   parent = { name: 'Services', href: '/services' },
 }: Props) {
+  const customQuote = config.slug === 'partners' || config.slug === 'ae/real-estate-website-design';
   const heading = (key: DetailSection, fallback: string) => detail.headings?.[key] ?? fallback;
   /** An empty heading override means "no heading": the section continues the one above it. */
   const H2 = ({ text }: { text: string }) => (text ? <h2 className={h2}>{text}</h2> : null);
@@ -274,8 +275,8 @@ export default function ServiceDetailPage({
                 />
               </figure>
             )}
-            <Link href="/pricing" className="text-accent font-medium underline">
-              See all packages and prices
+            <Link href={customQuote ? '/get-quote' : '/pricing'} className="text-[#1559A5] dark:text-blue-300 font-medium underline">
+              {customQuote ? 'Request a project quote' : 'See all packages and prices'}
             </Link>
           </section>
 
@@ -391,8 +392,8 @@ export default function ServiceDetailPage({
             <h2 className="font-heading font-bold text-2xl text-white mb-3">{detail.cta?.heading ?? `Talk to us about ${config.title}`}</h2>
             {detail.cta?.text && <p className="text-white/90 mb-3">{detail.cta.text}</p>}
             <p className="text-white/80 mb-6">
-              {siteConfig.companyName}, office in Asaba, serving Abuja and all of Nigeria. Phone and WhatsApp {siteConfig.phone}. Email{' '}
-              <a href={`mailto:${siteConfig.contactEmail}`} className="text-accent underline [overflow-wrap:anywhere]">
+              {siteConfig.companyName}, {parent === null ? 'based in Asaba, Nigeria and working remotely with international clients' : 'office in Asaba, serving Abuja and all of Nigeria'}. Phone and WhatsApp {siteConfig.phone}. Email{' '}
+              <a href={`mailto:${siteConfig.contactEmail}`} className="text-blue-200 underline [overflow-wrap:anywhere]">
                 {siteConfig.contactEmail}
               </a>
               .
