@@ -487,69 +487,87 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
   lagos: {
     slug: 'lagos',
     type: 'service',
-    title: 'Web Design & SEO in Lagos',
-    subtitle: 'Remote web design and local SEO for Lagos businesses',
+    title: 'SEO & Web Design in Lagos',
+    subtitle: 'Remote support for Lagos businesses, from the first search to the first enquiry',
     description:
-      'Remote website design and local SEO for Lagos businesses, including online stores, service websites and donation platforms.',
+      'Local SEO and website design for Lagos businesses. Compare setup fees, monthly support and website packages before requesting a quote.',
     detail: {
-      metaTitle: 'Web Design & SEO in Lagos',
+      metaTitle: 'SEO Services & Website Design in Lagos',
       metaDescription:
-        'Hire Elevate remotely for web design in Lagos. Compare ₦250,000 business sites and ₦600,000 online stores, and see our Lagos donation platform project.',
-      h1: 'Website design for Lagos businesses',
-      updated: '2026-12-19',
-      keyTakeaways: [
-        'Our team works remotely with Lagos clients through WhatsApp and video calls. We have no Lagos office.',
-        'A four-page website costs ₦250,000. A store with product pages and checkout costs ₦600,000.',
-        'We built a donation platform for SOCASEMP Initiative in Lagos. It is a development example. We have no Lagos SEO results to report for that project.',
-      ],
+        'Local SEO for Lagos businesses costs ₦70,000 to set up and ₦30,000 for ongoing monthly support. Compare website options from ₦250,000 and see our Lagos project.',
+      h1: 'SEO services and website design for Lagos businesses',
+      updated: '2026-12-20',
       intro: [
-        'What should a visitor be able to do on your website? For SOCASEMP Initiative, supporters needed to donate and manage their accounts. The organisation needed an admin area to manage the programme. Those two journeys shaped the build.',
-        'If you take orders on Instagram, compare a [website with WhatsApp contact](/services/website-design) with an [online store](/services/ecommerce). A shop that confirms stock manually may only need an enquiry button. A store that accepts payments needs checkout, delivery options and order notifications.',
-        'If you need [local SEO](/services/local-seo) for an existing site, send the link and your actual service area. We can review both remotely before you decide whether to rebuild.',
+        'Already have a website? Local SEO setup costs ₦70,000. We check how your services appear on Google and whether customers can reach you from the pages they find.',
+        'Send your website, the service you want to sell and the parts of Lagos you cover. We’ll review them remotely before recommending any paid work.',
       ],
+      keyTakeaways: [
+        'Ongoing management costs ₦30,000 per month for profile updates, review support and reporting.',
+        'A four-page website costs ₦250,000 and usually takes 7 to 10 business days. Basic SEO and eligible Google Business Profile setup are included.',
+        'An online store with checkout starts at ₦600,000. If you confirm stock manually, a WhatsApp enquiry may be enough.',
+        'Our office is in Asaba. We work with Lagos clients by WhatsApp and video call.',
+      ],
+      headings: {
+        included: 'What we check before recommending a rebuild',
+        process: 'How a remote review works',
+        pricing: 'What you pay for local SEO in Lagos',
+        proof: 'Our Lagos project and a separate search example',
+      },
       problems: [
-        'You run a service business in Lagos and depend on Instagram or referrals for new customers.',
-        'You rank for your own name but not for the service you sell in your area.',
-        'You paid for a website that looks good but brings no enquiries.',
+        'Customers find your business by name but miss it when they search for a service.',
+        'Your website gets visits but few people request a quote.',
+        'Buyers ask about delivery fees and stock before they can place an order.',
       ],
       included: [
         {
-          title: 'Pages for the searches you can win',
-          detail:
-            'A page per service, named for the part of Lagos you serve where that’s true. We don’t create a page for every Lagos district; Google treats near-copies with swapped place names as spam.',
+          title: 'The search and the page it opens',
+          detail: 'We compare the searches in Google Search Console with the pages people reach. A buyer looking for office cleaning in Ikeja needs service coverage, availability and a quote option on the page they open.',
         },
         {
-          title: 'Google Business Profile',
-          detail: 'Set up or cleaned up to match your site, at your real address or as a service-area business.',
+          title: 'Your Google Maps listing',
+          detail: 'We check eligibility, ownership, category, phone number and the areas you actually serve. If you travel to customers, we check whether your address should be hidden.',
         },
         {
-          title: 'A site AI tools can read',
-          detail: 'Server-rendered pages, a submitted sitemap and consistent listings, so ChatGPT and Google’s AI answers have facts to use.',
+          title: 'The enquiry on a phone',
+          detail: 'We follow the call, WhatsApp or checkout process. A working button still loses buyers if the number is wrong, the delivery fee is unclear or nobody receives the order.',
         },
       ],
+      compare: {
+        heading: 'Do you need SEO, a new website or a shop?',
+        head: ['Your situation', 'Where to start'],
+        rows: [
+          ['A working website that local buyers rarely find', 'Local SEO setup, ₦70,000. Keep the existing site if it does the job.'],
+          ['You quote each job after a conversation', 'Starter Website, ₦250,000 for four pages with phone and WhatsApp contact.'],
+          ['You need separate service pages and enquiry tracking', 'Business Website, ₦450,000 for up to six core pages plus a landing page.'],
+          ['Customers can choose products and pay immediately', 'Online store, ₦600,000 with product pages, checkout and order alerts.'],
+        ],
+      },
       process: [
-        { title: 'Free check', detail: 'We search for you from a Lagos location on Google and ChatGPT and send what we find.' },
-        { title: 'Pick the searches', detail: 'We look at who ranks for your services and choose the ones a new site can realistically win.' },
-        { title: 'Build and report', detail: 'Starter sites in 7 to 10 business days, then monthly reports on enquiries.' },
+        { title: 'Share a real search', detail: 'Send your site or profile and one phrase a customer would use. We start with a free check.' },
+        { title: 'Agree on the priority', detail: 'We explain which page or listing needs attention and agree on scope and price before work begins.' },
+        { title: 'Check the result', detail: 'Test the enquiry path with us on your phone. On the monthly plan, compare the same searches over time and check which calls turned into qualified leads.' },
       ],
-      pricing: PRICING_POINTER,
+      pricing: {
+        summary: 'Setup and ongoing support are separate. Setup plus three months of management costs ₦160,000 in total.',
+        points: [
+          '₦70,000 once for [local SEO setup](/services/local-seo), including eligible listings, website alignment and guidance on asking for reviews.',
+          '₦30,000 per month for profile updates, review support and a report covering map positions, calls, directions and website clicks.',
+          'Compare [website design](/services/website-design), [online stores](/services/ecommerce) and [all package prices](/pricing).',
+        ],
+      },
       proof: [
         {
-          name: 'SOCASEMP Donation Platform, Lagos',
+          name: 'SOCASEMP Initiative, Lagos',
           url: 'https://donate.socasemp.org',
-          detail: 'A donation platform for SOCASEMP Initiative, a Lagos-based non-profit, with supporter accounts, an admin area and an ambassador programme.',
+          detail: 'We built a platform where supporters can donate and manage their accounts. Administrators manage the programme separately. This example shows the website we built. We have no Lagos SEO figures for it.',
         },
         {
-          name: 'Mansa Luxe Realty, Abuja',
+          name: 'Search Console example from Abuja and Asaba',
           url: 'https://mansaluxerealty.mrdgngroup.com',
-          detail: 'Google impressions grew from 46 a month to 843 a month between May and October 2026. Details on our Abuja page.',
-        },
-        {
-          name: 'MR DGN Construction, Asaba',
-          url: 'https://construction.mrdgngroup.com',
-          detail: 'Listed first by ChatGPT for cement blocks in Asaba with delivery (our test, 6 November 2026).',
+          detail: 'Our own property business recorded 46 Google impressions in May 2026 and 843 in October. The chart below shows how often the site appeared. It cannot tell us how many people booked an inspection. [See the case study](/case-studies/mansa-luxe-realty).',
         },
       ],
+      evidenceIds: ['real-estate-abuja-asaba'],
       localHeading: 'How we review a Lagos project remotely',
       localContext: [
         'Choose one common transaction for the video walkthrough. For example, ask a buyer to select an item, check the delivery fee to Lekki or Ikeja and confirm the order. If your team quotes delivery separately, show when the buyer will receive the fee.',
@@ -562,17 +580,29 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
       faqs: [
         {
           q: 'Do you have an office in Lagos?',
-          a: 'No. We work with Lagos clients over WhatsApp and video calls. Our office address is in Asaba and our founder is based in Abuja.',
+          a: 'No. Our office is in Asaba. Lagos clients review the work with us on a video call and test the preview on their own phones.',
         },
         {
-          q: 'Can you rank my business for “web design in Lagos” or “SEO company in Lagos”?',
-          a: 'No agency can guarantee a position. We compare your existing pages with the services customers actually search for and track changes in Search Console.',
+          q: 'Do I pay another ₦70,000 when you build my website?',
+          a: 'Starter and Business already include basic on-page SEO and eligible Google Business Profile setup or cleanup. Ask for a written list of any extra work before accepting a separate fee.',
         },
         {
-          q: 'How much does a website cost for a Lagos business?',
-          a: 'Starter costs ₦250,000, Business costs ₦450,000 and an online shop costs ₦600,000. Ask for a written breakdown of ongoing costs before you approve the build.',
+          q: 'Can I target several Lagos neighbourhoods with one service page?',
+          a: 'Yes. Explain where you work, how travel affects the quote and where delivery charges change. A separate page makes sense only when customers need materially different information.',
+        },
+        {
+          q: 'What should I ask an SEO expert in Lagos to show me?',
+          a: 'Ask which searches brought people to which pages, what changed during the month and how many enquiries became actual jobs. Ask to see the reporting dates and the original Search Console data. No agency can guarantee a top ten position.',
+        },
+        {
+          q: 'Can an Instagram shop start with a website and add checkout later?',
+          a: 'Yes. Start with a product enquiry if your team confirms stock and dispatch costs manually. Move to checkout when customers can see the full price, delivery options and stock before they pay.',
         },
       ],
+      cta: {
+        heading: 'Request a Lagos website or SEO review',
+        text: 'Send your website or Google profile, one service and the areas you cover. We’ll tell you what we would check first.',
+      },
       nearby: [
         { label: 'Abuja', href: '/locations/abuja' },
         { label: 'All of Nigeria', href: '/locations/nigeria' },

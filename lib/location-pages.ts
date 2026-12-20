@@ -147,19 +147,19 @@ export const locationPages: Record<string, ServicePageConfig> = {
       metaDescription:
         'Compare local SEO at ₦70,000 setup and ₦30,000 monthly with website design from ₦250,000. See what each includes and how we measure results in Nigeria.',
       h1: 'SEO services for businesses in Nigeria',
-      updated: '2026-12-19',
+      updated: '2026-12-20',
       intro: [
-        'Elevate Web & Marketing is an SEO company in Nigeria. We help businesses find out why customers searching for their services miss them on Google. We work remotely across Nigeria and offer in-person visits in Abuja.',
-        'Already have a website? Send us the link, your city and the service you want customers to find. We’ll check your site and Google Business Profile before recommending changes. You can [request a quote](/get-quote) with your current website address.',
+        'For an existing website, local SEO setup costs ₦70,000. Monthly support costs ₦30,000. We check your service pages and business listings, then show you how to measure whether searches lead to enquiries.',
+        'Send us your city, website and one service customers struggle to find. [Request a free check](/get-quote) before deciding whether to change your site.',
       ],
       keyTakeaways: [
-        'Local SEO costs ₦70,000 to set up and ₦30,000 a month for ongoing management.',
+        'We work remotely across Nigeria and offer in-person visits in Abuja. Our office is in Asaba.',
         'A new four-page website costs ₦250,000 and includes Google Business Profile setup or cleanup for eligible businesses.',
         'If your website already gets clicks, check what happens between the landing page and the first enquiry before paying for a rebuild.',
       ],
       headings: {
         included: 'Which SEO work does your business need?',
-        process: 'How it works and what it costs',
+        process: 'How to compare SEO proposals',
         pricing: '',
         proof: 'Examples of our work in Nigeria',
         whyUs: 'Why Nigerian businesses pick Elevate',
@@ -168,7 +168,7 @@ export const locationPages: Record<string, ServicePageConfig> = {
         included: [
           'Search for your business name, then search for the service you sell without using your name. If the results differ, the next step depends on where customers lose you.',
         ],
-        process: ['Three steps, and the price is settled before we start.'],
+        process: ['Before you hire an SEO company, ask each provider the same three questions. Compare the work included in the fee.'],
         proof: [
           'Our own property business, Mansa Luxe Realty, recorded 46 Google web search impressions in May 2026 and 843 in October. Across those six months Search Console recorded 40 clicks. Impressions count appearances in search results. Neither figure tells us how many buyers booked an inspection.',
           'See the [Mansa Luxe Realty case study](/case-studies/mansa-luxe-realty) for the monthly figures and the work behind the site.',
@@ -215,16 +215,16 @@ export const locationPages: Record<string, ServicePageConfig> = {
       },
       process: [
         {
-          title: 'Chat on WhatsApp',
-          detail: 'Tell us your business, your city and your services. We check your current site or Google profile for free and say what is holding you back.',
+          title: 'Which page needs work first?',
+          detail: 'Ask for one real search, the page it opens and what a buyer cannot do there today. If customers already find the right page, a broken form may matter more than a new article.',
         },
         {
-          title: 'Intake form and page plan',
-          detail: 'You send services, prices and photos; we send the page plan and a fixed quote.',
+          title: 'What is included in the monthly fee?',
+          detail: 'Our monthly plan covers listing updates, review support and reporting. Ask for separate prices for new pages, website development and advertising before comparing quotes.',
         },
         {
-          title: 'Design, build and launch',
-          detail: 'You approve the design on a preview link, then we build, launch, and submit your sitemap to Google and Bing.',
+          title: 'How will we know the work helped?',
+          detail: 'Compare the same service and time period in Search Console. Then check calls and forms against actual enquiries, quotes and jobs. A higher number of impressions on its own cannot answer that question.',
         },
       ],
       pricing: {
@@ -275,6 +275,14 @@ export const locationPages: Record<string, ServicePageConfig> = {
       ],
       faqs: [
         {
+          q: 'How much does six months of local SEO cost in Nigeria?',
+          a: 'Our ₦70,000 setup plus six months at ₦30,000 totals ₦250,000. A new website, paid advertising and work outside the agreed scope are priced separately.',
+        },
+        {
+          q: 'Should I hire an SEO company if my customers come from several states?',
+          a: 'Start with the service your customers ask for most. Explain delivery coverage, lead times and support on that page. If you operate entirely online, check Google Business Profile eligibility before paying anyone to create listings.',
+        },
+        {
           q: 'Can you build a website for my business if I’m not in Asaba or Abuja?',
           a: 'Yes. We work remotely with businesses anywhere in Nigeria. We use your real service area and only show an address on Google if the location qualifies for customer visits.',
         },
@@ -284,7 +292,7 @@ export const locationPages: Record<string, ServicePageConfig> = {
         },
         {
           q: 'Do you build websites for businesses in Lagos and Port Harcourt?',
-          a: 'Yes, remotely, with the same packages and prices. Our Lagos page explains how we approach Lagos searches, and we will add Port Harcourt examples once we complete projects there. If you only need the search side, our SEO services in Nigeria cover Google Business Profile, local listings and on-page work on your existing site.',
+          a: 'Yes, remotely, with the same packages and prices. See how we check delivery charges and payments with Lagos shops on our Lagos service page. If you only need the search side, our SEO services in Nigeria cover Google Business Profile, local listings and on-page work on your existing site.',
         },
         {
           q: 'What makes a website “SEO-ready”?',
