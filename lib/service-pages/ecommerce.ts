@@ -67,10 +67,11 @@ export const ecommerce: ServicePageConfig = {
       { title: 'Launch and index', detail: 'We submit the sitemap and check that Google can index your product pages.' },
     ],
     pricing: {
-      summary: 'Before launch, try a sample order on your phone. Check the delivery fee and total before payment, then confirm the order details reach the shop. [Compare package prices](/pricing).',
+      summary: 'For a standard store with 12 months of Website Care, budget ₦930,000. That covers the ₦600,000 build and 11 paid months of care. Payment processing, delivery and any platform subscriptions are separate.',
       points: [
         'Every website build includes the first month of [Website Care](/services/website-maintenance). Continuing costs ₦30,000 per month in Nigeria and requires your approval. Local SEO is separate.',
-        'E-commerce Website: storefront, checkout, payments and product SEO',
+        'Compare [store packages](/pricing) using the same number of products, variants, delivery zones and payment methods.',
+        'Before launch, try a sample order on your phone. Check that the delivery fee appears before payment, a failed payment leaves the order unpaid and a successful payment produces one confirmed order.',
         'E-commerce Growth Suite: everything above plus GA4 e-commerce tracking, Tag Manager, Search Console and a reporting dashboard',
       ],
     },
@@ -85,7 +86,7 @@ export const ecommerce: ServicePageConfig = {
       'Most of our clients are in Abuja and Asaba, and we build shops for businesses anywhere in Nigeria and the UK. Delivery areas, payment options and prices on the shop are set to your market.',
     ],
     whyUs: [
-      'We build shops so Google can read every product page, which many page-builder shops don’t do well.',
+      'We give products their own pages so shoppers can share a direct link to the item they want.',
       'Fixed prices and no long contracts. Large builds are paid 50% upfront and 50% on delivery.',
     ],
     faqs: [

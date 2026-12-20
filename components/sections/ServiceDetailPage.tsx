@@ -124,6 +124,13 @@ export default function ServiceDetailPage({
               </div>
             )}
             <div className="lg:col-start-1">
+            {detail.compare && (
+              <nav aria-label="Compare packages and check our work" className="flex flex-wrap gap-x-5 mb-3 font-semibold text-[#1559A5] dark:text-blue-300 underline underline-offset-4">
+                <a href="#compare" className="inline-flex items-center min-h-[44px]">Compare options</a>
+                <a href="#pricing" className="inline-flex items-center min-h-[44px]">See costs</a>
+                <a href="#proof" className="inline-flex items-center min-h-[44px]">Check our work</a>
+              </nav>
+            )}
             <ContactButtons service={config.title} />
             <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-text/70 dark:text-gray-400">
               {(detail.trust ?? DEFAULT_TRUST).map((t) => (
@@ -233,8 +240,10 @@ export default function ServiceDetailPage({
                   <tbody>
                     {detail.pricing.table.rows.map((row) => (
                       <tr key={row.join('|')} className="border-t border-gray-100 dark:border-white/5 align-top">
-                        {row.map((c, i) => (
-                          <td key={i} className={`px-4 py-3 ${i === 0 ? 'text-primary dark:text-white font-medium' : 'text-text/80 dark:text-gray-300'}`}>{c}</td>
+                        {row.map((c, i) => i === 0 ? (
+                          <th key={i} scope="row" className="px-4 py-3 font-semibold text-primary dark:text-white">{c}</th>
+                        ) : (
+                          <td key={i} className="px-4 py-3 text-text/80 dark:text-gray-300">{c}</td>
                         ))}
                       </tr>
                     ))}
