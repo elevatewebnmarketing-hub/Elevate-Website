@@ -153,6 +153,7 @@ export const locationPages: Record<string, ServicePageConfig> = {
         'Send us your city, website and one service customers struggle to find. [Request a free check](/get-quote) before deciding whether to change your site.',
       ],
       keyTakeaways: [
+        'Comparing agencies? Ask for the page they changed, the dates covered and the leads the business confirmed. Our [property case study](/case-studies/mansa-luxe-realty) shows what Search Console can verify.',
         'We work remotely across Nigeria and offer in-person visits in Abuja. Our office is in Asaba.',
         'A new four-page website costs ₦250,000 and includes Google Business Profile setup or cleanup for eligible businesses.',
         'If your website already gets clicks, check what happens between the landing page and the first enquiry before paying for a rebuild.',
@@ -160,7 +161,7 @@ export const locationPages: Record<string, ServicePageConfig> = {
       headings: {
         included: 'Which SEO work does your business need?',
         process: 'How to compare SEO proposals',
-        pricing: '',
+        pricing: 'What does SEO cost in Nigeria?',
         proof: 'Examples of our work in Nigeria',
         whyUs: 'Why Nigerian businesses pick Elevate',
       },
@@ -274,6 +275,10 @@ export const locationPages: Record<string, ServicePageConfig> = {
         'You deal with the founder, Ufuoma Onakpoyan, not a rotating account manager.',
       ],
       faqs: [
+        {
+          q: 'How do I check an SEO company’s results before hiring?',
+          a: 'Ask for one project in a similar market. Check the starting point, separate brand searches from new customer searches and compare the same pages over equal periods. A review can describe communication and delivery. Ask for separate evidence of bookings or sales.',
+        },
         {
           q: 'How much does six months of local SEO cost in Nigeria?',
           a: 'Our ₦70,000 setup plus six months at ₦30,000 totals ₦250,000. A new website, paid advertising and work outside the agreed scope are priced separately.',

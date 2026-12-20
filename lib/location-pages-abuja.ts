@@ -36,6 +36,7 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
       h1: 'Website design and local SEO in Abuja',
       updated: '2026-12-20',
       keyTakeaways: [
+        'Inspect an Abuja project before meeting us. Try finding a vacancy on [FP Conglomerate](https://www.fpconglomerate.com) or a product at [BSG](https://experiencebsg.com).',
         'Our founder, Ufuoma Onakpoyan, works in Abuja and visits your business by appointment. Our office is in Asaba.',
         'Your first discovery visit is free. We usually meet within 24 hours of booking, subject to availability.',
         'Starter websites cost ₦250,000 and usually take 7 to 10 business days. Business websites cost ₦450,000 and usually take 2 to 4 weeks.',
@@ -511,7 +512,8 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
         'Send your website, the service you want to sell and the parts of Lagos you cover. We’ll review them remotely before recommending any paid work.',
       ],
       keyTakeaways: [
-        'Ongoing management costs ₦30,000 per month for profile updates, review support and reporting.',
+        'Our Lagos example is the [SOCASEMP donation platform](https://donate.socasemp.org). It shows our development work. We do not have Lagos ranking data for this project.',
+        'Optional management costs ₦30,000 per month for profile updates, review support and reporting.',
         'A four-page website costs ₦250,000 and usually takes 7 to 10 business days. Basic SEO and eligible Google Business Profile setup are included.',
         'An online store with checkout starts at ₦600,000. If you confirm stock manually, a WhatsApp enquiry may be enough.',
         'Our office is in Asaba. We work with Lagos clients by WhatsApp and video call.',
@@ -602,7 +604,7 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
         },
         {
           q: 'What should I ask an SEO expert in Lagos to show me?',
-          a: 'Ask which searches brought people to which pages, what changed during the month and how many enquiries became actual jobs. Ask to see the reporting dates and the original Search Console data. No agency can guarantee a top ten position.',
+          a: 'Give each provider the same brief, for example a repair business serving Ikeja and Yaba. Ask which page they would change first, what the setup fee covers and who will check calls against booked repairs. Look for reviews that describe a similar job and ask to see dated results. No agency can guarantee a top ten position.',
         },
         {
           q: 'Can an Instagram shop start with a website and add checkout later?',

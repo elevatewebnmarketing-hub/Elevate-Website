@@ -161,6 +161,10 @@ export const localSeo: ServicePageConfig = {
     ],
     faqs: [
       {
+        q: 'What should I ask for before paying for local SEO in Abuja?',
+        a: 'Ask the provider to show the exact search, where they searched from and the listing or page they would change. Save a dated screenshot and check again from the same area. Keep control of your profile and give the provider manager access instead of sharing your password.',
+      },
+      {
         q: 'How do I get more clients from Google?',
         a: 'Set up your Google Business Profile properly so people nearby can find you and drive to you, keep your name, address and phone number the same everywhere, and give each service its own page so you can win the easy “near me” and “in [area]” searches. That is most of local SEO.',
       },

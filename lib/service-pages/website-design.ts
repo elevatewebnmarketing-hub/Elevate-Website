@@ -96,9 +96,16 @@ export const websiteDesign: ServicePageConfig = {
       },
     ],
     pricing: {
-      summary: 'Two fixed packages cover most service businesses. Prices are in naira and only change if the scope changes.',
+      summary: 'For a first-year budget, add 11 months of optional Website Care at ₦30,000 to the build price. Month one is included. If you manage the site yourself, budget separately for hosting and upkeep after that month.',
+      table: {
+        head: ['Build price in Nigeria', 'First year with optional care'],
+        rows: [
+          ['Starter · ₦250,000', '₦580,000 including ₦330,000 for care'],
+          ['Business · ₦450,000', '₦780,000 including ₦330,000 for care'],
+        ],
+      },
       points: [
-        'Every website build includes the first month of [Website Care](/services/website-maintenance). Continuing costs ₦30,000 per month in Nigeria and requires your approval. Local SEO is separate.',
+        'Continuing [Website Care](/services/website-maintenance) requires your approval. These totals exclude advertising, paid Local SEO and custom additions.',
         'Starter Website: ₦250,000. 4 pages, contact form, click-to-call and WhatsApp, core SEO, Google Business Profile setup, 1 year domain, one revision round.',
         'Business Website: ₦450,000. Up to 6 pages plus a landing page, custom design, eligible Google Business Profile setup, GA4 and lead tracking, Google Business Profile services matched to your pages, two revision rounds.',
         'The [Starter offer](/google-business-profile-website-offer) includes two months of Local SEO for the same ₦250,000. Monthly SEO only continues if you choose it.',
@@ -143,6 +150,10 @@ export const websiteDesign: ServicePageConfig = {
       'You deal directly with the people building your site, on WhatsApp.',
     ],
     faqs: [
+      {
+        q: 'How do I compare a freelancer’s quote with an agency package?',
+        a: 'Ask each provider to price the same page list, revision rounds and first year of hosting. Open a recent project on your phone and try to find a service, check the price and contact the business. Confirm who owns the domain and who gets admin access at handover.',
+      },
       {
         q: 'How soon will I see results?',
         a: 'Your website can accept enquiries when it launches. Search visibility takes longer and depends on indexing, competition and the strength of your content and reputation. We check Search Console after launch and report what Google actually shows; we do not promise a date for the first enquiry or a ranking position.',
