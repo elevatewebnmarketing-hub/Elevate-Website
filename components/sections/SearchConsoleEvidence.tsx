@@ -27,21 +27,21 @@ export default function SearchConsoleEvidence({ id }: { id: string }) {
         <p className="text-sm text-text/70 dark:text-gray-400 mt-1">{set.workNote}</p>
       </figcaption>
 
-      <div className="grid grid-cols-3 gap-4 mb-6 text-sm">
+      <div className="grid sm:grid-cols-3 gap-4 mb-6 text-sm">
         <div>
-          <p className="text-text/60 dark:text-gray-400">{monthName(first.month)}</p>
+          <p className="text-text/75 dark:text-gray-400">{monthName(first.month)}</p>
           <p className="font-heading font-bold text-2xl text-primary dark:text-white">{first.impressions.toLocaleString()}</p>
-          <p className="text-text/60 dark:text-gray-400">impressions</p>
+          <p className="text-text/75 dark:text-gray-400">impressions</p>
         </div>
         <div>
-          <p className="text-text/60 dark:text-gray-400">{monthName(last.month)}</p>
+          <p className="text-text/75 dark:text-gray-400">{monthName(last.month)}</p>
           <p className="font-heading font-bold text-2xl text-primary dark:text-white">{last.impressions.toLocaleString()}</p>
-          <p className="text-text/60 dark:text-gray-400">impressions</p>
+          <p className="text-text/75 dark:text-gray-400">impressions</p>
         </div>
         <div>
-          <p className="text-text/60 dark:text-gray-400">AI Overviews</p>
+          <p className="text-text/75 dark:text-gray-400">AI Overviews</p>
           <p className="font-heading font-bold text-2xl text-primary dark:text-white">{totalAi.toLocaleString()}</p>
-          <p className="text-text/60 dark:text-gray-400">appearances, 6 months</p>
+          <p className="text-text/75 dark:text-gray-400">appearances, 6 months</p>
         </div>
       </div>
 
@@ -49,15 +49,16 @@ export default function SearchConsoleEvidence({ id }: { id: string }) {
         {monthName(set.months[shown].month)}: {set.months[shown].impressions.toLocaleString()} impressions,{' '}
         {set.months[shown].clicks} clicks, average position {set.months[shown].position}
       </p>
-      <div className="flex items-end gap-[2px] h-40 border-b border-gray-200 dark:border-white/10" role="img" aria-label={`Monthly impressions from ${first.impressions} in ${monthName(first.month)} to ${last.impressions} in ${monthName(last.month)}`}>
+      <div className="flex items-end gap-[2px] h-40 border-b border-gray-200 dark:border-white/10" role="group" aria-label={`Monthly impressions from ${first.impressions} in ${monthName(first.month)} to ${last.impressions} in ${monthName(last.month)}`}>
         {set.months.map((m, i) => (
           <button
             key={m.month}
             type="button"
-            className="flex-1 h-full flex items-end focus:outline-none group"
+            className="flex-1 h-full flex items-end group"
             onMouseEnter={() => setActive(i)}
             onMouseLeave={() => setActive(null)}
             onFocus={() => setActive(i)}
+            onClick={() => setActive(i)}
             onBlur={() => setActive(null)}
             aria-label={`${monthName(m.month)}: ${m.impressions} impressions`}
           >
@@ -72,30 +73,32 @@ export default function SearchConsoleEvidence({ id }: { id: string }) {
           </button>
         ))}
       </div>
-      <div className="flex gap-[2px] mt-1">
+      <div aria-hidden="true" className="flex gap-[2px] mt-1">
         {set.months.map((m) => (
-          <span key={m.month} className="flex-1 text-center text-xs text-text/60 dark:text-gray-400">
+          <span key={m.month} className="flex-1 text-center text-xs text-text/75 dark:text-gray-400">
             {MONTHS[Number(m.month.slice(5, 7)) - 1]}
           </span>
         ))}
       </div>
 
       <details className="mt-5 text-sm">
-        <summary className="cursor-pointer text-accent font-medium">See the numbers</summary>
-        <table className="w-full mt-3 text-left text-text/80 dark:text-gray-300">
+        <summary className="cursor-pointer py-2 text-[#1559A5] dark:text-[#93c5fd] font-medium">See the numbers</summary>
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Monthly search data">
+        <table className="w-full min-w-[30rem] mt-3 text-left text-text/80 dark:text-gray-300">
+          <caption className="sr-only">Monthly Google Search Console results for {set.label}</caption>
           <thead>
             <tr className="border-b border-gray-200 dark:border-white/10">
-              <th className="py-1 font-medium">Month</th>
-              <th className="py-1 font-medium text-right">Impressions</th>
-              <th className="py-1 font-medium text-right">Clicks</th>
-              <th className="py-1 font-medium text-right">Avg. position</th>
-              <th className="py-1 font-medium text-right">AI Overviews</th>
+              <th scope="col" className="py-1 font-medium">Month</th>
+              <th scope="col" className="py-1 font-medium text-right">Impressions</th>
+              <th scope="col" className="py-1 font-medium text-right">Clicks</th>
+              <th scope="col" className="py-1 font-medium text-right">Avg. position</th>
+              <th scope="col" className="py-1 font-medium text-right">AI Overviews</th>
             </tr>
           </thead>
           <tbody>
             {set.months.map((m) => (
               <tr key={m.month} className="border-b border-gray-100 dark:border-white/5">
-                <td className="py-1">{monthName(m.month)}</td>
+                <th scope="row" className="py-1 font-medium">{monthName(m.month)}</th>
                 <td className="py-1 text-right">{m.impressions.toLocaleString()}</td>
                 <td className="py-1 text-right">{m.clicks}</td>
                 <td className="py-1 text-right">{m.position}</td>
@@ -104,8 +107,9 @@ export default function SearchConsoleEvidence({ id }: { id: string }) {
             ))}
           </tbody>
         </table>
+        </div>
       </details>
-      <p className="text-xs text-text/50 dark:text-gray-500 mt-4">{set.source}</p>
+      <p className="text-xs text-text/75 dark:text-gray-300 mt-4">{set.source}</p>
     </figure>
   );
 }
