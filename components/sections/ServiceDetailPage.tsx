@@ -83,7 +83,7 @@ export default function ServiceDetailPage({
       <Header />
       <main id="main-content" tabIndex={-1} className="service-content pt-32 sm:pt-36 md:pt-40 pb-20 min-h-screen bg-background dark:bg-slate-900">
         <article className="max-w-7xl 2xl:max-w-[88rem] mx-auto px-4 sm:px-6 lg:px-8">
-          <header className={`grid ${detail.keyTakeaways ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]' : ''} gap-10 lg:gap-14 items-start pb-14 lg:pb-16 border-b border-gray-200 dark:border-white/10`}>
+          <header className={`grid ${detail.keyTakeaways ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]' : ''} gap-y-5 lg:gap-x-14 items-start pb-14 lg:pb-16 border-b border-gray-200 dark:border-white/10`}>
             <div>
             <nav aria-label="Breadcrumb" className="text-sm text-text/75 dark:text-gray-400 mb-6">
               <Link href="/" className="hover:underline underline-offset-4">Home</Link>
@@ -109,17 +109,11 @@ export default function ServiceDetailPage({
                 <p key={p} className={body} dangerouslySetInnerHTML={{ __html: formatInline(p) }} />
               ))}
             </div>
-            <ContactButtons service={config.title} />
-            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-text/70 dark:text-gray-400">
-              {(detail.trust ?? DEFAULT_TRUST).map((t) => (
-                <li key={t} className="flex items-center gap-1.5"><Check size={14} className="text-accent" aria-hidden />{t}</li>
-              ))}
-            </ul>
             </div>
             {detail.keyTakeaways && (
-              <div className="p-6 lg:p-7 rounded-card-lg bg-primary text-white lg:mt-12 shadow-soft-lg">
-                <p className="font-heading font-semibold text-xl text-white mb-4">The short answer</p>
-                <ul className="space-y-3 [&_a]:text-accent">
+              <div className="p-6 lg:p-7 rounded-card-lg bg-primary text-white lg:col-start-2 lg:row-start-1 lg:row-span-2 shadow-soft-lg">
+                <h2 className="font-heading font-semibold text-xl text-white mb-4">The short answer</h2>
+                <ul className="space-y-3 [&_a]:text-blue-200 [&_a]:underline">
                   {detail.keyTakeaways.map((t) => (
                     <li key={t} className="flex items-start gap-2.5 text-white/90 leading-relaxed">
                       <Check size={18} className="text-accent mt-1 flex-shrink-0" aria-hidden />
@@ -129,10 +123,47 @@ export default function ServiceDetailPage({
                 </ul>
               </div>
             )}
+            <div className="lg:col-start-1">
+            <ContactButtons service={config.title} />
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-text/70 dark:text-gray-400">
+              {(detail.trust ?? DEFAULT_TRUST).map((t) => (
+                <li key={t} className="flex items-center gap-1.5"><Check size={14} className="text-accent" aria-hidden />{t}</li>
+              ))}
+            </ul>
+            </div>
           </header>
 
           <div className="grid lg:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_20rem] gap-12 xl:gap-16 pt-14 lg:pt-16">
           <div className="min-w-0 space-y-16">
+
+          {detail.compare && (
+            <section id="compare" className={sectionCls}>
+              <H2 text={detail.compare.heading} />
+              <div tabIndex={0} role="region" aria-label={detail.compare.heading || "Options comparison"} className="overflow-x-auto rounded-card-lg border border-gray-200 dark:border-white/10">
+                <table className="w-full text-left text-sm sm:text-base">
+                  <caption className="sr-only">{detail.compare.heading || 'Options comparison'}</caption>
+                  <thead className="bg-gray-50 dark:bg-slate-800">
+                    <tr>
+                      {detail.compare.head.map((h) => (
+                        <th key={h} scope="col" className="px-4 py-3 font-heading font-semibold text-primary dark:text-white">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {detail.compare.rows.map((row) => (
+                      <tr key={row.join('|')} className="border-t border-gray-100 dark:border-white/5 align-top">
+                        {row.map((c, i) => i === 0 ? (
+                          <th key={i} scope="row" className="px-4 py-3 font-semibold text-primary dark:text-white">{c}</th>
+                        ) : (
+                          <td key={i} className="px-4 py-3 text-text/80 dark:text-gray-300">{c}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
 
           {detail.problems.length > 0 && (
           <section id="who" className={sectionCls}>
@@ -165,33 +196,6 @@ export default function ServiceDetailPage({
             </div>
             {outro('included')}
           </section>
-
-          {detail.compare && (
-            <section className={detail.compare.heading ? undefined : '!mt-8'}>
-              <H2 text={detail.compare.heading} />
-              <div tabIndex={0} role="region" aria-label={detail.compare.heading || "Options comparison"} className="overflow-x-auto rounded-card-lg border border-gray-200 dark:border-white/10">
-                <table className="w-full text-left text-sm sm:text-base">
-                  <caption className="sr-only">{detail.compare.heading || 'Options comparison'}</caption>
-                  <thead className="bg-gray-50 dark:bg-slate-800">
-                    <tr>
-                      {detail.compare.head.map((h) => (
-                        <th key={h} scope="col" className="px-4 py-3 font-heading font-semibold text-primary dark:text-white">{h}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {detail.compare.rows.map((row) => (
-                      <tr key={row.join('|')} className="border-t border-gray-100 dark:border-white/5 align-top">
-                        {row.map((c, i) => (
-                          <td key={i} className="px-4 py-3 text-text/80 dark:text-gray-300">{c}</td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-          )}
 
           <section id="process" className={sectionCls}>
             <H2 text={heading('process', 'How it works')} />
@@ -415,6 +419,7 @@ export default function ServiceDetailPage({
                 <p className="font-heading font-semibold text-sm text-primary dark:text-white mb-3">On this page</p>
                 <ul className="space-y-2 text-sm border-l border-gray-200 dark:border-white/10">
                   {[
+                    detail.compare && ['compare', detail.compare.heading || 'Compare options'],
                     detail.problems.length > 0 && ['who', heading('problems', 'Who this is for')],
                     ['included', heading('included', "What's included")],
                     ['process', heading('process', 'How it works')],

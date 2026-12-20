@@ -12,7 +12,7 @@ export const websiteDesign: ServicePageConfig = {
     metaDescription:
       'Website design in Abuja from ₦250,000: fast, mobile-first business sites with WhatsApp buttons, service pages and SEO built in. Starter sites take 7 to 10 business days.',
     h1: 'Website design in Abuja',
-    updated: '2026-12-19',
+    updated: '2026-12-20',
     keyTakeaways: [
       'Starter costs ₦250,000 for four pages and usually takes 7 to 10 business days.',
       'Business costs ₦450,000 for up to six core pages plus one landing page. Allow 2 to 4 weeks.',
@@ -20,10 +20,18 @@ export const websiteDesign: ServicePageConfig = {
       'Need customers to pay online? Compare our [online store packages](/services/ecommerce).',
     ],
     intro: [
-      'A four-page Starter website costs ₦250,000 in Nigeria. Choose it if customers need to see your work, understand your services and request a quote by phone or WhatsApp.',
-      'Choose Business at ₦450,000 if you need separate service pages, a campaign landing page and tracking for enquiries. [Compare both packages](/pricing).',
-      'We work with businesses in Abuja and [across Nigeria](/locations/nigeria). Already have a website? See our [local SEO service](/services/local-seo) for help with Google Maps.',
+      'If most customers ask for a quote on WhatsApp, start with a site that shows your work and makes it easy to call. If you pay for ads, compare the landing page and tracking options [in our packages](/pricing).',
+      'We work in Abuja and [across Nigeria](/locations/nigeria). For an existing site with poor Maps visibility, see [local SEO](/services/local-seo).',
     ],
+    compare: {
+      heading: 'Which website fits the way you sell?',
+      head: ['Your situation', 'Where to start'],
+      rows: [
+        ['A customer wants to check your work before calling', 'Starter, ₦250,000. Use four pages for your business, services, recent projects and contact details. One revision round.'],
+        ['A customer follows an advert for a particular service', 'Business, ₦450,000. Send them to a dedicated page and track form submissions in GA4. Two revision rounds.'],
+        ['A customer wants to pay immediately', 'Online store, from ₦600,000. Choose this when you can confirm prices and delivery before payment.'],
+      ],
+    },
     problems: [
       'You don’t have a website yet, and customers ask for “your website” before they trust you.',
       'You built a site on a template or with an AI website builder, but it doesn’t show up on Google.',
@@ -90,8 +98,10 @@ export const websiteDesign: ServicePageConfig = {
     pricing: {
       summary: 'Two fixed packages cover most service businesses. Prices are in naira and only change if the scope changes.',
       points: [
+        'Every website build includes the first month of [Website Care](/services/website-maintenance). Continuing costs ₦30,000 per month in Nigeria and requires your approval. Local SEO is separate.',
         'Starter Website: ₦250,000. 4 pages, contact form, click-to-call and WhatsApp, core SEO, Google Business Profile setup, 1 year domain, one revision round.',
-        'Business Website: ₦450,000. Up to 6 pages plus a landing page, custom design, Google Business Profile registration, GA4 and lead tracking, Google Business Profile services matched to your pages, two revision rounds.',
+        'Business Website: ₦450,000. Up to 6 pages plus a landing page, custom design, eligible Google Business Profile setup, GA4 and lead tracking, Google Business Profile services matched to your pages, two revision rounds.',
+        'The [Starter offer](/google-business-profile-website-offer) includes two months of Local SEO for the same ₦250,000. Monthly SEO only continues if you choose it.',
         'Online stores start at ₦600,000. We quote custom work after a scope call.',
       ],
     },

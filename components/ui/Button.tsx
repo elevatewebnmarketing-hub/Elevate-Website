@@ -22,7 +22,7 @@ export default function Button({
   const baseStyles =
     'inline-flex items-center justify-center font-heading font-semibold rounded-xl transition-all duration-200 hover:shadow-md';
   const variants = {
-    primary: 'bg-accent text-white hover:bg-accent/90 shadow-soft hover:shadow-soft-lg',
+    primary: 'bg-[#1559A5] text-white hover:bg-[#103F78] shadow-soft hover:shadow-soft-lg',
     secondary:
       'bg-primary text-white hover:bg-primary/90 shadow-soft hover:shadow-soft-lg',
     outline:

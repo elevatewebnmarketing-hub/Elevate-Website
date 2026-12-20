@@ -86,6 +86,8 @@ export default function ProjectInquiryForm({ variant = 'contact' }: { variant?: 
   const [sentName, setSentName] = useState<string | null>(null);
   const [loc, setLoc] = useState<LocationCode>('NG');
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const submitting = useRef(false);
   const started = useRef(false);
   const firstRender = useRef(true);
   const reduce = useReducedMotion();
@@ -102,7 +104,7 @@ export default function ProjectInquiryForm({ variant = 'contact' }: { variant?: 
   function focusQuestion() {
     if (!pendingFocus.current) return;
     pendingFocus.current = false;
-    headingRef.current?.focus({ preventScroll: true });
+    headingRef.current?.focus();
   }
 
   function touch() {
@@ -130,6 +132,13 @@ export default function ProjectInquiryForm({ variant = 'contact' }: { variant?: 
       if (!EMAIL_RE.test(a.email.trim())) e.email = 'Enter an email address like name@business.com.';
     }
     setErrors(e);
+    if (Object.keys(e).length) {
+      requestAnimationFrame(() => {
+        formRef.current?.querySelector<HTMLElement>(
+          '[aria-invalid="true"], fieldset[aria-describedby] button, fieldset[aria-describedby] input'
+        )?.focus();
+      });
+    }
     return Object.keys(e).length === 0;
   }
 
@@ -145,7 +154,7 @@ export default function ProjectInquiryForm({ variant = 'contact' }: { variant?: 
   }
 
   async function submit() {
-    if (!validate(4)) return;
+    if (submitting.current || !validate(4)) return;
     setError(null);
     const tiktokEventId = createTikTokEventId('Lead');
     const service = a.services.join(', ');
@@ -163,6 +172,7 @@ export default function ProjectInquiryForm({ variant = 'contact' }: { variant?: 
       ...getTikTokAttribution(),
     };
     trackTikTokEvent('InitiateCheckout', tiktokContentParams(content[0], content[1]));
+    submitting.current = true;
     setLoading(true);
     try {
       const res = await fetch('/api/contact', {
@@ -171,25 +181,27 @@ export default function ProjectInquiryForm({ variant = 'contact' }: { variant?: 
         body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setError(typeof data.error === 'string' ? data.error : 'Your enquiry didn’t send. Check your connection and try again, or message us on WhatsApp.');
+      if (!res.ok || data?.success !== true) {
+        setError(typeof data?.error === 'string' ? data.error : 'Your enquiry didn’t send. Check your connection and try again, or message us on WhatsApp.');
         return;
       }
       trackTikTokEvent('Lead', tiktokContentParams(content[0], content[1]), tiktokEventId);
       trackSearchEnquiry('enquiry_form_success', 'form');
       setSentName(a.name.trim().split(/\s+/)[0] || a.name.trim());
+      started.current = false;
       setA(EMPTY);
       setStep(0);
     } catch {
       setError('Your enquiry didn’t send. Check your connection and try again, or message us on WhatsApp.');
     } finally {
+      submitting.current = false;
       setLoading(false);
     }
   }
 
   function onKeyDown(e: React.KeyboardEvent) {
     const t = e.target as HTMLElement;
-    if (e.key === 'Enter' && t.tagName !== 'TEXTAREA' && t.tagName !== 'BUTTON') {
+    if (e.key === 'Enter' && t instanceof HTMLInputElement && t.type !== 'radio' && !e.nativeEvent.isComposing) {
       e.preventDefault();
       if (step === STEPS.length - 1) void submit();
       else next();
@@ -209,10 +221,10 @@ export default function ProjectInquiryForm({ variant = 'contact' }: { variant?: 
           Thanks, {sentName}. Your enquiry is in.
         </h2>
         <p className="text-text/80 dark:text-gray-300 text-lg mb-6">
-          We’ll reply within 48 hours, and we’ve sent a copy to your email. Need an answer sooner? Message us on WhatsApp.
+          We’ll reply within 48 hours. Need an answer sooner? Message us on WhatsApp.
         </p>
         <div className="flex flex-col sm:flex-row gap-3">
-          <a href={whatsapp} className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 bg-accent text-white font-heading font-semibold rounded-xl hover:bg-accent/90 transition-colors">
+          <a href={whatsapp} className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 bg-[#1559A5] text-white font-heading font-semibold rounded-xl hover:bg-[#103F78] transition-colors">
             <MessageCircle size={20} aria-hidden /> WhatsApp us
           </a>
           <button type="button" onClick={() => setSentName(null)} className="inline-flex items-center justify-center min-h-[48px] px-6 font-heading font-semibold text-primary dark:text-white hover:text-accent">
@@ -231,10 +243,10 @@ export default function ProjectInquiryForm({ variant = 'contact' }: { variant?: 
         : 'border-gray-200 dark:border-white/15 text-text dark:text-gray-200 hover:border-accent/60'
     }`;
   const input =
-    'w-full min-h-[48px] px-4 py-3 rounded-xl border-2 border-gray-200 dark:border-white/15 bg-background dark:bg-slate-900 text-primary dark:text-white placeholder:text-text/45 focus:outline-none focus:border-accent transition-colors';
+    'w-full min-h-[48px] px-4 py-3 rounded-xl border-2 border-gray-200 dark:border-white/15 bg-background dark:bg-slate-900 text-primary dark:text-white placeholder:text-text/75 dark:placeholder:text-gray-400 focus:outline-none focus:border-[#1559A5] dark:focus:border-blue-300 transition-colors';
   const err = (k: keyof Answers) =>
     errors[k] ? (
-      <p id={`err-${k}`} className="mt-2 text-sm font-medium text-red-600 dark:text-red-400">{errors[k]}</p>
+      <p role="alert" id={`err-${k}`} className="mt-2 text-sm font-medium text-red-700 dark:text-red-300">{errors[k]}</p>
     ) : null;
 
   return (
@@ -242,7 +254,7 @@ export default function ProjectInquiryForm({ variant = 'contact' }: { variant?: 
       noValidate
       onSubmit={(e) => { e.preventDefault(); if (step === STEPS.length - 1) void submit(); else next(); }}
       onKeyDown={onKeyDown}
-      onFocus={touch}
+      ref={formRef}
       className={`${card} p-6 sm:p-8 lg:p-10`}
       aria-labelledby="inquiry-question"
     >
@@ -305,30 +317,15 @@ export default function ProjectInquiryForm({ variant = 'contact' }: { variant?: 
           )}
 
           {(s.id === 'timeline' || s.id === 'budget') && (
-            <fieldset aria-describedby={errors[s.id] ? `err-${s.id}` : undefined}>
-              <div className="grid sm:grid-cols-2 gap-2.5" role="radiogroup" aria-labelledby="inquiry-question">
-                {(s.id === 'timeline' ? TIMELINES : budgets).map((opt) => {
-                  const on = a[s.id] === opt;
-                  return (
-                    <button
-                      key={opt}
-                      type="button"
-                      role="radio"
-                      aria-checked={on}
-                      onClick={() => {
-                        set(s.id, opt);
-                        // Single choice: move on after a short beat so the selection is visible.
-                        window.setTimeout(() => { setDir(1); setStep((x) => (x === step ? x + 1 : x)); }, reduce ? 0 : 220);
-                      }}
-                      className={chip(on)}
-                    >
-                      <span className={`flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border-2 ${on ? 'border-accent' : 'border-gray-300 dark:border-white/30'}`} aria-hidden>
-                        {on && <span className="h-2.5 w-2.5 rounded-full bg-accent" />}
-                      </span>
-                      {opt}
-                    </button>
-                  );
-                })}
+            <fieldset aria-labelledby="inquiry-question" aria-describedby={errors[s.id] ? `err-${s.id}` : undefined}>
+              <div className="grid sm:grid-cols-2 gap-2.5">
+                {(s.id === 'timeline' ? TIMELINES : budgets).map((opt) => (
+                  <label key={opt} className={chip(a[s.id] === opt) + ' cursor-pointer focus-within:ring-2 focus-within:ring-blue-600 dark:focus-within:ring-blue-300'}>
+                    <input type="radio" name={s.id} value={opt} checked={a[s.id] === opt}
+                      onChange={() => set(s.id, opt)} className="h-5 w-5 shrink-0 accent-[#1559A5]" />
+                    {opt}
+                  </label>
+                ))}
               </div>
               {err(s.id)}
             </fieldset>
@@ -399,16 +396,16 @@ export default function ProjectInquiryForm({ variant = 'contact' }: { variant?: 
       )}
 
       <div className="mt-8 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
-        <p className="text-xs text-text/60 dark:text-gray-500">
+        <p className="text-xs text-text/80 dark:text-gray-300">
           Or message us on <a href={whatsapp} className="underline hover:text-accent">WhatsApp</a>.
         </p>
         {(s.id === 'services' || s.id === 'business' || s.id === 'timeline' || s.id === 'budget') && (
-          <button type="submit" className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 bg-accent text-white font-heading font-semibold rounded-xl hover:bg-accent/90 transition-colors">
+          <button type="submit" className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 bg-[#1559A5] text-white font-heading font-semibold rounded-xl hover:bg-[#103F78] transition-colors">
             Continue <ArrowRight size={18} aria-hidden />
           </button>
         )}
         {s.id === 'details' && (
-          <button type="submit" disabled={loading} className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 bg-accent text-white font-heading font-semibold rounded-xl hover:bg-accent/90 disabled:opacity-70 disabled:cursor-wait transition-colors">
+          <button type="submit" disabled={loading} className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 bg-[#1559A5] text-white font-heading font-semibold rounded-xl hover:bg-[#103F78] disabled:opacity-70 disabled:cursor-wait transition-colors">
             {loading ? (<><Loader2 size={18} className="animate-spin" aria-hidden /> Sending…</>) : (<>Send my enquiry <ArrowRight size={18} aria-hidden /></>)}
           </button>
         )}

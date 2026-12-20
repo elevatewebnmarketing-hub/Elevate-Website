@@ -208,9 +208,9 @@ export const locationPages: Record<string, ServicePageConfig> = {
         heading: 'Compare your options',
         head: ['What you need', 'Where to start'],
         rows: [
-          ['Improve an existing local presence', 'Local SEO setup and monthly management'],
-          ['Launch a simple business site', 'Starter Website with four pages and basic on-page SEO'],
-          ['Measure enquiries from a campaign', 'Business Website with a landing page and lead form tracking'],
+          ['Improve an existing local presence', '₦70,000 local SEO setup with optional monthly management'],
+          ['Launch a simple business site', '₦250,000 Starter Website with four pages and basic on-page SEO'],
+          ['Measure enquiries from a campaign', '₦450,000 Business Website with a landing page and lead form tracking'],
         ],
       },
       process: [
@@ -229,15 +229,15 @@ export const locationPages: Record<string, ServicePageConfig> = {
       ],
       pricing: {
         summary: 'Prices are fixed in naira and identical in every state.',
-        points: [],
+        points: ['Every website build includes the first month of [Website Care](/services/website-maintenance). Continuing costs ₦30,000 per month in Nigeria and requires your approval. Local SEO is separate.'],
         table: {
           head: ['What', 'Price'],
           rows: [
             ['Starter Website', '₦250,000'],
             ['Business Website', '₦450,000'],
             ['E-commerce Website', '₦600,000'],
-            ['Website Care Plan', '₦30,000 per month'],
-            ['Local SEO Plan', '₦70,000 setup, then ₦30,000 per month'],
+            ['Website Care Plan', 'First month included with a new build, then ₦30,000 per month if you continue'],
+            ['Local SEO Plan', '₦70,000 setup, optional management at ₦30,000 per month'],
             ['Google Ads or Facebook & Instagram Ads management', '₦100,000 per month per platform, plus your ad spend'],
           ],
         },

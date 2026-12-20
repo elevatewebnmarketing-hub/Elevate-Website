@@ -10,6 +10,7 @@ const PRICING_POINTER = {
   summary:
     'The same fixed packages everywhere. The pricing page shows them in naira for Nigeria, and in pounds or dollars if you’re abroad.',
   points: [
+    'Every website build includes the first month of [Website Care](/services/website-maintenance). Continuing costs ₦30,000 per month in Nigeria and requires your approval. Local SEO is separate.',
     'Starter Website: four pages, a year of domain, Google Business Profile setup and core SEO',
     'Business Website: more pages, landing-page support and lead tracking',
     'Local SEO Plan: Google, Bing, Apple and Facebook profiles set up and kept in step, review help and a monthly report',
@@ -40,15 +41,22 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
         'Starter websites cost ₦250,000 and usually take 7 to 10 business days. Business websites cost ₦450,000 and usually take 2 to 4 weeks.',
       ],
       intro: [
-        'Looking for a website designer in Abuja? At our first meeting, show us how a customer currently asks for a quote, books a visit or places an order. We use that example to decide what your website needs.',
-        'For a simple introduction to your business with WhatsApp contact, compare our [website design packages](/pricing). If you run ads and need a separate landing page with form tracking, consider the Business Website.',
-        'Already have a website? Our [local SEO service in Abuja](/services/local-seo) covers Google Business Profile setup and ongoing management for a ₦70,000 setup fee and ₦30,000 per month.',
+        'Bring a recent customer question to your free Abuja visit. Show us the search, the page they opened and where they got stuck. We can then discuss whether to fix a listing, change the page or build a new site.',
+        'Compare [website packages](/pricing) or see what our [Abuja local SEO review](/services/local-seo) covers.',
       ],
+      compare: {
+        heading: 'What should we check at your Abuja appointment?',
+        head: ['Your situation', 'Where to start'],
+        rows: [
+          ['People cannot find your premises', 'Show us your Maps pin, opening hours and entrance. Check the directions first. Local SEO setup costs ₦70,000 if you need help.'],
+          ['Customers keep asking to see past work', 'Bring three projects you can publish. A ₦250,000 Starter site can show your work and take WhatsApp enquiries.'],
+          ['You advertise several services', 'Bring an advert and its destination page. The ₦450,000 Business package includes a landing page and enquiry tracking.'],
+        ],
+      },
       problems: [
         'You run a business in Abuja, such as a clinic, a law firm, an estate agency, a school or a contractor, and customers can’t find you when they search.',
         'Your competitors in Wuse, Garki or Gwarinpa show on Google Maps and you don’t.',
-        'You ask ChatGPT for “the best [your trade] in Abuja” and it names other businesses.',
-        'Your website was built on a page builder and Google has indexed only a few of its pages, or none.',
+        'Google has indexed your homepage but the pages for your main services are missing from search.',
       ],
       included: [
         {
@@ -549,10 +557,11 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
         { title: 'Check the result', detail: 'Test the enquiry path with us on your phone. On the monthly plan, compare the same searches over time and check which calls turned into qualified leads.' },
       ],
       pricing: {
-        summary: 'Setup and ongoing support are separate. Setup plus three months of management costs ₦160,000 in total.',
+        summary: 'Setup costs ₦70,000. With three months of optional management, the total is ₦160,000.',
         points: [
           '₦70,000 once for [local SEO setup](/services/local-seo), including eligible listings, website alignment and guidance on asking for reviews.',
           '₦30,000 per month for profile updates, review support and a report covering map positions, calls, directions and website clicks.',
+          'Every website build includes the first month of [Website Care](/services/website-maintenance). Continuing costs ₦30,000 per month in Nigeria and requires your approval. Local SEO is separate.',
           'Compare [website design](/services/website-design), [online stores](/services/ecommerce) and [all package prices](/pricing).',
         ],
       },

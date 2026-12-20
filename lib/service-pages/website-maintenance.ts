@@ -12,7 +12,7 @@ export const websiteMaintenance: ServicePageConfig = {
     metaDescription:
       'Website maintenance in Abuja: hosting, renewals, updates, uptime checks, content changes and a monthly Google report for one fixed monthly fee.',
     h1: 'Website maintenance and care plans in Abuja',
-    updated: '2026-11-20',
+    updated: '2026-12-20',
     keyTakeaways: [
       'A care plan keeps your website online, secure, backed up and up to date every month.',
       'For your Google, Bing, Apple and Facebook profiles, add the Local SEO Plan (₦30,000 a month after a ₦70,000 setup).',
@@ -134,7 +134,7 @@ export const websiteMaintenance: ServicePageConfig = {
     ],
     compare: {
       heading: 'Care plan or a one-off build?',
-      head: ['', 'One-off build only', 'Website Care Plan', 'Website Care + Local SEO Plan'],
+      head: ['After the included month', 'One-off build only', 'Website Care Plan', 'Website Care + Local SEO Plan'],
       rows: [
         ['Hosting, renewals and uptime monitoring', 'You manage them', 'Included', 'Included'],
         ['Updates, security fixes and backups', 'You manage them', 'Included', 'Included'],

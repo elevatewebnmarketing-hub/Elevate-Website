@@ -14,34 +14,37 @@ export const localSeo: ServicePageConfig = {
     h1: 'Local SEO and Google Business Profile in Abuja',
     updated: '2026-12-20',
     keyTakeaways: [
-      'Local SEO helps nearby customers find your services on Google Search and Maps. Positions depend on relevance, distance, competition and prominence.',
-      'The work: your Google Business Profile, Bing, Apple and Facebook profiles and your website all saying the same thing, clear descriptions of your services, and a steady flow of honest reviews.',
-      'Price: ₦70,000 setup, then ₦30,000 a month to keep everything active and in step.',
-      'We start with a visibility baseline and report changes over time. Submitting a site to Search Console does not guarantee indexing, rankings or calls.',
-      'Our own property site recorded 40 Google web search clicks from May to October 2026. The chart below covers organic search, not Maps rankings.',
-      'We distinguish call and message button clicks from enquiries you confirm.',
+      'Google Business Profile is free. Online-only businesses without in-person customer contact are ineligible.',
+      'We charge ₦70,000 for setup. Optional management costs ₦30,000 a month.',
+      'Google considers relevance, distance and prominence. We can clarify what you offer, but cannot move you closer to the searcher. [Read Google’s guidance](https://support.google.com/business/answer/7091).',
+      'We report button clicks separately from confirmed enquiries. The chart below shows web search clicks, not Maps rankings.',
     ],
     evidenceIds: ['real-estate-abuja-asaba'],
     intro: [
-      'If customers can find your business by name but miss it when they search nearby, send us your Google Maps link, your website and one service you want to be found for. We compare what a customer sees with what you actually offer.',
-      'For a clinic in Wuse, for example, we check whether the profile leads to the right entrance, whether the listed hours match appointment times and whether patients can book the service they searched for.',
-      'You can start with our [Google Business Profile setup guide](/guides/google-business-profile-setup-nigeria). For a wider website review, see our [SEO services in Nigeria](/locations/nigeria).',
-      'Google describes three main local ranking factors: relevance, distance and prominence. We improve how clearly your profile and website describe your services, align your listings and help you ask for genuine reviews. We cannot change your physical distance from the searcher. See [Google’s local ranking guidance](https://support.google.com/business/answer/7091).',
-      'Google Business Profile is free. Our fee covers the work of setting up and managing your listings. An online-only business without in-person customer contact is ineligible for a profile.',
+      'For a clinic in Wuse, we check whether Google Maps leads patients to the correct entrance, whether the opening hours match appointment times and whether someone can book the service they searched for.',
+      'Start with our [free setup guide](/guides/google-business-profile-setup-nigeria) or send your Maps link, website and one search a customer might use. For work beyond Maps, see our [SEO services in Nigeria](/locations/nigeria).',
     ],
+    compare: {
+      heading: 'Should you manage your profile yourself or hire help?',
+      head: ['Your situation', 'Where to start'],
+      rows: [
+        ['Only your hours or phone number changed', 'Update the verified profile yourself for free. Check the website and Maps listing on your phone afterwards.'],
+        ['Several listings disagree or the wrong page appears', 'One-off setup costs ₦70,000. We check categories, service details and contact information against your website.'],
+        ['You need help with updates, reviews and reporting', 'Add ₦30,000 per month. Setup and three months total ₦160,000. Compare calls and clicks with actual bookings.'],
+      ],
+    },
     problems: [
       'You have a Google Business Profile, but competitors with fewer years in business show above you on the map.',
       'People search for the exact thing you sell, such as “interior designer in Abuja”, and you don’t appear in the top results.',
-      'Your website has one “Services” page, so Google can’t match you to each thing you offer.',
+      'Customers land on your services page but cannot tell whether you offer the specific treatment, repair or consultation they need.',
       'Your business information differs between your website, Maps and other public listings.',
-      'Your address, phone number or business name differ between Google, Facebook and directories, which weakens trust signals.',
       'You get good feedback on WhatsApp, but only a handful of reviews on Google.',
     ],
     included: [
       {
         title: 'Google Business Profile audit and fix',
         detail:
-          'Primary and secondary categories chosen with Google’s own test, services and products listed in the words customers use, hours, photos, description, and a pin and address that match your signage.',
+          'Categories that reflect your actual business, services and products listed in the words customers use, hours, photos, description, and a checked map pin for storefronts or a hidden address for service-area businesses that do not receive customers.',
       },
       {
         title: 'Competitor map research',
@@ -59,9 +62,9 @@ export const localSeo: ServicePageConfig = {
           'We confirm Google, Bing and AI crawlers can read your pages without JavaScript, then fix titles, structured data, sitemap and robots rules. Our own checker runs before and after.',
       },
       {
-        title: 'Core listings and citations',
+        title: 'Check independent business listings',
         detail:
-          'Bing Places, Apple Business, Foursquare and Facebook, plus Nigerian directories such as VConnect, BusinessList.com.ng, Finelib and ConnectNigeria, all with the same name, address and phone.',
+          'We look for conflicting phone numbers, duplicate listings and outdated addresses in directories your customers use. We prioritise corrections and agree any listing fees with you first.',
       },
       {
         title: 'Bing, Apple and Facebook profiles',
