@@ -147,3 +147,13 @@ export function formatPrice(pkg: PricingPackage): string {
   const n = pkg.amount.toLocaleString(locale);
   return `${pkg.currencySymbol}${n}${pkg.isMonthly ? '/mo' : ''}`;
 }
+
+/**
+ * Every website build comes with its first month of the Website Care Plan (packageKey google_growth).
+ * Decided 2026-12-05 (draft): the monthly plan is part of every quote by default, not an optional extra.
+ * After the first month it only continues if the client opts in (owner decision 2026-12-05).
+ */
+export const BUILD_PACKAGE_KEYS: PackageKey[] = ['starter', 'business', 'ecommerce', 'growth_suite'];
+export const INCLUDED_PLAN_KEY: PackageKey = 'google_growth';
+export const INCLUDED_PLAN_NAME = 'Website Care Plan';
+export const INCLUDED_PLAN_MONTHS = 1;

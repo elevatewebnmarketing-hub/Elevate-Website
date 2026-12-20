@@ -72,6 +72,7 @@ export const websiteMaintenance: ServicePageConfig = {
       summary: 'Care plans are a fixed monthly fee in naira.',
       points: [
         'Website Care Plan: ₦30,000 per month. Hosting, renewals, uptime monitoring, updates and small content changes.',
+        'If we build your website, the first month of the Website Care Plan is included.',
         'Local SEO Plan (add-on): ₦70,000 setup, then ₦30,000 per month. Google Business Profile posts and photos, help with review replies, Bing, Apple and Facebook kept in step, and a monthly map-position report.',
         'Larger changes, such as new pages or features, are quoted separately.',
       ],
