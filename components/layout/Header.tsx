@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import Logo from '@/components/ui/Logo';
 import { useTheme } from '@/components/providers/ThemeProvider';
 import { Menu, X, Sun, Moon, ChevronDown } from 'lucide-react';
@@ -17,7 +16,7 @@ function DesktopDropdown({ item }: { item: NavItem }) {
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // A mouse click right after hover-open must not close the menu it just opened.
   const openedByHover = useRef(false);
-  const menuId = `menu-${item.label.toLowerCase()}`;
+  const menuId = `menu-${item.label.toLowerCase().replace(/\s+/g, '-')}`;
 
   useEffect(() => {
     if (!open) return;
@@ -25,7 +24,11 @@ function DesktopDropdown({ item }: { item: NavItem }) {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') {
+        if (ref.current?.contains(document.activeElement)) ref.current.querySelector('button')?.focus();
+        openedByHover.current = false;
+        setOpen(false);
+      }
     };
     document.addEventListener('mousedown', onDown);
     document.addEventListener('keydown', onKey);
@@ -42,7 +45,7 @@ function DesktopDropdown({ item }: { item: NavItem }) {
   };
   const hide = () => {
     closeTimer.current = setTimeout(() => {
-      setOpen(false);
+      if (!ref.current?.querySelector('[id]')?.contains(document.activeElement)) setOpen(false);
       openedByHover.current = false;
     }, 120);
   };
@@ -61,8 +64,9 @@ function DesktopDropdown({ item }: { item: NavItem }) {
         type="button"
         className={`${linkClass} inline-flex items-center gap-1 py-2`}
         aria-expanded={open}
-        aria-controls={menuId}
-        onClick={() => {
+        aria-controls={open ? menuId : undefined}
+        onClick={(event) => {
+          if (event.detail === 0) openedByHover.current = false;
           if (openedByHover.current) {
             openedByHover.current = false;
             setOpen(true);
@@ -78,15 +82,11 @@ function DesktopDropdown({ item }: { item: NavItem }) {
           className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
         />
       </button>
-      <AnimatePresence>
+
         {open && (
-          <motion.div
+          <div
             id={menuId}
-            initial={{ opacity: 0, y: -4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.15, ease: 'easeOut' }}
-            className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[22rem]"
+            className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[22rem] max-h-[calc(100dvh-5rem)] overflow-y-auto"
           >
             <ul className="rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-slate-900 shadow-lg p-2">
               {item.children!.map((child) => (
@@ -105,15 +105,15 @@ function DesktopDropdown({ item }: { item: NavItem }) {
               <li className="border-t border-gray-100 dark:border-white/10 mt-1 pt-1">
                 <a
                   href={item.href}
-                  className="block rounded-lg px-3 py-2 text-sm font-medium text-accent hover:bg-gray-50 dark:hover:bg-white/5"
+                  className="block rounded-lg px-3 py-2 text-sm font-medium text-[#1559A5] dark:text-[#93c5fd] hover:bg-gray-50 dark:hover:bg-white/5"
                 >
                   {item.label === 'Services' ? 'All services and prices' : 'Start with Abuja'}
                 </a>
               </li>
             </ul>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
+
     </div>
   );
 }
@@ -154,9 +154,35 @@ function MobileSection({ item, onNavigate }: { item: NavItem; onNavigate: () => 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const closeOutside = (event: Event) => {
+      if (!header.current?.contains(event.target as Node)) setMobileMenuOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setMobileMenuOpen(false);
+      menuButton.current?.focus();
+    };
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const close = () => setMobileMenuOpen(false);
+    desktop.addEventListener('change', close);
+    document.addEventListener('keydown', escape);
+    document.addEventListener('focusin', closeOutside);
+    document.addEventListener('pointerdown', closeOutside);
+    return () => {
+      desktop.removeEventListener('change', close);
+      document.removeEventListener('keydown', escape);
+      document.removeEventListener('focusin', closeOutside);
+      document.removeEventListener('pointerdown', closeOutside);
+    };
+  }, [mobileMenuOpen]);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 dark:bg-slate-900/95 backdrop-blur-sm border-b border-gray-200/50 dark:border-white/10">
+    <header ref={header} className="fixed top-0 left-0 right-0 z-50 bg-background/95 dark:bg-slate-900/95 backdrop-blur-sm border-b border-gray-200/50 dark:border-white/10">
       <nav className="max-w-7xl 2xl:max-w-[88rem] mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main">
         <div className="flex items-center justify-between h-16 md:h-20">
           <a
@@ -195,7 +221,7 @@ export default function Header() {
               className={`inline-flex items-center justify-center px-4 py-2 text-sm font-heading font-semibold rounded-xl transition-all ${
                 theme === 'dark'
                   ? 'bg-white text-primary hover:bg-gray-100'
-                  : 'bg-accent text-white hover:bg-accent/90 shadow-soft'
+                  : 'bg-[#1559A5] text-white hover:bg-[#103F78] shadow-soft'
               }`}
             >
               Contact Us
@@ -206,15 +232,18 @@ export default function Header() {
             <button
               type="button"
               onClick={toggleTheme}
-              className="p-2 rounded-lg text-primary dark:text-white hover:bg-gray-100 dark:hover:bg-white/10"
+              className="min-h-[44px] min-w-[44px] p-2 rounded-lg text-primary dark:text-white hover:bg-gray-100 dark:hover:bg-white/10"
               aria-label={theme === 'dark' ? 'Light mode' : 'Dark mode'}
             >
               {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
             </button>
             <button
-              className="p-2 text-primary dark:text-white"
+              className="min-h-[44px] min-w-[44px] p-2 text-primary dark:text-white"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle menu"
+              ref={menuButton}
+              type="button"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-controls={mobileMenuOpen ? 'mobile-navigation' : undefined}
               aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -223,14 +252,12 @@ export default function Header() {
         </div>
       </nav>
 
-      <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            className="lg:hidden absolute left-0 right-0 top-full bg-background dark:bg-slate-900 shadow-lg border-t border-gray-200/50 dark:border-white/10 max-h-[calc(100vh-4rem)] overflow-y-auto"
+          <div
+            id="mobile-navigation"
+            role="navigation"
+            aria-label="Mobile"
+            className="lg:hidden absolute left-0 right-0 top-full bg-background dark:bg-slate-900 shadow-lg border-t border-gray-200/50 dark:border-white/10 max-h-[calc(100dvh-4rem)] md:max-h-[calc(100dvh-5rem)] overflow-y-auto"
           >
             <div className="max-w-7xl 2xl:max-w-[88rem] mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-2">
               {siteConfig.navMenu.map((item) =>
@@ -253,15 +280,15 @@ export default function Header() {
                 className={`inline-flex items-center justify-center w-full px-6 py-3 mt-2 font-heading font-semibold rounded-xl transition-colors ${
                   theme === 'dark'
                     ? 'bg-white text-primary hover:bg-gray-100'
-                    : 'bg-accent text-white hover:bg-accent/90 shadow-soft'
+                    : 'bg-[#1559A5] text-white hover:bg-[#103F78] shadow-soft'
                 }`}
               >
                 Contact Us
               </a>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
+
     </header>
   );
 }

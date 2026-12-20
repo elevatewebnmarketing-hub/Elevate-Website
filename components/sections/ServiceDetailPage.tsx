@@ -30,22 +30,22 @@ function ContactButtons({ service, onDark = false }: { service: string; onDark?:
   const message = encodeURIComponent(`Hi Elevate, I'd like to ask about ${service}.`);
   const secondaryText = onDark ? 'text-white border-white/30' : 'text-primary dark:text-white border-gray-200 dark:border-white/20';
   return (
-    <div className="flex flex-col sm:flex-row gap-3">
+    <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
       <a
         href={`https://wa.me/${siteConfig.whatsappNumber}?text=${message}`}
-        className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-accent text-white font-heading font-semibold rounded-xl shadow-soft hover:bg-accent/90 transition-colors"
+        className="inline-flex items-center justify-center text-center gap-2 px-4 py-4 bg-[#1559A5] text-white font-heading font-semibold rounded-xl shadow-soft hover:bg-[#103F78] transition-colors"
       >
         <MessageCircle size={20} /> WhatsApp us
       </a>
       <a
         href={`tel:+${siteConfig.whatsappNumber}`}
-        className={`inline-flex items-center justify-center gap-2 px-6 py-4 border-2 ${secondaryText} font-heading font-semibold rounded-xl hover:border-accent hover:text-accent transition-colors`}
+        className={`inline-flex items-center justify-center text-center gap-2 px-4 py-4 border-2 ${secondaryText} font-heading font-semibold rounded-xl hover:border-accent hover:underline underline-offset-4 transition-colors`}
       >
         <Phone size={20} /> Call {siteConfig.phone}
       </a>
       <Link
         href="/get-quote"
-        className={`inline-flex items-center justify-center gap-2 px-6 py-4 ${onDark ? 'text-white' : 'text-primary dark:text-white'} font-heading font-semibold hover:text-accent transition-colors`}
+        className={`inline-flex items-center justify-center text-center gap-2 px-4 py-4 ${onDark ? 'text-white' : 'text-primary dark:text-white'} font-heading font-semibold hover:underline underline-offset-4 transition-colors`}
       >
         Request a quote <ArrowRight size={20} />
       </Link>
@@ -79,17 +79,18 @@ export default function ServiceDetailPage({
   return (
     <>
       <TikTokViewContent contentName={config.title} />
+      <a href="#main-content" className="skip-content">Skip to main content</a>
       <Header />
-      <main className="pt-32 sm:pt-36 md:pt-40 pb-20 min-h-screen bg-background dark:bg-slate-900">
+      <main id="main-content" tabIndex={-1} className="service-content pt-32 sm:pt-36 md:pt-40 pb-20 min-h-screen bg-background dark:bg-slate-900">
         <article className="max-w-7xl 2xl:max-w-[88rem] mx-auto px-4 sm:px-6 lg:px-8">
           <header className={`grid ${detail.keyTakeaways ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]' : ''} gap-10 lg:gap-14 items-start pb-14 lg:pb-16 border-b border-gray-200 dark:border-white/10`}>
             <div>
-            <nav aria-label="Breadcrumb" className="text-sm text-text/60 dark:text-gray-400 mb-6">
-              <Link href="/" className="hover:text-accent">Home</Link>
+            <nav aria-label="Breadcrumb" className="text-sm text-text/75 dark:text-gray-400 mb-6">
+              <Link href="/" className="hover:underline underline-offset-4">Home</Link>
               <span className="mx-2">/</span>
               {parent && (
                 <>
-                  <Link href={parent.href} className="hover:text-accent">{parent.name}</Link>
+                  <Link href={parent.href} className="hover:underline underline-offset-4">{parent.name}</Link>
                   <span className="mx-2">/</span>
                 </>
               )}
@@ -99,8 +100,8 @@ export default function ServiceDetailPage({
               {detail.h1}
             </h1>
             <p className="text-accent font-heading font-semibold text-lg mb-3">{config.subtitle}</p>
-            <p className="text-sm text-text/60 dark:text-gray-400 mb-6">
-              By <Link href="/about" className="hover:text-accent">Ufuoma Onakpoyan</Link>, founder
+            <p className="text-sm text-text/75 dark:text-gray-400 mb-6">
+              By <Link href="/about" className="hover:underline underline-offset-4">Ufuoma Onakpoyan</Link>, founder
               {detail.updated && <> · Updated {fmtDate(detail.updated)}</>}
             </p>
             <div className="space-y-4 mb-8">
@@ -168,8 +169,9 @@ export default function ServiceDetailPage({
           {detail.compare && (
             <section className={detail.compare.heading ? undefined : '!mt-8'}>
               <H2 text={detail.compare.heading} />
-              <div className="overflow-x-auto rounded-card-lg border border-gray-200 dark:border-white/10">
-                <table className="w-full min-w-[34rem] text-left text-sm sm:text-base">
+              <div tabIndex={0} role="region" aria-label={detail.compare.heading || "Options comparison"} className="overflow-x-auto rounded-card-lg border border-gray-200 dark:border-white/10">
+                <table className="w-full text-left text-sm sm:text-base">
+                  <caption className="sr-only">{detail.compare.heading || 'Options comparison'}</caption>
                   <thead className="bg-gray-50 dark:bg-slate-800">
                     <tr>
                       {detail.compare.head.map((h) => (
@@ -197,7 +199,7 @@ export default function ServiceDetailPage({
             <ol className="grid md:grid-cols-2 gap-x-10 gap-y-6">
               {detail.process.map((step, i) => (
                 <li key={step.title} className="flex gap-4">
-                  <span className="flex-shrink-0 w-9 h-9 rounded-full bg-accent text-white font-heading font-bold flex items-center justify-center">
+                  <span className="flex-shrink-0 w-9 h-9 rounded-full bg-[#1559A5] text-white font-heading font-bold flex items-center justify-center">
                     {i + 1}
                   </span>
                   <div>
@@ -214,8 +216,9 @@ export default function ServiceDetailPage({
             {intro('pricing')}
             <p className={`${body} mb-4`}>{detail.pricing.summary}</p>
             {detail.pricing.table && (
-              <div className="overflow-x-auto rounded-card-lg border border-gray-200 dark:border-white/10 mb-4">
+              <div tabIndex={0} role="region" aria-label="Package prices" className="overflow-x-auto rounded-card-lg border border-gray-200 dark:border-white/10 mb-4">
                 <table className="w-full text-left text-sm sm:text-base">
+                  <caption className="sr-only">Package prices</caption>
                   <thead className="bg-gray-50 dark:bg-slate-800">
                     <tr>
                       {detail.pricing.table.head.map((h) => (
@@ -258,7 +261,7 @@ export default function ServiceDetailPage({
                 />
               </figure>
             )}
-            <Link href="/pricing" className="text-accent font-medium hover:underline">
+            <Link href="/pricing" className="text-accent font-medium underline">
               See all packages and prices
             </Link>
           </section>
@@ -271,7 +274,7 @@ export default function ServiceDetailPage({
                 <div key={p.name} className={card}>
                   <h3 className="font-heading font-semibold text-primary dark:text-white mb-2">
                     {p.url ? (
-                      <a href={p.url} target="_blank" rel="noopener" className="hover:text-accent">
+                      <a href={p.url} target="_blank" rel="noopener" className="hover:underline underline-offset-4">
                         {p.name}
                       </a>
                     ) : (
@@ -286,7 +289,7 @@ export default function ServiceDetailPage({
             {outro('proof')}
             <p className="mt-6 text-text/80 dark:text-gray-300">
               Want to know where your business stands?{' '}
-              <Link href="/ai-visibility-check" className="text-accent font-semibold hover:underline">
+              <Link href="/ai-visibility-check" className="text-accent font-semibold underline">
                 Run the free AI visibility check
               </Link>{' '}
               or send your business name on WhatsApp and we’ll look for you.
@@ -362,7 +365,7 @@ export default function ServiceDetailPage({
               <ul className="flex flex-wrap gap-3">
                 {detail.nearby.map((n) => (
                   <li key={n.href}>
-                    <Link href={n.href} className="inline-block px-4 py-2 rounded-xl border border-gray-200 dark:border-white/20 text-primary dark:text-white hover:border-accent hover:text-accent transition-colors">
+                    <Link href={n.href} className="inline-block px-4 py-2 rounded-xl border border-gray-200 dark:border-white/20 text-primary dark:text-white hover:border-accent hover:underline underline-offset-4 transition-colors">
                       {n.label}
                     </Link>
                   </li>
@@ -376,7 +379,7 @@ export default function ServiceDetailPage({
             {detail.cta?.text && <p className="text-white/90 mb-3">{detail.cta.text}</p>}
             <p className="text-white/80 mb-6">
               {siteConfig.companyName}, office in Asaba, serving Abuja and all of Nigeria. Phone and WhatsApp {siteConfig.phone}. Email{' '}
-              <a href={`mailto:${siteConfig.contactEmail}`} className="text-accent hover:underline">
+              <a href={`mailto:${siteConfig.contactEmail}`} className="text-accent underline [overflow-wrap:anywhere]">
                 {siteConfig.contactEmail}
               </a>
               .
@@ -393,17 +396,17 @@ export default function ServiceDetailPage({
                 <div className="flex flex-col gap-2.5">
                   <a
                     href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(`Hi Elevate, I'd like to ask about ${config.title}.`)}`}
-                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 bg-accent text-white font-heading font-semibold rounded-xl hover:bg-accent/90 transition-colors"
+                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 bg-[#1559A5] text-white font-heading font-semibold rounded-xl hover:bg-[#103F78] transition-colors"
                   >
                     <MessageCircle size={18} aria-hidden /> WhatsApp us
                   </a>
                   <a
                     href={`tel:+${siteConfig.whatsappNumber}`}
-                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 border border-gray-200 dark:border-white/20 text-primary dark:text-white font-heading font-semibold rounded-xl hover:border-accent hover:text-accent transition-colors"
+                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 border border-gray-200 dark:border-white/20 text-primary dark:text-white font-heading font-semibold rounded-xl hover:border-accent hover:underline underline-offset-4 transition-colors"
                   >
                     <Phone size={18} aria-hidden /> {siteConfig.phone}
                   </a>
-                  <Link href="/get-quote" className="inline-flex items-center justify-center gap-1.5 min-h-[44px] text-sm font-semibold text-primary dark:text-white hover:text-accent">
+                  <Link href="/get-quote" className="inline-flex items-center justify-center gap-1.5 min-h-[44px] text-sm font-semibold text-primary dark:text-white hover:underline underline-offset-4">
                     Request a quote <ArrowRight size={16} aria-hidden />
                   </Link>
                 </div>
@@ -424,7 +427,7 @@ export default function ServiceDetailPage({
                     .filter((x): x is [string, string] => Array.isArray(x) && Boolean(x[1]))
                     .map(([id, label]) => (
                       <li key={id}>
-                        <a href={`#${id}`} className="block -ml-px pl-3 border-l border-transparent text-text/70 dark:text-gray-400 hover:text-accent hover:border-accent leading-snug">
+                        <a href={`#${id}`} className="block -ml-px pl-3 border-l border-transparent text-text/70 dark:text-gray-400 hover:underline underline-offset-4 hover:border-accent leading-snug">
                           {label}
                         </a>
                       </li>
