@@ -13,11 +13,12 @@ const PRICING_POINTER = {
     'Starter Website: four pages, a year of domain, Google Business Profile setup and core SEO',
     'Business Website: more pages, landing-page support and lead tracking',
     'Local SEO Plan: Google, Bing, Apple and Facebook profiles set up and kept in step, review help and a monthly report',
+    'New website and local SEO together: the [website + 2 months of Local SEO offer](/google-business-profile-website-offer)',
     'Google Ads and Facebook & Instagram Ads management, priced per platform; your ad spend is separate',
   ],
 };
 
-const UPDATED = '2026-11-09';
+const UPDATED = '2026-12-20';
 
 export const abujaLocationPages: Record<string, ServicePageConfig> = {
   abuja: {
@@ -32,7 +33,7 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
       metaDescription:
         'Meet your website designer at your Abuja business. Compare four-page websites from ₦250,000, lead tracking and local SEO for an existing site.',
       h1: 'Website design and local SEO in Abuja',
-      updated: '2026-12-19',
+      updated: '2026-12-20',
       keyTakeaways: [
         'Our founder, Ufuoma Onakpoyan, works in Abuja and visits your business by appointment. Our office is in Asaba.',
         'Your first discovery visit is free. We usually meet within 24 hours of booking, subject to availability.',
@@ -407,7 +408,7 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
       metaDescription:
         'Our office is by Okpanam City Gate. We built MR DGN Construction’s site, which ChatGPT lists first for cement blocks in Asaba. Websites and SEO for Okpanam.',
       h1: 'Web design and SEO in Okpanam, Asaba',
-      updated: '2026-11-20',
+      updated: '2026-12-20',
       keyTakeaways: [
         'Our office address is MR DGN’s office: Jossie Excel School, after Okpanam City Gate by the Express, Asaba.',
         'We built the website for MR DGN Construction, a building-materials supplier in Okpanam. ChatGPT listed it first when asked where to buy cement blocks in Asaba with delivery (our test, 6 November 2026).',

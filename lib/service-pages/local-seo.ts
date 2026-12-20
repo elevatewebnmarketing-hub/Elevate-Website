@@ -12,7 +12,7 @@ export const localSeo: ServicePageConfig = {
     metaDescription:
       'Get a Google Business Profile review in Abuja. Local SEO setup costs ₦70,000, then ₦30,000 monthly for profile updates, review support and reporting.',
     h1: 'Local SEO and Google Business Profile in Abuja',
-    updated: '2026-12-19',
+    updated: '2026-12-20',
     keyTakeaways: [
       'Local SEO helps nearby customers find your services on Google Search and Maps. Positions depend on relevance, distance, competition and prominence.',
       'The work: your Google Business Profile, Bing, Apple and Facebook profiles and your website all saying the same thing, clear descriptions of your services, and a steady flow of honest reviews.',
@@ -117,6 +117,7 @@ export const localSeo: ServicePageConfig = {
       points: [
         'Local SEO setup: ₦70,000 one-off. Google Business Profile, Bing Places, Apple Business Connect and Facebook page optimised and aligned with your website, plus review training.',
         'Local SEO Plan: ₦30,000 per month after setup. Profile posts and photos, help answering reviews, listings kept in step and a monthly report.',
+        'Need a website too? The [website + 2 months of Local SEO offer](/google-business-profile-website-offer) is the Starter Website for ₦250,000 with the first 2 months of the Local SEO Plan included.',
         'Visitors from the UK, US, Canada and Australia see these prices in their own currency on the pricing page.',
         'What changes the price: the number of services and locations, whether your website needs rebuilding, and how competitive your trade is in Abuja.',
       ],
