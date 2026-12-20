@@ -17,13 +17,22 @@ const projects = [
 export default function WebAppDevelopmentPage() {
   return (
     <>
+      <a href="#main-content" className="skip-content">Skip to main content</a>
       <Header />
-      <main className="mx-auto max-w-6xl px-4 pb-16 pt-28 sm:px-8 sm:pt-36">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-6xl px-4 pb-16 pt-28 sm:px-8 sm:pt-36">
         <h1 className="max-w-3xl font-heading text-4xl font-bold text-primary sm:text-6xl dark:text-white">Custom web app development</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed">We build web apps for businesses that need customers or staff to do something online, from finding a provider to paying, booking, or managing work.</p>
+        <section className="mt-8 max-w-3xl" aria-labelledby="app-choice">
+          <h2 id="app-choice" className="font-heading text-2xl font-bold">Do you need a custom web app?</h2>
+          <ul className="mt-4 list-disc space-y-3 pl-6 leading-relaxed">
+            <li>For service information and quote requests, compare <a href="/services/website-design" className="underline underline-offset-4">business websites from ₦250,000</a>.</li>
+            <li>For a catalogue, cart and online payments, start with an <a href="/services/ecommerce" className="underline underline-offset-4">online store from ₦600,000</a>.</li>
+            <li>For accounts with different permissions, approvals or a custom payment flow, request a tailored quote. Describe who starts a task, who approves it and what happens if it fails.</li>
+          </ul>
+        </section>
         <a href="/contact" className="mt-7 inline-flex min-h-12 items-center rounded-xl bg-primary px-6 font-semibold text-white dark:bg-white dark:text-primary">Discuss your web app</a>
         <section className="mt-14" aria-labelledby="web-apps">
-          <h2 id="web-apps" className="font-heading text-3xl font-bold">Web apps we’ve built</h2>
+          <h2 id="web-apps" className="font-heading text-3xl font-bold">Live projects and work in progress</h2>
           <ul className="mt-5 grid gap-5 md:grid-cols-3">
             {projects.map(project => (
               <li key={project.name} className="rounded-2xl border border-slate-300 p-5 dark:border-slate-600">

@@ -14,14 +14,22 @@ export const landingPages: ServicePageConfig = {
     h1: 'Landing page design in Abuja',
     updated: '2026-12-20',
     keyTakeaways: [
-      'A landing page is one page with one offer and one action: call, WhatsApp or fill in a form.',
-      'We build them for promotions, launches and ads, with click and enquiry tracking.',
-      'The page loads fast on a phone and says the same thing as the ad that sent people there.',
+      'A standalone landing page costs ₦120,000. The ₦450,000 Business Website already includes one.',
+      'Most pages go live within 3 to 5 business days after we receive the brief. Confirm copywriting, forms and integrations in the quote.',
+      'Bring the advert, the exact price or offer, a customer example and the action you want visitors to take.',
     ],
     intro: [
-      'A landing page is a single page built for one offer and one action. It’s where your own ads, social posts, flyers or WhatsApp broadcasts send people, and its only job is to turn that click into a WhatsApp message, call or form enquiry.',
-      'Sending ad traffic to your homepage usually wastes money: visitors land on a general page, can’t see the offer they clicked, and leave. A focused landing page keeps the promise of the ad and gives one clear next step.',
+      'If an advert promises delivery in Asaba, the page should tell buyers which areas qualify and how much they need to order. See the [MR DGN bulk order page](https://construction.mrdgngroup.com/promo) or our [website and local SEO offer](/google-business-profile-website-offer).',
     ],
+    compare: {
+      heading: 'Where should your advert send people?',
+      head: ['Customer need', 'Where to send them'],
+      rows: [
+        ['Ask a quick question about stock', 'Try WhatsApp directly if your team can respond promptly. Count conversations that lead to orders.'],
+        ['Check eligibility, price and proof for one offer', 'Use a standalone page with the same terms as the advert and one clear action.'],
+        ['Research several services or compare packages', 'Link to the relevant service or pricing page. Reuse an existing page if it answers the question.'],
+      ],
+    },
     problems: [
       'You’re running your own ads or posting on social media and getting clicks but few enquiries.',
       'Your ads or posts send people to your homepage or Instagram profile.',
@@ -41,7 +49,7 @@ export const landingPages: ServicePageConfig = {
       {
         title: 'Tracking set up',
         detail:
-          'GA4 events for WhatsApp clicks, calls and form submissions, plus the conversion tag for whichever ad platform you use, so cost per lead is visible.',
+          'We configure separate events for WhatsApp clicks, phone taps and successful form submissions. Where agreed, we connect the relevant ad platform and test the events.',
       },
       {
         title: 'Fast on mobile data',
@@ -99,12 +107,12 @@ export const landingPages: ServicePageConfig = {
       },
     ],
     localContext: [
-      'Most people in Abuja who click through from an ad or a post want to continue on WhatsApp. We make WhatsApp the main action and track each click, so you can compare campaigns by real conversations, not just clicks.',
-      'Prices and offers matter here: pages that show a clear naira price or “from” price filter out time-wasters and get more serious enquiries.',
+      'For an Abuja campaign, agree which districts you serve before you spend on ads. Put delivery or visit limits beside the price so buyers can check eligibility before messaging.',
+      'Show the naira price beside the offer. If the price varies, explain what the starting amount covers and when a customer needs a quote.',
     ],
     whyUs: [
       'Tracking is part of the build, not an extra, so you know your cost per enquiry.',
-      'The page is built by the same team that builds SEO-ready websites, so it can also rank if you want it to.',
+      'For a recurring offer, keep the URL stable and update the terms when the offer changes.',
       'Pages are light and fast on mobile data.',
     ],
     faqs: [
@@ -122,11 +130,11 @@ export const landingPages: ServicePageConfig = {
       },
       {
         q: 'Do I need a landing page if I run my own Facebook or Instagram ads?',
-        a: 'You can send ads straight to WhatsApp, but a landing page lets you explain the offer, show proof, and track which ads produce enquiries. For higher-priced offers, like property or courses, it usually improves lead quality.',
+        a: 'Try WhatsApp directly for simple questions. If buyers need to check price, location or eligibility first, test a landing page with the same offer. Compare the cost of qualified conversations across both routes.',
       },
       {
         q: 'Can you track WhatsApp clicks from my page?',
-        a: 'Yes. We record every WhatsApp button click as a conversion in GA4 and in your ad platform, so you can see the cost per WhatsApp enquiry for each ad you run.',
+        a: 'Yes. A WhatsApp click shows that someone opened a link. It cannot tell us whether they sent a message. Compare campaign clicks with conversations you received and divide spend by qualified enquiries to calculate their cost.',
       },
       {
         q: 'Can the landing page live on my existing domain?',

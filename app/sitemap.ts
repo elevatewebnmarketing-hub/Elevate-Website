@@ -47,7 +47,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/get-quote`, lastModified: d(UPDATED.getQuote), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/team`, lastModified: d(UPDATED.team), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${SITE_URL}/how-to-get-more-customers`, lastModified: new Date('2026-10-17'), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${SITE_URL}/services/web-app-development`, lastModified: d('2026-11-23') },
+    { url: `${SITE_URL}/services/web-app-development`, lastModified: d('2026-12-20') },
     { url: `${SITE_URL}/invoice-generator`, lastModified: d('2026-11-23') },
     { url: `${SITE_URL}/google-business-profile-website-offer`, lastModified: d('2026-12-20'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/ai-visibility-check`, lastModified: new Date('2026-10-18'), changeFrequency: 'monthly', priority: 0.9 },

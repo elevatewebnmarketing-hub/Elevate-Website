@@ -6,24 +6,32 @@ export const websiteRedesign: ServicePageConfig = {
   title: 'Website Redesign',
   subtitle: 'Rebuild an old or invisible site without losing what works',
   description:
-    'Website redesign in Abuja: we audit your current site, rebuild it so search engines and AI tools can read it, keep your existing rankings and links, and make it easier for customers to contact you.',
+    'Website redesign in Abuja: we audit your current site, rebuild it so search engines and AI tools can read it, map old links to their new destinations, and make it easier for customers to contact you.',
   detail: {
     metaTitle: 'Website Redesign in Abuja',
     metaDescription:
-      'Website redesign in Abuja: we rebuild slow, outdated or JavaScript-only sites so Google and ChatGPT can read them, without losing your rankings. Free audit.',
+      'Website redesign in Abuja from ₦250,000. Get a free review of your slow pages, enquiry forms, existing search traffic and redirects before you rebuild.',
     h1: 'Website redesign in Abuja',
-    updated: '2026-11-20',
+    updated: '2026-12-20',
     keyTakeaways: [
-      'A redesign should fix why the site isn’t bringing enquiries, not only how it looks.',
-      'We keep the pages Google already shows, redirect the ones that change, and rebuild the rest as clear service pages.',
-      'Sites built with JavaScript-only builders often send search engines an empty page; we rebuild them so every page is readable.',
-      'Before and after, we check what Google and ChatGPT can see.',
+      'Start with a free review. Send a page customers struggle with and the action they should be able to finish.',
+      'Small redesigns start at ₦250,000. A larger business site typically costs ₦450,000. We quote complex migrations separately.',
+      'We check clicks, forms and important URLs before and after launch. Rankings can fluctuate while Google processes changes.',
     ],
     evidenceIds: ['real-estate-abuja-asaba'],
     intro: [
-      'A redesign is worth doing when your site is costing you customers: it’s slow, it looks dated, it hides your contact details, or search engines can’t read it at all.',
-      'That last problem is more common than most owners realise. Many sites built with quick website builders or AI app generators send search engines an empty page, and the content only appears after JavaScript runs in a browser. Google can sometimes read it later; ChatGPT, Claude and Perplexity usually can’t. A redesign with us fixes the foundations first, then the look.',
+      'Try requesting a quote on your own phone. If the form fails on an otherwise useful page, fix the form first. If every service sends visitors to the same confusing page, review the structure before choosing a new design.',
+      'For [MR DGN Group](https://www.mrdgngroup.com), our check found no readable homepage text in the original HTML. After the rebuild it found over 400 words. That tells us what the server delivered. Search Console shows whether people actually found it.',
     ],
+    compare: {
+      heading: 'Repair one page or rebuild the site?',
+      head: ['What you find', 'What to do next'],
+      rows: [
+        ['The site gets visitors but the enquiry form fails', 'Test delivery to your inbox and check the confirmation message. Ask for a repair quote before replacing the site.'],
+        ['Visitors cannot find a service or example of your work', 'Map the tasks to a smaller set of pages. Compare a four-page Starter rebuild with the Business package if you need a campaign page.'],
+        ['Important pages are missing from Google', 'Check URL Inspection, indexing rules and the rendered page first. Changing the design alone may leave the problem in place.'],
+      ],
+    },
     problems: [
       'Your site was built with Lovable, Bolt, a Vite or React template, or another tool, and it doesn’t appear in Google or AI answers.',
       'It looks outdated next to competitors, or doesn’t match your current brand.',
@@ -36,12 +44,12 @@ export const websiteRedesign: ServicePageConfig = {
       {
         title: 'Free before-and-after audit',
         detail:
-          'We run our crawler check on your current site and record how many words, headings and links search engines actually receive, plus your titles, sitemap and structured data.',
+          'We run our crawler check on your current site and record the words, headings and links in the original HTML, plus your titles, sitemap and structured data.',
       },
       {
         title: 'Keep what already ranks',
         detail:
-          'We list your pages that get traffic in Search Console, keep their content, and set up 301 redirects from every old address that changes, so links and rankings carry over.',
+          'We list your pages that get traffic in Search Console, keep their content, and set up 301 redirects from every old address that changes, so visitors and search engines can reach the closest relevant replacement.',
       },
       {
         title: 'Rebuild on a server-rendered stack',
@@ -108,13 +116,13 @@ export const websiteRedesign: ServicePageConfig = {
       },
     ],
     localContext: [
-      'Many Abuja businesses got their first website from a template, a friend, or an app builder. These sites often look acceptable but are invisible to search engines, which is why the business gets no enquiries from Google even after paying for a site.',
+      'For an Abuja service business, test one journey from a mobile search to a booking. Check the service area, opening hours and the phone number on the destination page.',
       'We keep redesigns light for mobile data, and we add the trust details local customers check before they pay: a real address with a landmark, CAC registration, named staff and real photos.',
     ],
     whyUs: [
       'We measure your site before and after with the same crawler check, so you can see the difference in numbers.',
-      'We protect your existing Google traffic with redirects instead of starting from zero.',
-      'We fix the cause, such as JavaScript-only rendering, not only the colours.',
+      'We test old links against their new destinations and compare search clicks after launch.',
+      'We check rendering, mobile navigation and enquiry forms before recommending design work.',
       'Fixed prices in naira, agreed before we start.',
     ],
     faqs: [
@@ -124,11 +132,11 @@ export const websiteRedesign: ServicePageConfig = {
       },
       {
         q: 'Should I redesign my website or just pay for maintenance?',
-        a: 'Maintenance keeps a working site updated and backed up; it can’t fix a site search engines can’t read or customers can’t use. If your site sends Google an almost empty page, hides your contact details or is very slow on a phone, a redesign comes first. If it already works, a [website care plan](/services/website-maintenance) is enough. Our [7 signs it’s time for a new website](/blog/website-redesign-signs-its-time) help you decide, and we tell you which after the free check.',
+        a: 'A [website care plan](/services/website-maintenance) covers routine upkeep. If customers struggle across several pages, review the structure and request a redesign quote. Use these [seven checks](/blog/website-redesign-signs-its-time) to prepare.',
       },
       {
         q: 'How soon will I see results?',
-        a: 'In our experience, once the site is built properly and submitted to Google Search Console, it takes about three weeks for Google to build up its picture of the site, and that’s often when the first calls come. Competitive searches take longer, and we don’t promise dates or positions.',
+        a: 'We can test links and forms at launch. Google needs time to recrawl changed pages. Compare the same URLs and queries in Search Console over equal periods, then check how many enquiries became customers.',
       },
       {
         q: 'How do I pay, and is there a contract?',
@@ -136,15 +144,15 @@ export const websiteRedesign: ServicePageConfig = {
       },
       {
         q: 'Will I lose my Google rankings if I redesign my website?',
-        a: 'Not if the move is planned. We keep the content of pages that already rank and set up 301 redirects from every old address that changes. Rankings can wobble for a few weeks after any relaunch, so we watch Search Console closely.',
+        a: 'Rankings may change. We preserve useful URLs, redirect moved pages to relevant replacements and check for missing pages after launch. [Google’s site move guidance](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) explains why rankings can fluctuate.',
       },
       {
         q: 'My site was built with Lovable or another AI builder. Can you fix it?',
-        a: 'Yes. These tools usually build a JavaScript app that sends search engines an almost empty page. We either rebuild the public pages on Next.js or add pre-rendering, so the text is in the HTML. Our guide to [Lovable, Wix and Squarespace sites not showing on Google](/guides/lovable-wix-squarespace-seo) explains how to check yours.',
+        a: 'Yes. Google can render JavaScript. We compare the initial HTML with the rendered page in URL Inspection before deciding whether to fix an indexing rule, adjust rendering or rebuild. See our [website indexing guide](/guides/lovable-wix-squarespace-seo).',
       },
       {
         q: 'How do I know if search engines can read my current site?',
-        a: 'Send us your website address on WhatsApp and we’ll run our crawler check for free. It shows how many words, headings and links reach Google and AI crawlers without JavaScript.',
+        a: 'Send us your URL for a free check of the text, headings and links in the initial HTML. For Google specifically, compare the result with the rendered version in Search Console’s URL Inspection tool.',
       },
       {
         q: 'Can you redesign the site without changing my domain or email?',

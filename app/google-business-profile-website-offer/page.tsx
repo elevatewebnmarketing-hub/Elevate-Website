@@ -99,7 +99,7 @@ const faqs = [
 ];
 
 export const metadata: Metadata = {
-  title: `${OFFER_NAME} for ${OFFER_PRICE} | Elevate Web & Marketing`,
+  title: `${OFFER_NAME} for ${OFFER_PRICE}`,
   description: `A business website with Google Business Profile setup, plus ${INCLUDED_MONTHS} months of Local SEO after launch, for ${OFFER_PRICE}. Message us on WhatsApp to start.`,
   alternates: { canonical: '/google-business-profile-website-offer' },
   openGraph: {
