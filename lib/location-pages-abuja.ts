@@ -213,13 +213,13 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
     detail: {
       metaTitle: 'Web Design & SEO in Katampe Ext., Abuja',
       metaDescription:
-        'We built Mansa Luxe Realty’s Katampe Extension pages, which ChatGPT now names for property there. Websites and local SEO for Katampe businesses.',
+        'Website design and local SEO in Katampe Extension, Abuja. See how we organised a property area guide, individual listings and inspection enquiries.',
       h1: 'Web design and SEO in Katampe Extension, Abuja',
       updated: UPDATED,
       keyTakeaways: [
-        'We built the Katampe Extension area guide and listing pages for Mansa Luxe Realty, which markets four 5-bedroom homes there.',
+        'We built a Katampe Extension area guide and individual home listings for Mansa Luxe Realty.',
         'In our tests in November 2026, ChatGPT named Mansa Luxe first or second for property in Katampe Extension.',
-        '“Katampe Extension” gets about 8,100 Google searches a month in Nigeria. “House for sale in Katampe Extension” gets about 20, and property portals hold that first page.',
+        'People researching a neighbourhood need directions and landmarks. Buyers comparing homes need prices, photographs, availability and inspection details.',
         'The opening for a Katampe business is the area search itself: guides, videos and pages with facts nobody else publishes.',
       ],
       intro: [
@@ -245,12 +245,12 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
         {
           title: 'Portal listings that point back to you',
           detail:
-            'Nigeria Property Centre and PropertyPro hold most of page 1 for “house for sale in Katampe Extension”. We list your properties there too, with a link to your own page, so you appear on page 1 through them while your site builds up.',
+            'Where appropriate, compare a listing on Nigeria Property Centre or PropertyPro with your own page. Check that the price, availability and contact details agree. Portal placement does not guarantee a Google position.',
         },
         {
           title: 'Video for the area search',
           detail:
-            'YouTube videos rank on page 1 for “Katampe Extension”. A walkthrough with an exact title and a written description, embedded on your area page, can reach that search faster than a new page alone.',
+            'A walkthrough can show the approach road and entrance. Include those details in writing so someone can check directions without playing the video.',
         },
       ],
       process: [
@@ -279,9 +279,9 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
       evidenceIds: ['real-estate-abuja-asaba'],
       localHeading: 'What Katampe Extension searches look like',
       localContext: [
-        'On 9 November 2026, “house for sale in Katampe Extension” and “land for sale in Katampe Extension” showed only property portals on page 1: six of the top ten results were Nigeria Property Centre. A single agency site won’t outrank them for that search, so we use the portals rather than fight them.',
-        'The search for the district name is different. About 8,100 people a month search “Katampe Extension”, and page 1 has area guides, Facebook posts and two YouTube videos. People also search “where is Katampe Extension located” and “how much is land in Katampe”. Those are questions an agent who works there can answer better than a portal.',
-        'We’ve also learned to keep one page per question. Mansa Luxe had six pages that all appeared for “Katampe Extension”, and none of them averaged a page 1 position. We’re merging them into one strong area page.',
+        'In our 9 November 2026 check, property portals filled the first page for “house for sale in Katampe Extension” and “land for sale in Katampe Extension”. That snapshot helps explain why we compare portal listings with the business website.',
+        'For a district guide, answer location questions with named access roads, landmarks and first-hand photos. Keep current prices and inspection details on each listing.',
+        'Several Mansa Luxe pages appeared for the same district search. Before combining pages, check whether they answer the same question. Keep individual properties separate when buyers need to compare them.',
       ],
       whyUs: [
         'We’ve done this exact work in Katampe Extension, with the Search Console data to show for it.',
@@ -325,18 +325,18 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
     detail: {
       metaTitle: 'Web Design & SEO in Guzape, Abuja',
       metaDescription:
-        'Websites and local SEO for Guzape businesses. A small Guzape-only site ranks #1 for Guzape house searches; we show how to build one that can compete.',
+        'Web design and local SEO in Guzape, Abuja. See how a property listing and an area price guide help buyers compare homes and arrange inspections.',
       h1: 'Web design and SEO in Guzape, Abuja',
       updated: UPDATED,
       keyTakeaways: [
-        'About 50 people a month search “house for sale in Guzape”, and about 12,100 search “Guzape”.',
+        'A buyer comparing neighbourhood prices needs a different page from someone ready to inspect one home.',
         'On 9 November 2026 the #1 result for “house for sale in Guzape” was a small site about Guzape alone, ahead of the big portals.',
-        'We built the Guzape listing and price guide for Mansa Luxe Realty, which has a 5-bedroom detached duplex there asking ₦900 million.',
-        'A focused site with first-hand detail can win in Guzape, which is harder in Gwarinpa or Katampe.',
+        'We built a price guide and a separate listing for a five-bedroom detached duplex for Mansa Luxe Realty.',
+        'Keep the guide dated and link it to available listings so buyers can check current offers.',
       ],
       intro: [
-        'Guzape is one of the few Abuja districts where a small, focused website already beats the property portals on Google. On 9 November 2026 the top result for “house for sale in Guzape” was a site about Guzape alone.',
-        'We built the Guzape pages for Mansa Luxe Realty: a listing for a 5-bedroom detached duplex and a guide to how Guzape asking prices have moved. If you sell or serve in Guzape, here is how we’d approach it.',
+        'A buyer searching for a house in Guzape may still be comparing areas. Show what the asking price covers, when it was checked and how to arrange a viewing.',
+        'For a local service business, explain which parts of Guzape you cover, what a visit costs and how soon someone can book.',
       ],
       problems: [
         'You sell or let property in Guzape and depend on portals and word of mouth for buyers.',
@@ -371,7 +371,7 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
           name: 'Mansa Luxe Realty: Guzape',
           url: 'https://mansaluxerealty.mrdgngroup.com/guides/guzape-abuja-property-prices-then-and-now',
           detail:
-            'A 5-bedroom fully detached duplex in Guzape asking ₦900,000,000, and a price guide comparing Guzape asking prices then and now. In the agency’s experience its last Guzape sale took about nine months.',
+            'We separated the details of a five-bedroom detached duplex from the guide to local asking prices. A buyer can check the property itself and compare it with the wider area before requesting an inspection.',
         },
       ],
       localHeading: 'What Guzape searches look like',
@@ -386,11 +386,11 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
       faqs: [
         {
           q: 'Is it worth building a site just for Guzape?',
-          a: 'If most of your listings or customers are in Guzape, a site or section focused on it can compete; the current #1 result for Guzape house searches is exactly that. If you sell across Abuja, one strong page per district you actually sell in works better.',
+          a: 'Start with a useful section on your existing site. A separate Guzape page makes sense if you can show current listings, completed local work or service terms that differ from other districts.',
         },
         {
           q: 'How long does it take to show up for Guzape searches?',
-          a: 'In our experience Google starts showing a properly built site about three weeks after it’s submitted to Search Console. Reaching page 1 for a district search usually takes longer, and we don’t promise a date.',
+          a: 'Google needs to crawl and process the page before it can appear. Check indexing in Search Console, then compare Guzape searches, clicks and genuine enquiries over time. No submission guarantees a position or a date.',
         },
         {
           q: 'Can you write about Guzape prices for my site?',

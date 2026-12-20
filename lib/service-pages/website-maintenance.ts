@@ -14,13 +14,12 @@ export const websiteMaintenance: ServicePageConfig = {
     h1: 'Website maintenance and care plans in Abuja',
     updated: '2026-12-20',
     keyTakeaways: [
-      'A care plan keeps your website online, secure, backed up and up to date every month.',
-      'For your Google, Bing, Apple and Facebook profiles, add the Local SEO Plan (₦30,000 a month after a ₦70,000 setup).',
-      'Plans run month to month, with no long contract.',
+      'Website Care costs ₦30,000 a month. Every new Elevate build includes the first month. You choose whether to continue.',
+      'If another developer built your site, the initial access, hosting and backup check costs ₦30,000 once.',
+      'Up to four small edits per month are included. We quote new features and pages separately.',
     ],
     intro: [
-      'A website isn’t finished at launch. Domains expire, forms stop sending, prices change, and Google keeps changing what it rewards. A care plan means someone is responsible for all of that every month.',
-      'Our care plans cover the technical upkeep and the small improvements that keep a site bringing in enquiries: content updates, tracking checks, and a short monthly report on how people find you.',
+      'Before choosing a plan, check who can renew your domain, restore a backup and fix a broken form. If your team already handles those jobs, compare the cost of occasional repairs with monthly support.',
     ],
     problems: [
       'Your domain or hosting expired once and the site went down without warning.',
@@ -69,7 +68,15 @@ export const websiteMaintenance: ServicePageConfig = {
       },
     ],
     pricing: {
-      summary: 'Care plans are a fixed monthly fee in naira.',
+      summary: 'These examples cover care only. Add the website build price separately for a new project. Local SEO is optional and priced separately.',
+      table: {
+        head: ['Your starting point', 'Care budget for 12 months'],
+        rows: [
+          ['New Elevate website', '₦330,000 for 11 paid months after the included first month'],
+          ['Existing site already on the plan', '₦360,000 for 12 paid months'],
+          ['Transferring from another developer', '₦390,000 including the initial ₦30,000 check and 12 paid months'],
+        ],
+      },
       points: [
         'Website Care Plan: ₦30,000 per month. Hosting, renewals, uptime monitoring, updates and small content changes.',
         'If we build your website, the first month of the Website Care Plan is included.',
