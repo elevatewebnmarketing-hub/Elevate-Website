@@ -17,8 +17,9 @@ export default function GetQuotePage() {
   return (
     <>
       <TikTokViewContent contentName="Get a Quote" />
+      <a href="#main-content" className="skip-content">Skip to main content</a>
       <Header />
-      <main className="pt-28 sm:pt-32 pb-16 lg:pb-20 min-h-screen bg-background dark:bg-slate-900">
+      <main id="main-content" tabIndex={-1} className="pt-28 sm:pt-32 pb-16 lg:pb-20 min-h-screen bg-background dark:bg-slate-900">
         <div className="max-w-7xl 2xl:max-w-[88rem] mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-10 lg:gap-14 items-start">
           <div>
             <h1 className="font-heading font-bold text-4xl sm:text-5xl text-primary dark:text-white mb-4">Request a quote</h1>
@@ -30,7 +31,7 @@ export default function GetQuotePage() {
             <ol className="space-y-5">
               {next.map((n, i) => (
                 <li key={n.title} className="flex gap-4">
-                  <span className="flex-shrink-0 w-9 h-9 rounded-full bg-accent text-white font-heading font-bold flex items-center justify-center">
+                  <span className="flex-shrink-0 w-9 h-9 rounded-full bg-[#1559A5] text-white font-heading font-bold flex items-center justify-center">
                     {i + 1}
                   </span>
                   <span>

@@ -36,9 +36,10 @@ export default async function Home() {
   const posts = await getBlogPosts();
   return (
     <>
+      <a href="#main-content" className="skip-content">Skip to main content</a>
       <Header />
       <GoogleReviewsProvider>
-        <main className="presentation-home">
+        <main id="main-content" tabIndex={-1} className="presentation-home">
           <Hero />
           <TechStackMarquee />
           <Trust />

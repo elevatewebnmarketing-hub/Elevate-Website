@@ -13,7 +13,7 @@ export const ecommerce: ServicePageConfig = {
     metaDescription:
       'E-commerce websites with product pages, cart, checkout, payments and order alerts, built so Google can index every product. Fixed prices, 3 to 5 weeks.',
     h1: 'E-commerce website design',
-    updated: '2026-12-19',
+    updated: '2026-12-20',
     keyTakeaways: [
       'The ₦600,000 store includes product pages, a cart, payment setup and order alerts.',
       'The ₦1,000,000 Growth Suite adds ecommerce tracking, Tag Manager and a reporting dashboard.',
@@ -21,10 +21,17 @@ export const ecommerce: ServicePageConfig = {
       'For a quote, send your product count, delivery areas and preferred payment method.',
     ],
     intro: [
-      'An online store starts at ₦600,000 in Nigeria. Customers can check prices, add products to a cart and pay through Paystack or Flutterwave without waiting for a WhatsApp reply.',
-      'Choose the ₦1,000,000 Growth Suite if you also need to track which campaigns lead to sales. [Compare the packages](/pricing) or [plan your store launch](/guides/launch-online-store-nigeria).',
-      'We build custom stores and Shopify sites. For a live example, explore the [BSG fragrance shop](https://experiencebsg.com).',
+      'We build custom and Shopify stores in Nigeria. Explore the [BSG fragrance shop](https://experiencebsg.com) to see how a customer browses products, then use our [store launch guide](/guides/launch-online-store-nigeria) to prepare your catalogue.',
     ],
+    compare: {
+      heading: 'When is online checkout worth paying for?',
+      head: ['Your situation', 'Where to start'],
+      rows: [
+        ['You confirm stock or delivery fees by phone', 'Keep WhatsApp ordering until you can quote a reliable total. A product enquiry page may be enough.'],
+        ['Customers know what they want and can pay now', 'The ₦600,000 store supports a cart, Paystack or Flutterwave checkout and order alerts.'],
+        ['You need to compare sales across campaigns', 'The ₦1,000,000 Growth Suite adds GA4 ecommerce tracking and a dashboard. Compare purchases with payment records before increasing ad spend.'],
+      ],
+    },
     problems: [
       'You sell products through Instagram or WhatsApp and spend hours answering the same questions.',
       'You have a shop on a platform that Google barely indexes, so your products never appear in search.',
@@ -60,8 +67,9 @@ export const ecommerce: ServicePageConfig = {
       { title: 'Launch and index', detail: 'We submit the sitemap and check that Google can index your product pages.' },
     ],
     pricing: {
-      summary: 'Fixed packages. The pricing page shows them in your currency.',
+      summary: 'Before launch, try a sample order on your phone. Check the delivery fee and total before payment, then confirm the order details reach the shop. [Compare package prices](/pricing).',
       points: [
+        'Every website build includes the first month of [Website Care](/services/website-maintenance). Continuing costs ₦30,000 per month in Nigeria and requires your approval. Local SEO is separate.',
         'E-commerce Website: storefront, checkout, payments and product SEO',
         'E-commerce Growth Suite: everything above plus GA4 e-commerce tracking, Tag Manager, Search Console and a reporting dashboard',
       ],
@@ -83,7 +91,7 @@ export const ecommerce: ServicePageConfig = {
     faqs: [
       {
         q: 'How much does an e-commerce website cost in Nigeria?',
-        a: 'Our E-commerce Website and Growth Suite packages have fixed prices, listed on the pricing page in your currency.',
+        a: 'The standard store costs ₦600,000. Growth Suite costs ₦1,000,000 and adds sales tracking and reporting. Before comparing quotes, ask which product uploads are included and what the payment provider charges per transaction.',
       },
       {
         q: 'How long does it take to build an online shop?',
