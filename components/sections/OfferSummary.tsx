@@ -12,6 +12,12 @@ const offerLinks: { title: string; href: string; summary: ReactNode }[] = [
       'The ₦250,000 Starter Website package includes a 4-page website, 1 year of domain registration, Google Business Profile setup, core SEO foundations, and mobile optimization.',
   },
   {
+    title: 'Website + 2 Months of Local SEO',
+    href: '/google-business-profile-website-offer',
+    summary:
+      'For ₦250,000: the Starter Website plus the first 2 months of our Local SEO Plan after launch, with Google Business Profile posts, photos, review replies and a monthly report.',
+  },
+  {
     title: 'Business Website Package',
     href: '/pricing',
     summary:
