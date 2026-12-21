@@ -35,3 +35,27 @@ export function summarise(month: string, events: {page:string; kind:string}[]): 
   return {month,totals,pages:Array.from(pages,([page,counts])=>({page,counts}))
     .sort((a,b)=>b.counts.whatsapp-a.counts.whatsapp || b.counts.scheduled-a.counts.scheduled || a.page.localeCompare(b.page))};
 }
+
+export const stages = ['new','contacted','call_booked','quoted','won','lost'] as const;
+export type Pipeline = Record<typeof stages[number],number>;
+export type Report = Summary & {
+  days: {date:string; counts: Counts}[];
+  pipeline: Pipeline | null;
+  asOf: string;
+};
+export const firstDay = '2026-12-21';
+export function dailyCounts(month:string, rows:{occurred_at:string;kind:string}[], now:number) {
+  const [start,end] = monthBounds(month).map(Date.parse);
+  const days = new Map<string,Counts>();
+  const key = (time:number) => new Date(time+3600000).toISOString().slice(0,10);
+  for(let t=start;t<end && t<=now;t+=86400000) {
+    if(key(t)>=firstDay) days.set(key(t),empty());
+  }
+  for(const row of rows) {
+    const time = Date.parse(row.occurred_at);
+    if(!Number.isFinite(time) || time>now || !Object.hasOwn(channels,row.kind)) continue;
+    const counts=days.get(key(time));
+    if(counts) counts[row.kind as Channel]++;
+  }
+  return Array.from(days,([date,counts])=>({date,counts}));
+}
