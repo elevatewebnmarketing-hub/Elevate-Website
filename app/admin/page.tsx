@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Activity from '@/admin/Activity';
 import Link from 'next/link';
 import { FileText, MessageSquare, Briefcase, DollarSign, ArrowRight, TrendingUp } from 'lucide-react';
 
@@ -34,10 +35,11 @@ export default function AdminDashboardPage() {
         </h1>
       </div>
       <p className="text-text/80 mb-8">
-        Manage your website content from here. Quick stats below.
+        See where visitors make contact and manage your website.
       </p>
 
-      {/* Stats cards */}
+      <Activity />
+      <h2 className="text-xl font-bold mb-4 text-primary">Site content</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
         <div className="bg-white rounded-card shadow-soft border border-gray-100 p-5">
           <div className="flex items-center justify-between">

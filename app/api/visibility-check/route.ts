@@ -1,3 +1,4 @@
+import { completed } from '@/backend/activity';
 import { NextResponse, after } from 'next/server';
 import { checkVisibility, type VisibilityReport } from '@/lib/visibility-check';
 import { logCheck } from '@/backend/visibility-leads';
@@ -47,6 +48,7 @@ export async function POST(request: Request) {
       console.error('Visibility check log error (report still shown):', error);
     }
     after(() => notifyCheck(report, request.headers.get('referer') ?? ''));
+    await completed(request, 'checked');
     return NextResponse.json({ ...report, checkId }, { headers: { 'Cache-Control': 'no-store' } });
   } catch (error) {
     const message =

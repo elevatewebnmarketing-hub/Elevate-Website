@@ -28,7 +28,7 @@ const UPDATED = {
   team: '2026-11-16',
   caseStudies: '2026-11-27',
   terms: '2026-12-20',
-  privacy: '2026-11-23',
+  privacy: '2026-12-21',
   nichePages: '2026-11-16',
 } as const;
 const d = (iso: string) => new Date(`${iso}T12:00:00Z`);
@@ -50,7 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/services/web-app-development`, lastModified: d('2026-12-20') },
     { url: `${SITE_URL}/invoice-generator`, lastModified: d('2026-11-23') },
     { url: `${SITE_URL}/google-business-profile-website-offer`, lastModified: d('2026-12-20'), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${SITE_URL}/ai-visibility-check`, lastModified: new Date('2026-10-18'), changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${SITE_URL}/ai-visibility-check`, lastModified: d('2026-12-21'), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE_URL}/uk`, lastModified: new Date('2026-10-18'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/us`, lastModified: d('2026-12-20'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/ae/real-estate-website-design`, lastModified: d('2026-12-20'), changeFrequency: 'monthly', priority: 0.8 },

@@ -31,7 +31,7 @@ export default function PrivacyPage() {
             Privacy Policy
           </h1>
           <p className="text-text/70 dark:text-gray-400 text-sm mb-12">
-            Last updated: 18 November 2026
+            Last updated: 21 December 2026
           </p>
 
           <div className="prose prose-lg max-w-none prose-headings:text-primary prose-headings:dark:text-white prose-p:text-text/80 prose-p:dark:text-gray-300 prose-li:text-text/80 prose-li:dark:text-gray-300 space-y-8">
@@ -55,7 +55,7 @@ export default function PrivacyPage() {
                 When you use our free AI visibility check, we keep a record of the website address you checked, its score and the test results, and the page and campaign link you came from. If you ask for your fix list, we also keep the name, business name, WhatsApp number and email you give us. We use these only to send your results, follow up about them, and improve the check.
               </p>
               <p>
-                We also collect information automatically when you visit our website, including your IP address, browser type, device information, and pages you visit. We may use cookies and similar technologies for analytics, advertising measurement, and to improve your experience. When you open WhatsApp or booking from our public site, or start the enquiry form, we may receive an activity notification. This notification contains the type of action and does not include your unfinished answers or contact details.
+                We also collect information automatically when you visit our website, including your IP address, browser type, device information, and pages you visit. We may use cookies and similar technologies for analytics, advertising measurement, and to improve your experience. We record the public page path, time, action and an event reference to measure WhatsApp clicks, booking opens, embedded booking confirmations, form activity and visibility checks. We may email the page and action to our team. These activity records exclude query strings, unfinished answers and visitor contact details. A click does not tell us whether you sent a WhatsApp message. We also notify our team when a website check runs.
               </p>
             </section>
 

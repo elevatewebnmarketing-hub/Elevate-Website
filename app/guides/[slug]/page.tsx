@@ -152,8 +152,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 </div>
               ))}
               {s.table && (
-                <div className="overflow-x-auto mb-6 rounded-card-lg border border-gray-200 dark:border-white/10">
-                  <table className="w-full min-w-[34rem] text-left text-sm sm:text-base">
+                <div role="region" aria-label={s.h2} tabIndex={0} className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 overflow-x-auto mb-6 rounded-card-lg border border-gray-200 dark:border-white/10">
+                  <table aria-label={s.h2} className="w-full min-w-[34rem] text-left text-sm sm:text-base">
                     <thead className="bg-gray-50 dark:bg-slate-800">
                       <tr>
                         {s.table.head.map((h) => (
