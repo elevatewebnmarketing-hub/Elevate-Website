@@ -35,7 +35,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     { href: '/admin/intakes', label: 'Onboarding', icon: ClipboardList, match: (p: string) => p.startsWith('/admin/intakes') },
     { href: '/admin/payments', label: 'Payments', icon: Wallet },
   ];
-  // Website content pages, grouped so the top bar fits a laptop screen.
+  // Keep editorial tools together, below client work.
   const contentLinks = [
     { href: '/admin/blog', label: 'Blog', icon: FileText, match: (p: string) => p.startsWith('/admin/blog') },
     { href: '/admin/testimonials', label: 'Testimonials', icon: MessageSquare },

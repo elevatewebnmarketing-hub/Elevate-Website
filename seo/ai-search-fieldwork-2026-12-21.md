@@ -20,12 +20,13 @@
 | Public search | [xfix.ai](https://xfix.ai/search/guides/why-chatgpt-cant-see-my-website) | Separate crawler rules, firewalls and missing server text. |
 | Public search | [cyberwalker.com](https://cyberwalker.com/why-isnt-my-website-showing-up-in-chatgpt/) | Test access before comparing authority. |
 
-## Two signed-out ChatGPT conversations in a separate browser
+## Three signed-out ChatGPT conversations in a separate browser
 
 No Elevate prompt, same browser profile across two new chats. Geography of the server was not controlled. These are one-off observations.
 
 1. “How do I get my business recommended by ChatGPT? I run a small business in Nigeria. Which guides or companies would you recommend for help and why? Include source links.” The answer linked [OpenAI](https://developers.openai.com/api/docs/bots), [Google AI guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), Business Profile, Search Console and [how to hire](https://developers.google.com/search/docs/fundamentals/third-party-seo). No agency shortlist.
 2. “Why is my website not showing up in ChatGPT? Which three agencies in Nigeria would you shortlist to fix this for a small business in Abuja? Give one reason and a source link for each. Keep it concise.” OpenAI crawler guidance again. The agency links were first-party. Elevate absent in both.
+3. Control with no market or request for citations, “how to get my business recommended by chatgpt”. Seven practical steps, no Elevate mention. The answer labelled [ChatGPT Business](https://chatgpt.com/business/) as the Business Hub. The [claim and management destination](https://chatgpt.com/business-hub/) is different. All three answers linked to OpenAI crawler documentation. No agency recurred across prompts. This pattern cannot be treated as a general recommendation frequency.
 
 | Agency in answer order | Reason given and verification | Independent location checked separately |
 |---|---|---|

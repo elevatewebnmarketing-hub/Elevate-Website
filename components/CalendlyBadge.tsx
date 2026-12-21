@@ -15,6 +15,7 @@ export default function CalendlyBadge() {
 
   // A completed Calendly booking is the deepest conversion -> Purchase.
   useEffect(() => {
+    const confirmations = new Set<string>();
     function onMessage(event: MessageEvent) {
       if (
         event.origin === 'https://calendly.com' &&
@@ -25,7 +26,9 @@ export default function CalendlyBadge() {
         if (!embedded) return;
         const uri = event.data?.payload?.event?.uri;
         const eventId = typeof uri === 'string' ? uri.match(/scheduled_events\/([a-f0-9-]{36})$/i)?.[1] : undefined;
-        trackEnquiryStart('scheduled', eventId);
+        if (eventId && confirmations.has(eventId)) return;
+        if (eventId) confirmations.add(eventId);
+        trackEnquiryStart('scheduled');
         trackTikTokEvent('Purchase', {
           ...tiktokContentParams('discovery-call', 'Discovery Call'),
           currency: 'GBP',

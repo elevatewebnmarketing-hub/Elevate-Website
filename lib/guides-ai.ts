@@ -77,21 +77,22 @@ export const recommendedByChatgpt: Guide = {
       h2: '3. Let the crawlers in and submit your site',
       list: [
          'Review robots.txt and firewall rules for OAI-SearchBot. GPTBot is a separate control for potential model training. Keep private pages protected.',
-        'Submit your sitemap to [Google Search Console](/guides/why-your-website-isnt-on-google) and to Bing Webmaster Tools. Bing’s free AI Performance report shows when your pages are cited in Copilot answers.',
-        'Check back after a month. Search Console shows which searches you appear for, and that tells you which pages to strengthen.',
+        'Submit your sitemap to [Google Search Console](https://search.google.com/search-console/about) and to Bing Webmaster Tools. Bing’s free AI Performance report shows when your pages are cited in Copilot answers.',
+        'If a page is missing, [compare it with one that works](/guides/why-your-website-isnt-on-google) before changing your whole site.',
       ],
     },
     {
       h2: '4. Say plainly what you do, where, and for whom',
       paragraphs: [
         'ChatGPT repeats facts it can find. Give each service its own page, name the area in the heading where it’s true, and answer the first question in the first two lines: what you sell, where you deliver or work, and how to reach you. A short summary at the top helps people and AI tools alike.',
-        'For MR DGN Construction that meant a page each for cement, blocks, pavers and delivery in Asaba, written around what buyers ask. Asked “Where can I buy cement blocks in Asaba with delivery?” on 6 November 2026, ChatGPT named MR DGN Construction first. A buyer had already found the company through ChatGPT in September.',
+        'For MR DGN Construction we separated cement, blocks, pavers and delivery information. For your own delivery page, state the minimum order if there is one, what changes the delivery fee and what the customer should send to get a quote.',
       ],
     },
     {
       h2: '5. Keep your facts the same everywhere',
       paragraphs: [
         'Your business name, address, phone number, opening hours and services should match on your website, your Google Business Profile, Bing Places, Apple Business, Facebook and directories such as VConnect and Finelib. When they disagree, both Google and AI tools are less sure which version is true.',
+        'Check the link before you sign in. In a separate test of “how to get my business recommended by chatgpt”, the answer labelled a team subscription page as Business Hub. The [business listing page](https://chatgpt.com/business-hub/) is different. Claiming a profile does not guarantee placement.',
         'If you have access to Business Hub, I’ve also written up [how I claimed and verified Elevate in ChatGPT Business Hub](/guides/chatgpt-business-hub-setup), including the ID, business document and website checks I went through in Nigeria.',
       ],
     },
