@@ -10,7 +10,9 @@ export default function EnquiryStarts() {
       const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
       if (!(anchor instanceof HTMLAnchorElement)) return;
       const url = new URL(anchor.href);
-      if (url.protocol === 'https:' && (url.hostname === 'wa.me' || url.hostname === 'api.whatsapp.com')) {
+      if (url.origin === location.origin && url.pathname === '/ai-visibility-check') {
+        trackEnquiryStart('checker');
+      } else if (url.protocol === 'https:' && (url.hostname === 'wa.me' || ['api.whatsapp.com', 'web.whatsapp.com', 'whatsapp.com'].includes(url.hostname))) {
         trackSearchEnquiry('enquiry_click', 'whatsapp');
         trackEnquiryStart('whatsapp');
       } else if (url.protocol === 'tel:') {

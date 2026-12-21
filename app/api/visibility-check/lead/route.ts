@@ -1,3 +1,4 @@
+import { completed } from '@/backend/activity';
 import { NextResponse } from 'next/server';
 import { headers } from 'next/headers';
 import { createLead } from '@/backend/workflow';
@@ -139,5 +140,6 @@ ${fixListHtml(checks)}
     );
   }
 
+  await completed(request, 'requested');
   return NextResponse.json({ success: true, emailed: emailedVisitor, whatsappOnly: !email });
 }

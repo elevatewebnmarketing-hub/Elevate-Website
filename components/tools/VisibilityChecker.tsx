@@ -103,7 +103,7 @@ export default function VisibilityChecker() {
           {loading ? 'Checking…' : 'Check my website'}
         </button>
       </form>
-      <p className="mt-3 text-sm text-text/60 dark:text-gray-400">Free, no sign-up. We check one public page as crawlers see it.</p>
+      <p className="mt-3 text-sm text-slate-700 dark:text-gray-300">Free, no sign-up. We save the public URL and results and notify our team. Only enter public links without personal details or access codes. This checks one page and cannot predict a recommendation. <a href="/privacy" className="underline">Privacy policy</a></p>
 
       <div aria-live="polite">
         {error && <p className="mt-6 text-red-600 font-medium">{error}</p>}

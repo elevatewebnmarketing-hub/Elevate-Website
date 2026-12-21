@@ -10,37 +10,51 @@ export const recommendedByChatgpt: Guide = {
   title: 'How to Get Your Business Recommended by ChatGPT',
   h1: 'How to get your business recommended by ChatGPT',
   description:
-    'How ChatGPT finds local businesses, and the steps that got our clients named first: a readable site, Bing, consistent facts, mentions, and checking monthly.',
+    'Test a real customer question, check which sources ChatGPT uses and improve the page a buyer needs. Includes two Nigerian examples and a free page check.',
   published: '2026-11-09',
+  updated: '2026-12-21',
   image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80',
   keyTakeaways: [
-    'ChatGPT can only recommend businesses it can find and read. For local questions it searches the web, so the basics of SEO decide most of it.',
-    'Make your website readable without JavaScript, let OpenAI’s search crawler (OAI-SearchBot) in, and submit your site to Google Search Console and Bing Webmaster Tools.',
-    'Write plainly what you sell, where, and how to contact you, with one page per service, and keep those facts the same everywhere online.',
-    'Get mentioned on other sites honestly: directories, local lists, partners. Nobody can pay ChatGPT to rank them.',
-    'This is what put our client MR DGN Construction first in ChatGPT’s answer for cement blocks in Asaba (our test, 6 November 2026).',
+    'Start with one buying question that leaves out your business name. Write down the suppliers named and open the sources.',
+    'Check whether your service page answers the same question with a location, terms, evidence and a way to enquire.',
+    'Track mentions, links, recommendations and real enquiries separately. No one can guarantee a place in an answer.',
   ],
   intro: [
-    'In early November 2026 two business owners messaged me within a few days of each other. Both wanted the same thing: to show up on Google and get more clients. When I asked one of them how she found us, she said ChatGPT.',
-    'I don’t know what she typed, and I didn’t want to pry. But it showed me that people now ask ChatGPT for a local service the way they used to ask a friend. This guide is what I do to get a business into those answers, with the results from our own clients.',
+    'To get your business considered by ChatGPT, make it easy to verify that you can do the specific job a customer needs. A supplier in Asaba can start by showing which blocks it sells, where it delivers and how a builder can confirm the delivered price.',
   ],
   sections: [
     {
-      h2: 'How ChatGPT decides which businesses to name',
+      h2: 'What happened when we asked ChatGPT as a Nigerian buyer?',
       paragraphs: [
-        'When you ask ChatGPT something local, such as “where can I buy cement blocks in Asaba with delivery?”, it usually searches the web and builds its answer from the pages it finds. OpenAI says its search crawler, **OAI-SearchBot**, is what makes a site eligible to appear in ChatGPT search. If your robots.txt blocks it, your site won’t be shown in those answers.',
-        'So ChatGPT is limited by the same things as Google. It needs pages it can reach, text it can read, and enough agreement across the web that your business is what you say it is.',
+        'On 21 December 2026 we tried two questions in separate signed-out chats. We left out Elevate’s name. The first answer pointed to official guides. The second named agencies, including one whose cited homepage showed a domain auction when we checked. Elevate did not appear in either answer.',
+      ],
+      table: {
+        head: ['What we asked about', 'What the answer used', 'What you can check'],
+        rows: [
+          ['How a Nigerian small business can get recommended', 'OpenAI crawler guidance and Google documentation', 'Does your guide show the reader how to test one decision and link to the original instructions?'],
+          ['Who could fix a missing site for an Abuja business', 'Three agency websites', 'Does the service page show the work, evidence from a real project and how to request a quote? Does each link still work?'],
+        ],
+      },
+      after: [
+        'Two answers are a snapshot. They cannot tell us how often a company appears or why a source was selected. Repeat your own questions in new chats and check the dates on any evidence you find.',
+      ],
+    },
+    {
+      h2: 'How do I get my business recommended by ChatGPT for a specific job?',
+      paragraphs: [
+        'Try “Who delivers cement blocks to my building site in Asaba?” Then change one detail. Ask “Which supplier can quote for 500 six-inch blocks delivered to Okpanam?” A general company profile may answer the first question. The second needs a product size, delivery area and a way to confirm transport costs.',
+        'For our client MR DGN Construction, ChatGPT named the company first in one Asaba blocks test on 6 November 2026. We did not isolate a cause. The 500-block example is a test question, not a stock or delivery promise.',
       ],
     },
     {
       h2: 'What Google needs and what ChatGPT needs',
       table: {
-        head: ['', 'Google Search', 'ChatGPT'],
+        head: ['Question', 'Google Search', 'ChatGPT search'],
         rows: [
-          ['Finds your site through', 'Google Search Console, sitemap, links', 'Web search results, links, OAI-SearchBot crawling'],
-          ['Reads', 'Rendered pages, including some JavaScript', 'Mostly the raw HTML; JavaScript-only text is often missed'],
-          ['Trusts you because of', 'Relevance, distance, prominence, reviews', 'Consistent facts and mentions across many sites'],
-          ['Free tool to check', 'Google Search Console', 'Bing Webmaster Tools AI Performance report, and asking ChatGPT yourself'],
+          ['How can I help discovery?', 'Link to the page and include its canonical URL in the sitemap.', 'Allow OAI-SearchBot to reach the public page.'],
+          ['What should I inspect?', 'Inspect the URL and rendered content in Search Console.', 'Check page text, crawler permissions and server responses.'],
+          ['What outcome matters?', 'A relevant query brings a visitor to the right page.', 'An answer accurately describes the service and links to working evidence.'],
+          ['How do I measure it?', 'Filter by page and read the Queries tab.', 'Save the prompt, date, answer and cited URLs. Check referrals separately.'],
         ],
       },
     },
@@ -49,7 +63,7 @@ export const recommendedByChatgpt: Guide = {
       list: [
         'Ask ChatGPT the question your customer would ask: “Who is the best [your service] in [your area]?” Try a few versions and write down who it names.',
         'Search Google for **site:yourdomain.com** to see a sample of your indexed pages. The full picture is in Google Search Console’s Pages report.',
-        'Run our [free AI visibility check](/ai-visibility-check). It shows what an AI crawler receives when it opens your homepage.',
+         'Run our [free AI visibility check](/ai-visibility-check) on the service page. It tests one public URL. It cannot reproduce a ChatGPT answer.',
       ],
     },
     {
@@ -62,7 +76,7 @@ export const recommendedByChatgpt: Guide = {
     {
       h2: '3. Let the crawlers in and submit your site',
       list: [
-        'Open yourdomain.com/robots.txt and make sure it doesn’t block **OAI-SearchBot** or **Bingbot**. Blocking GPTBot only stops your content being used to train models; it doesn’t affect ChatGPT search.',
+         'Review robots.txt and firewall rules for OAI-SearchBot. GPTBot is a separate control for potential model training. Keep private pages protected.',
         'Submit your sitemap to [Google Search Console](/guides/why-your-website-isnt-on-google) and to Bing Webmaster Tools. Bing’s free AI Performance report shows when your pages are cited in Copilot answers.',
         'Check back after a month. Search Console shows which searches you appear for, and that tells you which pages to strengthen.',
       ],
@@ -84,8 +98,8 @@ export const recommendedByChatgpt: Guide = {
     {
       h2: '6. Get mentioned on other sites, honestly',
       paragraphs: [
-        'When we checked “SEO company in Abuja” on 9 November 2026, three of the top ten results were “best SEO companies in Abuja” lists. ChatGPT reads lists like these when it decides who to recommend. Ask to be considered, join your local business associations, sponsor something local, and ask partners to link to you.',
-        'Don’t buy links or fake reviews. Google treats bought links as spam, and fake reviews break Google’s rules and, in many countries, the law.',
+         'Check relevant directories for a working link and accurate services. For example, open your existing Apple Maps listing on a phone and try the website and call buttons. Correct old contact details before creating another listing. A listing alone cannot guarantee a recommendation.',
+         'Avoid paid ranking links, fake reviews and automated submissions to unrelated directories.',
       ],
     },
     {
@@ -95,7 +109,7 @@ export const recommendedByChatgpt: Guide = {
       ],
       evidenceIds: ['real-estate-abuja-asaba'],
       after: [
-        'Every month, ask ChatGPT your customers’ questions again, check Search Console and Bing’s AI report, and ask every new customer where they found you. That last question is how we learned about the two ChatGPT enquiries.',
+         'Repeat the questions after 28 and 56 days. Keep the wording and location fixed. Count answers that cite your URL separately from those that suggest hiring you. Check which pages led to contact and confirm project fit before counting qualified enquiries.',
       ],
     },
     {
@@ -123,7 +137,7 @@ export const recommendedByChatgpt: Guide = {
     },
     {
       q: 'Why does ChatGPT recommend my competitor and not me?',
-      a: 'Usually because their site is easier to read, their facts are consistent, or more sites mention them. Ask ChatGPT where it got its answer; it often shows the pages it used, and those tell you what to fix.',
+      a: 'Compare the linked sources with the job in the question. Look for a missing service, location, price condition or project example. Check several fresh answers before deciding which gap matters.',
     },
     {
       q: 'Do I need to block GPTBot?',
@@ -131,12 +145,12 @@ export const recommendedByChatgpt: Guide = {
     },
     {
       q: 'Will this also help me on Google?',
-      a: 'Yes. Almost every step here is also how you show up on Google and in its AI Overviews.',
+      a: 'Useful content and accessible pages can help discovery in both systems. A Google impression does not show that ChatGPT recommended you.',
     },
   ],
   cta: {
-    heading: 'Find out what ChatGPT sees',
-    text: 'Run the free AI visibility check, or send your business name on WhatsApp and we’ll ask ChatGPT and Google about you and send you what comes back.',
+    heading: 'Can a crawler read your service page?',
+    text: 'Check one public URL for free. If you want help, send the page, your town and the question customers ask. We can review the gap and quote for any work before you decide.',
     href: '/ai-visibility-check',
     label: 'Run the free AI visibility check',
   },

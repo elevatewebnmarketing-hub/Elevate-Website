@@ -42,21 +42,35 @@ const whyNotOnGoogle: Guide = {
   title: 'Why Your Website Isn’t Showing Up on Google or ChatGPT',
   h1: 'Why your website isn’t showing up on Google or ChatGPT (and how to fix it)',
   description:
-    'Why your website isn’t showing up in ChatGPT, AI answers or Google: pages crawlers can’t read, no Search Console, sitemap, Bing or schema, and each fix.',
+    'Missing pages in ChatGPT search? Compare one working URL with one missing URL, check access and indexing, then test the question your customers ask.',
   published: '2026-10-18',
-  updated: '2026-11-26',
+  updated: '2026-12-21',
   image: 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=800&q=80',
   keyTakeaways: [
-    'Google, Bing and ChatGPT find websites in different ways, so a site can show on one and be missing from the others.',
-    'ChatGPT mostly reads pages without running JavaScript and leans on Bing and other sites that mention you. If your text only appears after JavaScript runs, it sees an empty page.',
-    'The fixes: submit to Google Search Console and Bing Webmaster Tools, serve readable HTML, add structured data, give each service its own page, and keep a complete Google Business Profile.',
-    'Proof: ChatGPT named our client MR DGN Construction first for cement blocks in Asaba (our test, 6 November 2026), and its site appeared in Google’s AI Overviews 279 times from May to October 2026 (Search Console).',
+    'If one page is missing, compare it with a page that does appear. Test both URLs while signed out.',
+    'If the whole site is missing, check access rules, redirects and server responses before rewriting anything.',
+    'If ChatGPT can describe the page but never suggests your business, check whether the page proves you can do the job in the location asked about.',
   ],
   intro: [
-    'Short answer: your website isn’t showing up in ChatGPT or Google because one of them can’t read it, hasn’t been told it exists, or can’t match it to what people search. Each has its own fix, below.',
-    'The most common complaint I hear from business owners is this: “My website is fine. It looks nice. But nobody is reaching out.” The site is online, but the people searching for what the business sells never see it. If you’d rather test first, [check your AI visibility](/ai-visibility-check) in a few seconds.',
+    'A missing page can mean a crawler could not reach it, a search engine chose a different URL, or the answer used another source. You can narrow this down with one missing page, one working page and the exact question that led you here.',
   ],
   sections: [
+    {
+      h2: 'Why is ChatGPT search missing pages from my site?',
+      paragraphs: [
+        'Suppose your homepage appears but your delivery page never does. Open both on a phone without signing in. Follow a link from the homepage to the delivery page. Check the response, then look for the delivery areas and order instructions in the initial HTML.',
+      ],
+      table: {
+        head: ['What you see', 'What to inspect', 'What to do next'],
+        rows: [
+          ['A login screen or an error', 'Check the public address and any redirect. Look for 403, 404 or a challenge screen.', 'Fix the broken link or access rule for the public page. Keep customer and admin pages private.'],
+          ['The page opens but the key text is missing from the HTML', 'Compare View Source with the visible page. Check whether a click loads the service details.', 'Include the essential information in the initial response. Keep interactive features for quoting or booking.'],
+          ['Only a similar URL appears on Google', 'Use URL Inspection to compare the declared and Google-selected canonical URLs. Check noindex and internal links.', 'Correct conflicting signals if the page serves a different need. Google’s choice does not establish ChatGPT’s choice.'],
+          ['The page is readable but absent from answers', 'Check OAI-SearchBot rules and server logs, then read the sources cited for your question.', 'If access works, fill a real gap such as delivery boundaries, cost exclusions or dated project evidence.'],
+        ],
+      },
+      after: ['[Check a public page for free](/ai-visibility-check). A successful fetch only tells you what our checker received. It cannot confirm indexing or inclusion in an AI answer.'],
+    },
     {
       h2: 'Google, Bing and ChatGPT each need something different',
       subsections: [
@@ -77,8 +91,8 @@ const whyNotOnGoogle: Guide = {
         {
           h3: 'Why your website isn’t showing up in ChatGPT',
           paragraphs: [
-            'ChatGPT’s crawlers mostly read the raw page without running JavaScript, and its search draws on Bing and on other websites that mention you. A site that looks fine in a browser can arrive empty.',
-            '**Fix:** serve your text in the HTML (server-side rendering), get onto Bing, add structured data, and get mentioned on directories and local sites. Our guide on [how to get recommended by ChatGPT](/guides/how-to-get-recommended-by-chatgpt) goes further (reasons 3, 4 and 5).',
+             'Check whether OAI-SearchBot can reach the page. A successful fetch by your browser or another tool cannot establish what OpenAI received.',
+             '**Fix:** make the public text readable and check firewall logs for failed requests. If the page is accessible, follow the [business recommendation guide](/guides/how-to-get-recommended-by-chatgpt) to test relevance.',
           ],
         },
       ],
@@ -86,10 +100,10 @@ const whyNotOnGoogle: Guide = {
     {
       h2: 'First, a two-minute test',
       list: [
-        'Type **site:yourdomain.com** into Google. If nothing comes up, Google hasn’t indexed your site at all.',
+         'A site: search can show a sample. Use URL Inspection in Google Search Console to check the specific page.',
         'Search for your main service and your town. Are you on the map or on page one?',
         'Ask ChatGPT for “the best [your service] in [your town]”. Are you mentioned? If not, read [how to get your business recommended by ChatGPT](/guides/how-to-get-recommended-by-chatgpt).',
-        'Run our [free AI visibility check](/ai-visibility-check) to see what Google and AI crawlers actually receive from your homepage.',
+         'Compare the public page with the [free AI visibility check](/ai-visibility-check).',
       ],
     },
     {
@@ -103,7 +117,7 @@ const whyNotOnGoogle: Guide = {
       h2: '2. No sitemap was submitted',
       paragraphs: [
         'A sitemap is a file that lists every page on your website, so search engines don’t have to guess. Google says a sitemap helps it crawl your site more efficiently, especially when the site is new or has few links pointing to it.',
-        'Most website builders create one at yourdomain.com/sitemap.xml. It still has to be submitted in Search Console, and it should only list real pages you want people to find.',
+        'Most website builders create one at yourdomain.com/sitemap.xml. You can submit it in Search Console, and it should only list real pages you want people to find.',
       ],
     },
     {
@@ -121,10 +135,10 @@ const whyNotOnGoogle: Guide = {
       ],
     },
     {
-      h2: '5. There’s no structured data for search engines and AI',
+      h2: '5. Check your structured data if you use it',
       paragraphs: [
         'Structured data (also called schema) is a small block of code that tells search engines, in their own language, who you are: your business name, what you do, where you work, your phone number, your services and your FAQs. People never see it, but Google and AI tools use it to understand the page and trust the details.',
-        'Most websites have none, or only the generic block a theme adds. Every site we build includes it, matched to your Google Business Profile.',
+        'Missing schema alone does not prevent a page from appearing. Every site we build includes it, matched to your Google Business Profile.',
       ],
     },
     {
@@ -136,14 +150,14 @@ const whyNotOnGoogle: Guide = {
         'A “noindex” setting on the page or the whole site. WordPress has “Discourage search engines from indexing this site”; Wix and Squarespace have similar toggles.',
         'A robots.txt file that blocks crawlers.',
         'A password or “coming soon” page left on after launch.',
-        'The site still running on a free subdomain (like yourname.wixsite.com) instead of your own domain.',
+         'An old address still linked from the main menu after a domain change.',
       ],
     },
     {
       h2: '7. There’s no page for what people search',
       paragraphs: [
         'Think about how you search TikTok, Instagram or YouTube for a video you saw a while back. The app pieces together what you typed and what it has, and shows its best match, because it wants you to stay. Google works the same way: it looks at what the person searched and where they are, and tries to show the page that answers it best.',
-        'So if all your services sit on one page, Google has little to match. A separate page for each service, with your town in the title and answers to the questions your customers actually ask, gives Google something to show. See how we structure this in our [SEO-ready website design](/services/website-design).',
+         'Give distinct services enough detail to answer real questions. Avoid copying a page for every town. See our [website design service](/services/website-design).',
       ],
     },
     {
@@ -173,7 +187,7 @@ const whyNotOnGoogle: Guide = {
     },
     {
       q: 'My site is on Google, so why isn’t it in ChatGPT?',
-      a: 'AI tools rely on pages they can read without running JavaScript, on sources like Bing, and on other websites that mention you. A site that Google renders fine may still look empty to AI crawlers. Run the free AI visibility check to see what they receive.',
+      a: 'Google indexing is separate from ChatGPT search. Test the exact page, check access for OAI-SearchBot and compare the cited sources with your page.',
     },
     {
       q: 'Do I have to pay Google to show up?',
@@ -187,8 +201,8 @@ const whyNotOnGoogle: Guide = {
   cta: {
     heading: 'Want us to check your site?',
     text: 'Send us your website or business name. We’ll check whether Google and ChatGPT can find and read it, tell you what to fix, and quote a fixed price if you want us to do it.',
-    href: '/services/website-redesign',
-    label: 'See our website redesign service',
+    href: '/ai-visibility-check',
+    label: 'Check one public page for free',
   },
   sources: [
     { label: 'Google: Get your website on Google', url: 'https://developers.google.com/search/docs/fundamentals/get-on-google' },
@@ -196,7 +210,7 @@ const whyNotOnGoogle: Guide = {
     { label: 'Google: JavaScript SEO basics', url: 'https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics' },
     { label: 'Google: Intro to structured data', url: 'https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data' },
     { label: 'Bing: IndexNow', url: 'https://www.bing.com/indexnow' },
-    { label: 'OpenAI: Overview of OpenAI crawlers', url: 'https://platform.openai.com/docs/bots' },
+    { label: 'OpenAI: Overview of OpenAI crawlers', url: 'https://developers.openai.com/api/docs/bots' },
   ],
 };
 

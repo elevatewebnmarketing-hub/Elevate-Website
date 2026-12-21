@@ -1,26 +1,21 @@
+import { publicPath } from './activity';
 export const ENQUIRY_STARTS = {
-  whatsapp: 'WhatsApp opened',
-  booking: 'Meeting booking opened',
+  whatsapp: 'WhatsApp link clicked',
+  booking: 'Booking link clicked',
+  scheduled: 'Calendly reported a scheduled call',
   form: 'Enquiry form started',
+  checker: 'AI checker link clicked',
 } as const;
 
-export function trackEnquiryStart(kind: keyof typeof ENQUIRY_STARTS) {
-  if (typeof window === 'undefined' || /^\/(admin|i|p|onboarding|invoice-generator)(\/|$)/.test(window.location.pathname)) return;
-  const key = `elevate-enquiry:${kind}`;
+export function trackEnquiryStart(kind: keyof typeof ENQUIRY_STARTS, id?: string) {
+  if (typeof window === 'undefined') return;
+  const page = window.location.pathname;
+  if (!publicPath(page)) return;
   try {
-    if (Date.now() - Number(sessionStorage.getItem(key)) < 5 * 60_000) return;
-    sessionStorage.setItem(key, String(Date.now()));
-  } catch {
-    // The server coalesces repeat notifications if session storage is unavailable.
-  }
-  void fetch('/api/enquiry-start', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ kind }),
-    keepalive: true,
-  }).then(response => {
-    if (!response.ok) sessionStorage.removeItem(key);
-  }).catch(() => {
-    try { sessionStorage.removeItem(key); } catch {}
-  });
+    const body = JSON.stringify({ kind, page, id: id ?? crypto.randomUUID() });
+    void fetch('/api/enquiry-start', {
+      method: 'POST', headers: {'Content-Type':'application/json'}, body,
+      keepalive: true, credentials:'omit', referrerPolicy:'origin',
+    }).catch(() => {});
+  } catch { /* A failed alert must never interrupt contact. */ }
 }

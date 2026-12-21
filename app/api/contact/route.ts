@@ -1,3 +1,4 @@
+import { completed } from '@/backend/activity';
 import { logSecurityOutcome } from '@/backend/security-monitor';
 import { readBoundedJson } from '@/lib/bounded-json';
 import { NextResponse } from 'next/server';
@@ -231,6 +232,7 @@ async function handlePost(request: Request) {
       console.error('TikTok Events API error:', error);
     }
 
+    await completed(request, 'submitted');
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error('Contact API error:', err);
