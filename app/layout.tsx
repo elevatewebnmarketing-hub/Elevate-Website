@@ -94,6 +94,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
+        <meta name="ahrefs-site-verification" content="5b847b7e7dc57325b1498ee3cd7600fa9cfae605f449cb20d164df216f1e5644" />
         {/* Calendly CSS is loaded asynchronously by CalendlyBadge to avoid render-blocking */}
       </head>
       <body className="font-body antialiased">
