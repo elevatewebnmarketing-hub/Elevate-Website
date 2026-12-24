@@ -42,7 +42,7 @@ const caseStudies = [
     service: 'website-design' as const,
     problem: 'A real estate company selling land and homes in Asaba and Abuja needed buyers to browse listings and enquire easily.',
     solution: 'Designed a property site with listings, property detail pages and enquiry paths for buyers.',
-    result: 'Google web search impressions rose from 46 in May to 843 in October 2026. The six-month record contains 40 clicks. Read the monthly figures, the work and its limitations.',
+    result: 'Google web search impressions rose from 53 in April 2026, before the search work began, to 974 in November. Read the monthly figures and what we changed.',
     link: '/case-studies/mansa-luxe-realty',
   },
   {

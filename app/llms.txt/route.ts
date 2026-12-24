@@ -27,13 +27,14 @@ const content = `# Elevate Web & Marketing
 - [Web Design in Asaba](${SITE_URL}/locations/asaba) - Asaba and Okpanam work, including MR DGN Construction.
 - [SEO Websites Across Nigeria](${SITE_URL}/locations/nigeria) - Fixed naira pricing for any state.
 - [SEO Websites for UK Small Businesses](${SITE_URL}/uk) - Fixed prices in pounds, delivered remotely.
-- [SEO Websites for US Small Businesses](${SITE_URL}/us) - Fixed prices in dollars, delivered remotely.
+- [Contractor Website Design in the US](${SITE_URL}/us) - Websites for roofers, remodelers and construction companies, fixed prices in dollars, delivered remotely.
 - [Websites for Coaches](${SITE_URL}/websites-for/coaches), [Clinics](${SITE_URL}/websites-for/clinics) and [Diaspora-Owned Businesses](${SITE_URL}/websites-for/diaspora-businesses).
 - [Runway Refined by Alek case study](${SITE_URL}/case-studies/runway-refined) - Website for a UK-based model coach.
 
 ## Guides and Tools
 
 - [How to Get More Customers From Your Website](${SITE_URL}/how-to-get-more-customers) - Plain-English guide to SEO-ready websites, Google Business Profiles and reviews.
+- [How Contractors Get Recommended by ChatGPT](${SITE_URL}/guides/how-contractors-get-recommended-by-chatgpt) - Our test of 20 US homeowner questions, with every linked source counted.
 - [Why Your Website Isn't on Google or ChatGPT](${SITE_URL}/guides/why-your-website-isnt-on-google) - Search Console, sitemaps, rendering, Bing and structured data.
 - [Lovable, Wix and Squarespace Sites Not on Google](${SITE_URL}/guides/lovable-wix-squarespace-seo) - Builder-specific indexing problems and fixes.
 - [How Much Does a Website Cost in the UK in 2026?](${SITE_URL}/guides/website-cost-uk) - UK price ranges and what to ask before paying.

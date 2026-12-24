@@ -161,3 +161,13 @@ Skills used: impeccable (refinement of the existing look, craft floor, detector:
 | 2026-11-26 | New in-body links: maintenance service FAQ → checklist; redesign FAQs → redesign-signs post and Lovable guide; Facebook ads FAQ → WhatsApp post | These posts had 3–6 in-body inlinks |
 | 2026-11-26 | Not done, owner decision: a WhatsApp marketing service page. "whatsapp marketing service nigeria" (#22) and "whatsapp growth services nigeria" (#13) are buying searches, but the post says we don't sell it separately | Don't promise a service that isn't offered |
 | 2026-12-05 | Approved by Ufuoma (5 Dec): `/google-business-profile-website-offer` becomes "Website + 2 Months of Local SEO": the ₦250,000 Starter Website plus the first 2 months of the ₦30,000/mo Local SEO Plan after launch, no automatic charge afterwards. Linked from pricing (NG only), homepage offer summary, footer, Local SEO service, Asaba and Abuja-area location pages, llms.txt and the sitemap | The old page sold the same thing as Starter (which already includes the profile setup) and was linked from one place. Prices read from `lib/pricing-config.ts` |
+
+## 2026-12-24: US contractor page, contractor ChatGPT test, Mansa Luxe before and after
+
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-24 | `/us` now targets "contractor website design", with sections for roofing, construction company, remodeling and HVAC/plumbing sites, a cost heading and the Mansa Luxe before/after chart instead of the falling supplier chart | US estimates: contractor website design 1,000 a month, website design for construction company 590, roofing website design 210. Owner approved the page and the use of Mansa Luxe data on 24 Dec |
+| 2026-12-24 | Search Console charts show a "before" period (`workStarted` in `lib/evidence.ts`). Mansa Luxe start month is July 2026 | 30 articles were published 3 July 2026 and impressions went from 74 in June to 455 in July. The repository record and Search Console agree. Owner: professional, numbers only, no comment about sales |
+| 2026-12-24 | November has no AI Overview figure in `evidence.ts` | The new Search Console API scope counts AI features differently from the 4 November export (104 against 87 for October), so the two must not be mixed |
+| 2026-12-24 | New guide `how-contractors-get-recommended-by-chatgpt`, from 20 US questions asked once each; tally in `seo/data/contractor-chatgpt-test-2026-12-24.csv` | Own data nobody else has. Say plainly that we have no US contractor client yet, and never claim cause from one run |
+| 2026-12-24 | MR DGN Construction and Mansa Luxe are called sister companies, not clients, in the guides | Same owner; disclosure |

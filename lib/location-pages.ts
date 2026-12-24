@@ -171,7 +171,7 @@ export const locationPages: Record<string, ServicePageConfig> = {
         ],
         process: ['Before you hire an SEO company, ask each provider the same three questions. Compare the work included in the fee.'],
         proof: [
-          'Our own property business, Mansa Luxe Realty, recorded 46 Google web search impressions in May 2026 and 843 in October. Across those six months Search Console recorded 40 clicks. Impressions count appearances in search results. Neither figure tells us how many buyers booked an inspection.',
+          'Our own property business, Mansa Luxe Realty, recorded 53 Google web search impressions in April 2026, before our search work began, and 974 in November. An impression is one appearance in search results.',
           'See the [Mansa Luxe Realty case study](/case-studies/mansa-luxe-realty) for the monthly figures and the work behind the site.',
         ],
         faqs: ['Short, direct answers to the questions Nigerian owners ask most about SEO in Nigeria.'],

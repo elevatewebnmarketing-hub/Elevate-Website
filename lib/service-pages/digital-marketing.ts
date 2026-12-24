@@ -57,7 +57,7 @@ export const digitalMarketing: ServicePageConfig = {
       {
         name: 'A real estate client in Abuja',
         detail:
-          'A website and profile we built and keep optimising. Its Google impressions grew from 46 a month in May 2026 to 843 a month in October 2026 (Search Console).',
+          'A website and profile we built and keep optimising. Its Google impressions grew from 53 in April 2026, before our search work began, to 974 in November (Search Console).',
       },
       {
         name: 'MR DGN Construction & Developers, Asaba',

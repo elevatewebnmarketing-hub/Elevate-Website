@@ -32,7 +32,13 @@ export interface ServiceDetail {
     /** Optional image shown at the end of the pricing section (self-hosted, in /public). */
     figure?: { src: string; alt: string; width: number; height: number };
   };
-  proof: { name: string; detail: string; url?: string }[];
+  proof: {
+    name: string;
+    detail: string;
+    url?: string;
+    /** Optional screenshot of the finished site (self-hosted, in /public). */
+    image?: { src: string; alt: string; width: number; height: number };
+  }[];
   localContext: string[];
   /** Heading over localContext; defaults to the Abuja heading. */
   localHeading?: string;

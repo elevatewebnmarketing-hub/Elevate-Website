@@ -576,7 +576,7 @@ export const abujaLocationPages: Record<string, ServicePageConfig> = {
         {
           name: 'Search Console example from Abuja and Asaba',
           url: 'https://mansaluxerealty.mrdgngroup.com',
-          detail: 'Our own property business recorded 46 Google impressions in May 2026 and 843 in October. The chart below shows how often the site appeared. It cannot tell us how many people booked an inspection. [See the case study](/case-studies/mansa-luxe-realty).',
+          detail: 'Our own property business recorded 53 Google impressions in April 2026, before our search work began, and 974 in November. The chart below shows how often the site appeared each month. [See the case study](/case-studies/mansa-luxe-realty).',
         },
       ],
       evidenceIds: ['real-estate-abuja-asaba'],

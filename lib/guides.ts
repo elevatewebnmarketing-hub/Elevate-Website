@@ -1,5 +1,6 @@
 import { STATIC_PRICING_FALLBACK } from '@/lib/pricing-config';
 import { recommendedByChatgpt } from '@/lib/guides-ai';
+import { contractorsChatgpt } from '@/lib/guides-contractors';
 import { chatgptBusinessHub } from '@/lib/guides-business-hub';
 import { launchOnlineStore, gbpSetup } from '@/lib/guides-growth';
 
@@ -491,7 +492,7 @@ const ukCost: Guide = {
   ],
 };
 
-export const guides: Guide[] = [chatgptBusinessHub, launchOnlineStore, gbpSetup, recommendedByChatgpt, whyNotOnGoogle, builders, ukCost];
+export const guides: Guide[] = [contractorsChatgpt, chatgptBusinessHub, launchOnlineStore, gbpSetup, recommendedByChatgpt, whyNotOnGoogle, builders, ukCost];
 
 export function getGuide(slug: string): Guide | undefined {
   return guides.find((g) => g.slug === slug);

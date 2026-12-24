@@ -129,7 +129,7 @@ export const localSeo: ServicePageConfig = {
       {
         name: 'Mansa Luxe Realty: real estate website and search visibility',
         detail:
-          'Our owner-operated property business recorded 46 Google web search impressions in May and 843 in October 2026, with 40 clicks across those six months. Read the [Mansa Luxe Realty SEO case study](/case-studies/mansa-luxe-realty) for the monthly data, the work and the limits of the results. Impressions are not enquiries or sales.',
+          'Our owner-operated property business recorded 53 Google web search impressions in April 2026, before our search work began, and 974 in November. Read the [Mansa Luxe Realty SEO case study](/case-studies/mansa-luxe-realty) for the monthly data and the work behind it.',
       },
       {
         name: 'MR DGN Construction & Developers, Asaba',

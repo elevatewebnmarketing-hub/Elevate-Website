@@ -7,7 +7,9 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const monthName = (ym: string) => `${MONTHS[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`;
 const BAR = '#2B7FE6'; // validated against light and dark surfaces (dataviz validator, 9 Nov 2026)
 
-/** Monthly Google impressions for one anonymised client site, from a real Search Console export. */
+const BEFORE_BAR = '#94A3B8';
+
+/** Monthly Google impressions for one site, from real Search Console data, split into before and after the work. */
 export default function SearchConsoleEvidence({ id }: { id: string }) {
   const set = evidence[id];
   const [active, setActive] = useState<number | null>(null);
@@ -16,7 +18,9 @@ export default function SearchConsoleEvidence({ id }: { id: string }) {
   const max = Math.max(...set.months.map((m) => m.impressions));
   const first = set.months[0];
   const last = set.months[set.months.length - 1];
-  const totalAi = set.months.reduce((sum, m) => sum + m.aiOverview, 0);
+  const totalAi = set.months.reduce((sum, m) => sum + (m.aiOverview ?? 0), 0);
+  const aiMonths = set.months.filter((m) => m.aiOverview !== undefined).length;
+  const isBefore = (month: string) => set.workStarted !== undefined && month < set.workStarted;
   const shown = active ?? set.months.length - 1;
 
   return (
@@ -31,17 +35,17 @@ export default function SearchConsoleEvidence({ id }: { id: string }) {
         <div>
           <p className="text-text/75 dark:text-gray-400">{monthName(first.month)}</p>
           <p className="font-heading font-bold text-2xl text-primary dark:text-white">{first.impressions.toLocaleString()}</p>
-          <p className="text-text/75 dark:text-gray-400">impressions</p>
+          <p className="text-text/75 dark:text-gray-400">{set.workStarted ? 'impressions, before' : 'impressions'}</p>
         </div>
         <div>
           <p className="text-text/75 dark:text-gray-400">{monthName(last.month)}</p>
           <p className="font-heading font-bold text-2xl text-primary dark:text-white">{last.impressions.toLocaleString()}</p>
-          <p className="text-text/75 dark:text-gray-400">impressions</p>
+          <p className="text-text/75 dark:text-gray-400">{set.workStarted ? 'impressions, after' : 'impressions'}</p>
         </div>
         <div>
           <p className="text-text/75 dark:text-gray-400">AI Overviews</p>
           <p className="font-heading font-bold text-2xl text-primary dark:text-white">{totalAi.toLocaleString()}</p>
-          <p className="text-text/75 dark:text-gray-400">appearances, 6 months</p>
+          <p className="text-text/75 dark:text-gray-400">appearances, {aiMonths} months</p>
         </div>
       </div>
 
@@ -66,7 +70,7 @@ export default function SearchConsoleEvidence({ id }: { id: string }) {
               className="w-full rounded-t-[4px] transition-opacity group-focus-visible:ring-2 group-focus-visible:ring-primary"
               style={{
                 height: `${Math.max(2, (m.impressions / max) * 100)}%`,
-                background: BAR,
+                background: isBefore(m.month) ? BEFORE_BAR : BAR,
                 opacity: active === null || active === i ? 1 : 0.45,
               }}
             />
@@ -80,6 +84,13 @@ export default function SearchConsoleEvidence({ id }: { id: string }) {
           </span>
         ))}
       </div>
+
+      {set.workStarted && (
+        <ul className="flex flex-wrap gap-x-5 gap-y-1 mt-3 text-sm text-text/80 dark:text-gray-300">
+          <li className="flex items-center gap-2"><span aria-hidden="true" className="w-3 h-3 rounded-sm" style={{ background: BEFORE_BAR }} />Before the search work</li>
+          <li className="flex items-center gap-2"><span aria-hidden="true" className="w-3 h-3 rounded-sm" style={{ background: BAR }} />From {monthName(set.workStarted)}</li>
+        </ul>
+      )}
 
       <details className="mt-5 text-sm">
         <summary className="cursor-pointer py-2 text-[#1559A5] dark:text-[#93c5fd] font-medium">See the numbers</summary>
@@ -102,7 +113,7 @@ export default function SearchConsoleEvidence({ id }: { id: string }) {
                 <td className="py-1 text-right">{m.impressions.toLocaleString()}</td>
                 <td className="py-1 text-right">{m.clicks}</td>
                 <td className="py-1 text-right">{m.position}</td>
-                <td className="py-1 text-right">{m.aiOverview}</td>
+                <td className="py-1 text-right">{m.aiOverview ?? 'n/a'}</td>
               </tr>
             ))}
           </tbody>

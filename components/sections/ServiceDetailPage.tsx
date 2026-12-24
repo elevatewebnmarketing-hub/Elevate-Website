@@ -1,5 +1,6 @@
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Check, MessageCircle, Phone } from 'lucide-react';
 import TikTokViewContent from '@/components/analytics/TikTokViewContent';
@@ -286,6 +287,16 @@ export default function ServiceDetailPage({
             <div className={`grid ${detail.proof.length > 1 ? 'md:grid-cols-2 md:[&>*:last-child:nth-child(odd)]:col-span-2' : ''} gap-4`}>
               {detail.proof.map((p) => (
                 <div key={p.name} className={card}>
+                  {p.image && (
+                    <Image
+                      src={p.image.src}
+                      alt={p.image.alt}
+                      width={p.image.width}
+                      height={p.image.height}
+                      sizes="(min-width: 768px) 26rem, 100vw"
+                      className="w-full h-auto rounded-xl border border-gray-200 dark:border-white/10 mb-4"
+                    />
+                  )}
                   <h3 className="font-heading font-semibold text-primary dark:text-white mb-2">
                     {p.url ? (
                       <a href={p.url} target="_blank" rel="noopener" className="hover:underline underline-offset-4">

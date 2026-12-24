@@ -33,7 +33,7 @@ const abujaProjects: Project[] = [
       <>
         Homes for sale in <Link href="/locations/katampe-extension" className={inline}>Katampe Extension</Link>,{' '}
         <Link href="/locations/guzape" className={inline}>Guzape</Link>, Gwarinpa Extension and Idu, Abuja. Every
-        listing and district has its own page. Its Google impressions grew from 46 in May 2026 to 843 in October 2026.
+        listing and district has its own page. Its Google impressions grew from 53 in April 2026 to 974 in November 2026.
       </>
     ),
   },

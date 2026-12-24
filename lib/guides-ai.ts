@@ -12,7 +12,7 @@ export const recommendedByChatgpt: Guide = {
   description:
     'Test a real customer question, check which sources ChatGPT uses and improve the page a buyer needs. Includes two Nigerian examples and a free page check.',
   published: '2026-11-09',
-  updated: '2026-12-21',
+  updated: '2026-12-24',
   image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80',
   keyTakeaways: [
     'Start with one buying question that leaves out your business name. Write down the suppliers named and open the sources.',
@@ -43,7 +43,7 @@ export const recommendedByChatgpt: Guide = {
       h2: 'How do I get my business recommended by ChatGPT for a specific job?',
       paragraphs: [
         'Try “Who delivers cement blocks to my building site in Asaba?” Then change one detail. Ask “Which supplier can quote for 500 six-inch blocks delivered to Okpanam?” A general company profile may answer the first question. The second needs a product size, delivery area and a way to confirm transport costs.',
-        'For our client MR DGN Construction, ChatGPT named the company first in one Asaba blocks test on 6 November 2026. We did not isolate a cause. The 500-block example is a test question, not a stock or delivery promise.',
+        'For our sister company MR DGN Construction, ChatGPT named the company first in one Asaba blocks test on 6 November 2026. We did not isolate a cause. The 500-block example is a test question, not a stock or delivery promise.',
       ],
     },
     {
@@ -106,11 +106,11 @@ export const recommendedByChatgpt: Guide = {
     {
       h2: '7. Watch it for a month, then improve what is close',
       paragraphs: [
-        'Our real estate client Mansa Luxe Realty went from 46 Google impressions a month in May 2026 to 843 in October, and its pages appeared in Google’s AI Overviews 363 times in those six months. In our own tests in November 2026, ChatGPT named Mansa Luxe first or second when asked about property in Katampe Extension.',
+        'Our sister company Mansa Luxe Realty went from 53 Google impressions in April 2026, before our search work began, to 974 in November. Its pages appeared in Google’s AI Overviews 363 times from May to October. In our own tests in November 2026, ChatGPT named Mansa Luxe first or second when asked about property in Katampe Extension.',
       ],
       evidenceIds: ['real-estate-abuja-asaba'],
       after: [
-         'Repeat the questions after 28 and 56 days. Keep the wording and location fixed. Count answers that cite your URL separately from those that suggest hiring you. Check which pages led to contact and confirm project fit before counting qualified enquiries.',
+         'Repeat the questions after 28 and 56 days. Keep the wording and location fixed. For a larger example, see [the sources ChatGPT used in 20 US contractor questions](/guides/how-contractors-get-recommended-by-chatgpt). Count answers that cite your URL separately from those that suggest hiring you. Check which pages led to contact and confirm project fit before counting qualified enquiries.',
       ],
     },
     {
