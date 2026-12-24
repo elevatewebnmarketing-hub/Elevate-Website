@@ -1,7 +1,7 @@
 import { createHmac } from 'node:crypto';
 import { isIP } from 'node:net';
 
-type Surface = 'admin_login' | 'admin_api' | 'contact';
+type Surface = 'admin_login' | 'admin_api' | 'hub_api' | 'contact';
 
 function outcomeForStatus(status: number) {
   if (status === 401) return 'authentication_required';

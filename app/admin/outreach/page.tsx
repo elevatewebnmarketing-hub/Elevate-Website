@@ -51,6 +51,7 @@ export default function AdminOutreachPage() {
   const [notice, setNotice] = useState('');
   const [filter, setFilter] = useState<ProspectStatus | 'open' | 'all' | 'due'>('open');
   const [country, setCountry] = useState('all');
+  const [campaign, setCampaign] = useState('all');
   const [query, setQuery] = useState('');
   const [openId, setOpenId] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
@@ -72,6 +73,7 @@ export default function AdminOutreachPage() {
     return c;
   }, [items]);
   const countries = useMemo(() => [...new Set(items.map((p) => p.country).filter(Boolean))].sort(), [items]);
+  const campaigns = useMemo(() => [...new Set(items.map((p) => p.campaign).filter(Boolean))].sort(), [items]);
   const due = items.filter((p) => p.nextFollowUp && p.nextFollowUp <= today() && !CLOSED.includes(p.status)).length;
 
   const shown = useMemo(() => {
@@ -81,10 +83,11 @@ export default function AdminOutreachPage() {
       if (filter === 'due' && !(p.nextFollowUp && p.nextFollowUp <= today() && !CLOSED.includes(p.status))) return false;
       if (filter !== 'open' && filter !== 'all' && filter !== 'due' && p.status !== filter) return false;
       if (country !== 'all' && p.country !== country) return false;
+      if (campaign !== 'all' && p.campaign !== campaign) return false;
       if (!q) return true;
       return [p.name, p.niche, p.city, p.area, p.email, p.website, p.instagram, p.phone, p.whatsapp].some((v) => v.toLowerCase().includes(q));
     });
-  }, [items, filter, country, query]);
+  }, [items, filter, country, campaign, query]);
 
   async function importFile(file: File) {
     setError('');
@@ -167,6 +170,14 @@ export default function AdminOutreachPage() {
             <option key={c} value={c}>{c}</option>
           ))}
         </select>
+        {campaigns.length > 0 && (
+          <select value={campaign} onChange={(e) => setCampaign(e.target.value)} aria-label="Campaign" className="px-3 py-1.5 rounded-full border border-gray-200 bg-white">
+            <option value="all">All campaigns</option>
+            {campaigns.map((c) => (
+              <option key={c} value={c}>{c}</option>
+            ))}
+          </select>
+        )}
         <label className="relative ml-auto">
           <span className="sr-only">Search</span>
           <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-text/50" aria-hidden />
@@ -277,6 +288,7 @@ const DETAIL_FIELDS: [keyof Prospect, string][] = [
   ['offer', 'Package to pitch'],
   ['bestTime', 'Best time to reach them'],
   ['source', 'Where we found them'],
+  ['campaign', 'Campaign'],
 ];
 
 function ProspectPanel({ id, onChanged, onDeleted }: { id: string; onChanged: (patch: Partial<Prospect>) => void; onDeleted: () => void }) {

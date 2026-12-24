@@ -22,7 +22,7 @@ function check(error: { message: string; code?: string } | null, what: string) {
     error.code === 'PGRST204' ||
     /does not exist|schema cache|Could not find/i.test(error.message)
   ) {
-    throw new StoreNotReadyError('Database update needed: run supabase/outreach-2026-12.sql in the Supabase SQL Editor.');
+    throw new StoreNotReadyError('Database update needed: run supabase/outreach-2026-12.sql in the Supabase SQL Editor (safe to run again).');
   }
   throw new Error(`${what}: ${error.message}`);
 }
@@ -33,7 +33,7 @@ type ProspectRow = {
   email: string | null; phone: string | null; whatsapp: string | null; instagram: string | null; facebook: string | null;
   linkedin: string | null; tiktok: string | null; other_links: { label: string; url: string }[] | null;
   diagnosis: string | null; fit: string | null; offer: string | null; score: number | string | null; source: string | null;
-  best_time: string | null; next_follow_up: string | null; notes: string | null; lead_id: string | null;
+  best_time: string | null; next_follow_up: string | null; campaign?: string | null; notes: string | null; lead_id: string | null;
 };
 
 type MessageRow = {
@@ -67,6 +67,7 @@ const fromRow = (r: ProspectRow): Prospect => ({
   offer: r.offer ?? '',
   score: r.score === null || r.score === undefined ? null : Number(r.score),
   source: r.source ?? '',
+  campaign: r.campaign ?? '',
   bestTime: r.best_time ?? '',
   nextFollowUp: r.next_follow_up,
   notes: r.notes ?? '',
@@ -94,7 +95,7 @@ function toRow(p: ProspectPatch) {
     ['name', 'name'], ['niche', 'niche'], ['country', 'country'], ['city', 'city'], ['area', 'area'],
     ['website', 'website'], ['email', 'email'], ['phone', 'phone'], ['whatsapp', 'whatsapp'],
     ['instagram', 'instagram'], ['facebook', 'facebook'], ['linkedin', 'linkedin'], ['tiktok', 'tiktok'],
-    ['diagnosis', 'diagnosis'], ['fit', 'fit'], ['offer', 'offer'], ['source', 'source'],
+    ['diagnosis', 'diagnosis'], ['fit', 'fit'], ['offer', 'offer'], ['source', 'source'], ['campaign', 'campaign'],
     ['bestTime', 'best_time'], ['notes', 'notes'],
   ];
   for (const [k, col] of text) if (p[k] !== undefined) row[col] = (p[k] as string) || (k === 'name' ? undefined : null);
@@ -309,4 +310,91 @@ export async function exportProspects() {
       messages: (byProspect.get(id) ?? []).map(({ id: _m, createdAt: _c, prospectId: _p, ...m }) => m),
     })),
   };
+}
+
+/* ---------- Used by the marketing hub (app/api/hub), so Claude and ChatGPT get short answers ---------- */
+
+const PAGE = 1000; // Supabase returns at most 1,000 rows a request by default.
+
+async function allRows<T>(read: (from: number, to: number) => PromiseLike<{ data: unknown; error: { message: string; code?: string } | null }>, what: string) {
+  const rows: T[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await read(from, from + PAGE - 1);
+    check(error, what);
+    const page = (data ?? []) as T[];
+    rows.push(...page);
+    if (page.length < PAGE) return rows;
+  }
+}
+
+export async function knownBusinesses() {
+  const rows = await allRows<{ key: string | null; website: string | null; email: string | null }>(
+    (a, b) => db().from('prospects').select('key, website, email').order('id').range(a, b),
+    'Read prospects'
+  );
+  return rows.filter((r) => r.key).map((r) => ({ key: r.key!, website: r.website ?? '', email: r.email ?? '' }));
+}
+
+const CLOSED: ProspectStatus[] = ['won', 'lost', 'not_interested'];
+
+export type ProspectSearch = { q?: string; status?: ProspectStatus; campaign?: string; country?: string; due?: string; limit: number; offset: number };
+
+/** Short rows for a list. `due` is a date: open businesses whose follow-up is on or before it. */
+export async function searchProspects(s: ProspectSearch) {
+  let query = db()
+    .from('prospects')
+    .select('id, key, status, name, niche, country, city, website, email, campaign, score, next_follow_up, updated_at', { count: 'exact' });
+  if (s.status) query = query.eq('status', s.status);
+  if (s.campaign) query = query.eq('campaign', s.campaign);
+  if (s.country) query = query.eq('country', s.country);
+  if (s.due) query = query.lte('next_follow_up', s.due).not('status', 'in', `(${CLOSED.join(',')})`);
+  // Only plain characters reach the filter, so a search can't change the query.
+  const q = (s.q ?? '').replace(/[^\p{L}\p{N}\s.@+-]/gu, ' ').trim();
+  if (q) query = query.or(['name', 'niche', 'city', 'website', 'email'].map((c) => `${c}.ilike.%${q}%`).join(','));
+  const { data, error, count } = await query.order('updated_at', { ascending: false }).order('id').range(s.offset, s.offset + s.limit - 1);
+  check(error, 'Search prospects');
+  return { total: count ?? 0, prospects: data ?? [] };
+}
+
+/** Per campaign: how many businesses, how many we wrote to, how many wrote back. Counted from saved messages. */
+export async function outreachSummary(today: string) {
+  const [prospects, messages] = await Promise.all([
+    allRows<{ id: string; status: ProspectStatus; campaign: string | null; next_follow_up: string | null }>(
+      (a, b) => db().from('prospects').select('id, status, campaign, next_follow_up').order('id').range(a, b),
+      'Read prospects'
+    ),
+    allRows<{ prospect_id: string; direction: string; status: string }>(
+      (a, b) => db().from('outreach_messages').select('prospect_id, direction, status').order('id').range(a, b),
+      'Read messages'
+    ),
+  ]);
+  const wrote = new Set(messages.filter((m) => m.direction === 'out' && m.status === 'sent').map((m) => m.prospect_id));
+  const replied = new Set(messages.filter((m) => m.direction === 'in').map((m) => m.prospect_id));
+  const tally = (rows: typeof prospects) => {
+    const byStatus: Partial<Record<ProspectStatus, number>> = {};
+    for (const p of rows) byStatus[p.status] = (byStatus[p.status] ?? 0) + 1;
+    return {
+      businesses: rows.length,
+      messaged: rows.filter((p) => wrote.has(p.id)).length,
+      replied: rows.filter((p) => replied.has(p.id)).length,
+      messagedNoReply: rows.filter((p) => wrote.has(p.id) && !replied.has(p.id)).length,
+      followUpDue: rows.filter((p) => p.next_follow_up && p.next_follow_up <= today && !CLOSED.includes(p.status)).length,
+      byStatus,
+    };
+  };
+  const groups = new Map<string, typeof prospects>();
+  for (const p of prospects) groups.set(p.campaign ?? '', [...(groups.get(p.campaign ?? '') ?? []), p]);
+  return {
+    all: tally(prospects),
+    campaigns: [...groups].map(([campaign, rows]) => ({ campaign: campaign || '(none)', ...tally(rows) })),
+  };
+}
+
+/** Adds a dated line to the private notes and leaves what is already there alone. */
+export async function appendNote(id: string, line: string) {
+  const { data, error } = await db().from('prospects').select('notes').eq('id', id).single();
+  check(error, 'Read notes');
+  const notes = [(data as { notes: string | null }).notes, line].filter(Boolean).join('\n');
+  const { error: saveError } = await db().from('prospects').update({ notes, updated_at: new Date().toISOString() }).eq('id', id);
+  check(saveError, 'Save note');
 }

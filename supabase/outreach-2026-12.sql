@@ -36,6 +36,10 @@ create table if not exists prospects (
 alter table prospects enable row level security;
 create index if not exists prospects_status_idx on prospects (status);
 create index if not exists prospects_updated_idx on prospects (updated_at desc);
+-- 2026-12-24: which campaign a business belongs to, e.g. "uk-dentists-jan". Added separately so
+-- running this file again also updates a database that already had the table.
+alter table prospects add column if not exists campaign text;
+create index if not exists prospects_campaign_idx on prospects (campaign);
 
 create table if not exists outreach_messages (
   id uuid primary key default gen_random_uuid(),
