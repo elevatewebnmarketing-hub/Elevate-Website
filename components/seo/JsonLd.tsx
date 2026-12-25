@@ -59,7 +59,7 @@ const organizationSchema = {
     'https://www.facebook.com/profile.php?id=61578521342361',
     'https://www.instagram.com/elevate_web_and_marketing/',
     'https://x.com/elevate_web_',
-    'https://www.youtube.com/@elevatewebmarketing-b6j',
+    'https://www.youtube.com/@elevatewebandmarketing',
     'https://www.tiktok.com/@elevate.web.marke',
   ],
   description:
