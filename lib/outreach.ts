@@ -69,6 +69,8 @@ export interface Prospect {
   offer: string;
   score: number | null;
   source: string;
+  /** Short campaign label, e.g. "uk-dentists-jan". */
+  campaign: string;
   bestTime: string;
   nextFollowUp: string | null;
   notes: string;
@@ -83,7 +85,7 @@ export type ProspectWithMessages = Prospect & { messages: OutreachMessage[] };
 /** Fields that can be edited from the admin page or set by an import. */
 export const TEXT_FIELDS = [
   'name', 'niche', 'country', 'city', 'area', 'website', 'email', 'phone', 'whatsapp', 'instagram',
-  'facebook', 'linkedin', 'tiktok', 'diagnosis', 'fit', 'offer', 'source', 'bestTime', 'notes',
+  'facebook', 'linkedin', 'tiktok', 'diagnosis', 'fit', 'offer', 'source', 'campaign', 'bestTime', 'notes',
 ] as const;
 export type TextField = (typeof TEXT_FIELDS)[number];
 
@@ -163,6 +165,38 @@ export function parseImport(json: unknown): { items: ImportItem[]; skipped: numb
 
 export function slug(s: string) {
   return s.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-').slice(0, 120);
+}
+
+/* ---------- Spotting the same business twice ---------- */
+
+const SHARED_HOSTS = /(^|\.)(instagram|facebook|fb|linkedin|tiktok|twitter|x|youtube|linktr|wa|whatsapp|google|t)\.(com|ee|me)$/;
+
+/** "https://www.Example.com/about" -> "example.com". Empty for social profiles, which many businesses share. */
+export function websiteHost(value: string): string {
+  try {
+    const host = new URL(websiteLink(value)).hostname.toLowerCase().replace(/^www\./, '');
+    return host.includes('.') && !SHARED_HOSTS.test(host) ? host : '';
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * Point each new item at a business we already have with the same website or email, so two
+ * assistants adding the same business under different keys don't create it twice.
+ */
+export function matchKnown(items: ImportItem[], known: { key: string; website: string; email: string }[]): ImportItem[] {
+  const keys = new Set(known.map((k) => k.key));
+  const byContact = new Map<string, string>();
+  const marks = (website = '', email = '') => [websiteHost(website), email.trim().toLowerCase()].filter(Boolean);
+  for (const k of known) for (const m of marks(k.website, k.email)) if (!byContact.has(m)) byContact.set(m, k.key);
+  return items.map((it) => {
+    const mine = marks(it.patch.website, it.patch.email);
+    const key = keys.has(it.key) ? it.key : mine.map((m) => byContact.get(m)).find(Boolean) ?? it.key;
+    keys.add(key);
+    for (const m of mine) if (!byContact.has(m)) byContact.set(m, key);
+    return { ...it, key };
+  });
 }
 
 /* ---------- Links the admin page builds ---------- */
